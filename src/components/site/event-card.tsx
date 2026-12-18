@@ -1,0 +1,66 @@
+import { Clock, MapPin, Ticket, Users } from "lucide-react";
+import Image from "next/image";
+import {
+  eventCategories,
+  eventDateParts,
+  formatEventDate,
+  formatTime,
+  type LuxiEvent,
+} from "@/lib/events-shared";
+import { cn } from "@/lib/utils";
+
+export function EventCard({ event, past = false }: { event: LuxiEvent; past?: boolean }) {
+  const cat = eventCategories[event.category];
+  const { day, month } = eventDateParts(event.date);
+
+  return (
+    <article
+      className={cn(
+        "group grid overflow-hidden rounded-3xl border border-border bg-card transition-shadow duration-500 hover:shadow-[0_30px_60px_-30px_rgb(20_32_25/0.35)] md:grid-cols-[280px_1fr]",
+        past && "opacity-70",
+      )}
+    >
+      <div className="relative aspect-[16/10] overflow-hidden md:aspect-auto">
+        <Image
+          src={cat.image}
+          alt=""
+          fill
+          sizes="(min-width: 768px) 280px, 100vw"
+          placeholder="blur"
+          className={cn(
+            "object-cover transition-transform duration-700 group-hover:scale-105",
+            past && "grayscale",
+          )}
+        />
+        <div className="absolute top-4 left-4 flex flex-col items-center rounded-2xl bg-cream/95 px-4 py-2 text-forest-950 backdrop-blur">
+          <span className="font-serif text-3xl leading-none">{day}</span>
+          <span className="text-xs font-medium tracking-wider uppercase">{month}</span>
+        </div>
+      </div>
+      <div className="flex flex-col p-6 md:p-8">
+        <p className="text-xs font-medium tracking-[0.2em] text-fauve-dark uppercase">{cat.label}</p>
+        <h3 className="mt-3 font-serif text-3xl leading-tight">{event.title}</h3>
+        <p className="mt-1 text-sm text-muted-foreground">{formatEventDate(event.date)}</p>
+        <p className="mt-4 whitespace-pre-line text-forest-800/80">{event.description}</p>
+        <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 border-t border-border pt-5 text-sm">
+          <Meta icon={Clock}>
+            {formatTime(event.startTime)}
+            {event.endTime && ` – ${formatTime(event.endTime)}`}
+          </Meta>
+          <Meta icon={MapPin}>{event.location}</Meta>
+          {event.price && <Meta icon={Ticket}>{event.price}</Meta>}
+          {event.spots && <Meta icon={Users}>{event.spots}</Meta>}
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function Meta({ icon: Icon, children }: { icon: typeof Clock; children: React.ReactNode }) {
+  return (
+    <div className="flex items-center gap-2">
+      <Icon className="size-4 text-fauve-dark" aria-hidden />
+      <span>{children}</span>
+    </div>
+  );
+}
