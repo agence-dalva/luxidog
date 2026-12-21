@@ -2,7 +2,7 @@
 
 import { ArrowRight, CalendarDays, CheckCircle2, Loader2, MapPin, Ticket, Users } from "lucide-react";
 import { useSearchParams } from "next/navigation";
-import { useActionState, useEffect, useState } from "react";
+import { startTransition, useActionState, useEffect, useState } from "react";
 import { toast } from "sonner";
 import { sendContact, type ContactState } from "@/app/contact/actions";
 import { contactSubjects, type ContactSubject } from "@/app/contact/subjects";
@@ -96,7 +96,18 @@ function ContactFormInner({ events, onReset }: { events: BookableEvent[]; onRese
   const err = (field: keyof NonNullable<ContactState["fieldErrors"]>) => state.fieldErrors?.[field]?.[0];
 
   return (
-    <form action={action} className="grid gap-5" noValidate>
+    <form
+      action={action}
+      // Envoi « à la main » : React réinitialiserait sinon le formulaire après chaque envoi,
+      // et la personne perdrait ses menus choisis en cas d'erreur. `action` reste pour le sans-JS.
+      onSubmit={(e) => {
+        e.preventDefault();
+        const data = new FormData(e.currentTarget);
+        startTransition(() => action(data));
+      }}
+      className="grid gap-5"
+      noValidate
+    >
       {/* Champ piège pour les robots : invisible pour les humains */}
       <div aria-hidden className="absolute -left-[9999px] h-0 overflow-hidden">
         <label>
