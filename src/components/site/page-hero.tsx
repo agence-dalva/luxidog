@@ -1,4 +1,3 @@
-import { cn } from "@/lib/utils";
 import Image, { type StaticImageData } from "next/image";
 import { WordsReveal } from "@/components/site/reveal";
 import { HeroFade } from "@/components/site/hero-fade";
@@ -15,18 +14,16 @@ export function PageHero({
   intro,
   image,
   imagePosition = "center",
-  className,
   children,
 }: {
   title: string;
   intro?: string;
   image: StaticImageData;
   imagePosition?: string;
-  className?: string;
   children?: React.ReactNode;
 }) {
   return (
-    <section className={cn("bg-background", className)}>
+    <section className="bg-background">
       <div className="mx-auto grid max-w-site items-center gap-12 px-5 pt-28 pb-16 md:px-8 xl:px-12 md:pt-36 md:pb-24 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-7">
           <h1 className="max-w-3xl font-serif text-[clamp(2.8rem,6vw,5.75rem)] leading-[0.98] tracking-[-0.015em] text-forest-900">
