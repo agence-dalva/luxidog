@@ -7,7 +7,7 @@ import { MapEmbed } from "@/components/contact/map-embed";
 import { Reveal } from "@/components/site/reveal";
 import { FacebookIcon, InstagramIcon } from "@/components/site/social-icons";
 import { getEvents } from "@/lib/events";
-import { formatEventDate, formatTime } from "@/lib/events-shared";
+import { formatEventDate, formatPrice, formatTime } from "@/lib/events-shared";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -106,7 +106,7 @@ async function ContactFormWithEvents() {
     ),
     time: formatTime(e.startTime) + (e.endTime ? ` – ${formatTime(e.endTime)}` : ""),
     location: e.location,
-    price: e.price,
+    price: e.price && formatPrice(e.price),
     spots: e.spots,
   }));
   return <ContactForm events={events} />;

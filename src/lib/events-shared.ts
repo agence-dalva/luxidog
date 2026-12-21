@@ -59,3 +59,17 @@ export function eventDateParts(date: string) {
 export function formatTime(time: string) {
   return time.replace(":", "h");
 }
+
+/**
+ * Tarif tel qu'affiché : « 15 » devient « 15 € », « 12.5 / chien » devient « 12,50 € / chien ».
+ * Laissé tel quel s'il contient déjà une devise ou un mot comme « Gratuit ».
+ */
+export function formatPrice(price: string) {
+  const p = price.trim();
+  if (!/^\d/.test(p) || /€|eur/i.test(p)) return p;
+  return p
+    .replace(/^(\d+)(?:[.,](\d{1,2}))?\s*/, (_, int: string, dec?: string) =>
+      `${int}${dec ? `,${dec.padEnd(2, "0")}` : ""}\u00a0€ `,
+    )
+    .trim();
+}

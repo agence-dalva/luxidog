@@ -4,6 +4,7 @@ import {
   eventCategories,
   eventDateParts,
   formatEventDate,
+  formatPrice,
   formatTime,
   type LuxiEvent,
 } from "@/lib/events-shared";
@@ -50,7 +51,7 @@ export function EventCard({ event, past = false }: { event: LuxiEvent; past?: bo
             {event.endTime && ` – ${formatTime(event.endTime)}`}
           </Meta>
           <Meta icon={MapPin}>{event.location}</Meta>
-          {event.price && <Meta icon={Ticket}>{event.price}</Meta>}
+          {event.price && <Meta icon={Ticket}>{formatPrice(event.price)}</Meta>}
           {event.spots && <Meta icon={Users}>{event.spots}</Meta>}
         </div>
         {!past && (
