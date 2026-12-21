@@ -14,7 +14,7 @@ export function CtaBand({
 }) {
   return (
     <section className="px-3 py-3 md:px-5 md:py-5">
-      <div className="relative isolate overflow-hidden rounded-site bg-forest-900 text-cream">
+      <div className="relative isolate overflow-hidden rounded-site bg-forest-900 text-cream shadow-photo">
         <Image
           src={photos.balladeForetPaysage}
           alt=""

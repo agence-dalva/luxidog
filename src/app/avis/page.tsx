@@ -69,7 +69,7 @@ export default function AvisPage() {
             <RevealItem
               key={t.name}
               className={cn(
-                "mb-5 break-inside-avoid rounded-site border p-8",
+                "mb-5 break-inside-avoid rounded-site border p-8 shadow-card",
                 i % 3 === 1 ? "border-forest-900 bg-forest-900 text-cream" : "border-border bg-card",
               )}
             >

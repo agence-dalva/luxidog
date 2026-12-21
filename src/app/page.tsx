@@ -160,7 +160,7 @@ function Pillars() {
           <RevealItem key={p.n} className={p.className}>
             <Link
               href={p.href}
-              className="group relative isolate flex h-full min-h-[inherit] flex-col justify-end overflow-hidden rounded-site bg-forest-900 p-8 text-cream md:p-10"
+              className="group relative isolate flex h-full min-h-[inherit] flex-col justify-end overflow-hidden rounded-site bg-forest-900 p-8 text-cream shadow-photo transition-[translate] duration-500 hover:-translate-y-1 md:p-10"
             >
               <Image
                 src={p.image}
@@ -258,7 +258,7 @@ function PensionMethod() {
         </div>
         <div className="lg:col-span-5">
           <Reveal y={60} className="lg:sticky lg:top-28">
-            <div className="rounded-site bg-sand p-4">
+            <div className="rounded-site bg-sand p-4 shadow-card">
               <VideoCard video={videos.tobyTemoignage} showCaption={false} />
               <div className="px-3 pt-5 pb-2">
                 <p className="text-xs font-medium tracking-[0.2em] text-fauve-dark uppercase">Cas réel</p>

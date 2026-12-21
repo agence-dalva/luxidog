@@ -16,7 +16,7 @@ export function EventCard({ event, past = false }: { event: LuxiEvent; past?: bo
   return (
     <article
       className={cn(
-        "group grid overflow-hidden rounded-site border border-border bg-card transition-shadow duration-500 hover:shadow-[0_30px_60px_-30px_rgb(20_32_25/0.35)] md:grid-cols-[280px_1fr]",
+        "group grid overflow-hidden rounded-site border border-border/60 bg-card shadow-card transition-[box-shadow,translate] duration-500 hover:-translate-y-1 hover:shadow-card-hover md:grid-cols-[280px_1fr]",
         past && "opacity-70",
       )}
     >

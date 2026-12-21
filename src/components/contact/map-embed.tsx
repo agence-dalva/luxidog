@@ -10,7 +10,7 @@ export function MapEmbed() {
   const query = encodeURIComponent(site.mapsQuery);
 
   return (
-    <div className="relative aspect-[16/10] overflow-hidden rounded-site bg-forest-900 md:aspect-[21/9]">
+    <div className="relative aspect-[16/10] overflow-hidden rounded-site bg-forest-900 shadow-photo md:aspect-[21/9]">
       {loaded ? (
         <iframe
           title={`Plan d'accès ${site.name}`}

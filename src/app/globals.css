@@ -36,6 +36,23 @@
   /* Largeur de mise en page du site : 1440 px (max-w-site), marges intérieures comprises */
   --container-site: 90rem;
 
+  /*
+    Profondeur : ombres douces, teintées du vert forêt plutôt que du noir pur.
+    shadow-card (cartes claires), shadow-card-hover (survol), shadow-photo (photos, vidéos),
+    shadow-deep (cartes posées sur fond sombre).
+  */
+  --shadow-card:
+    0 1px 2px rgb(20 32 25 / 0.05), 0 10px 24px -10px rgb(20 32 25 / 0.14),
+    0 34px 64px -32px rgb(20 32 25 / 0.28);
+  --shadow-card-hover:
+    0 2px 4px rgb(20 32 25 / 0.06), 0 18px 36px -14px rgb(20 32 25 / 0.2),
+    0 52px 90px -40px rgb(20 32 25 / 0.42);
+  --shadow-photo:
+    0 14px 28px -14px rgb(13 20 16 / 0.35), 0 40px 80px -36px rgb(13 20 16 / 0.55);
+  --shadow-deep:
+    0 1px 0 rgb(246 242 234 / 0.06) inset, 0 24px 48px -20px rgb(0 0 0 / 0.55),
+    0 60px 100px -50px rgb(0 0 0 / 0.7);
+
   --animate-marquee: marquee var(--marquee-duration, 40s) linear infinite;
   --animate-ken-burns: ken-burns 22s ease-out both;
 

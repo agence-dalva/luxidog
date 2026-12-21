@@ -26,7 +26,7 @@ export function ParallaxImage({
   const y = useTransform(scrollYProgress, [0, 1], [`-${strength}%`, `${strength}%`]);
 
   return (
-    <div ref={ref} className={cn("relative overflow-hidden", className)}>
+    <div ref={ref} className={cn("relative overflow-hidden shadow-photo", className)}>
       <motion.div style={{ y }} className="absolute -inset-y-[5%] inset-x-0">
         <Image
           src={src}

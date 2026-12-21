@@ -62,7 +62,7 @@ export default function FormationsPage() {
             {audiences.map((a, i) => (
               <RevealItem
                 key={a.title}
-                className="group grid grid-cols-[3rem_1fr] gap-5 rounded-site border border-border bg-card p-7 transition-colors hover:border-fauve/50"
+                className="group grid grid-cols-[3rem_1fr] gap-5 rounded-site border border-border/60 bg-card p-7 shadow-card transition-[box-shadow,translate] duration-500 hover:-translate-y-1 hover:shadow-card-hover"
               >
                 <span className="font-serif text-3xl text-fauve-dark">0{i + 1}</span>
                 <div>
@@ -90,9 +90,9 @@ export default function FormationsPage() {
               </p>
             </Reveal>
           </div>
-          <RevealGroup className="mt-16 grid gap-px overflow-hidden rounded-site bg-cream/10 md:grid-cols-2 lg:grid-cols-3">
+          <RevealGroup className="mt-16 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {formationModules.map((m, i) => (
-              <RevealItem key={m.title} className="group bg-forest-950 p-8 transition-colors duration-500 hover:bg-forest-900 md:p-10">
+              <RevealItem key={m.title} className="group rounded-site border border-cream/8 bg-linear-to-b from-forest-800 to-forest-900 p-8 shadow-deep transition-[translate] duration-500 hover:-translate-y-1 md:p-10">
                 <span className="font-serif text-xl text-fauve-light">{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="mt-10 font-serif text-3xl leading-tight">{m.title}</h3>
                 <p className="mt-4 text-cream/60">{m.text}</p>

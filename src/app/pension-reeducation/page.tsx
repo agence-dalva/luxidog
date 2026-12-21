@@ -48,7 +48,7 @@ export default function PensionPage() {
             {pensionIssues.map((issue) => (
               <RevealItem
                 key={issue}
-                className="flex items-center gap-4 rounded-site border border-border bg-card px-6 py-5 font-serif text-2xl"
+                className="flex items-center gap-4 rounded-site border border-border/60 bg-card px-6 py-5 font-serif text-2xl shadow-card"
               >
                 <span className="size-2 shrink-0 rounded-full bg-fauve" />
                 {issue}
@@ -186,7 +186,7 @@ export default function PensionPage() {
         <div className="grid gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-4">
             <SectionTitle>Avant de nous confier votre chien.</SectionTitle>
-            <div className="relative mt-10 hidden aspect-square overflow-hidden rounded-site lg:block">
+            <div className="relative mt-10 hidden aspect-square overflow-hidden rounded-site shadow-photo lg:block">
               <Image src={photos.huskyEau} alt="Prince, husky, nage vers l'objectif" fill sizes="30vw" placeholder="blur" className="object-cover" />
             </div>
           </Reveal>
