@@ -117,9 +117,7 @@ export default function FormationsPage() {
             <ul className="mt-10 space-y-4">
               {promises.map((p) => (
                 <li key={p} className="flex gap-4">
-                  <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-fauve text-forest-950">
-                    <Check className="size-3.5" strokeWidth={3} />
-                  </span>
+                  <Check className="mt-0.5 size-5 shrink-0 text-fauve" strokeWidth={2.5} aria-hidden />
                   <span>{p}</span>
                 </li>
               ))}
