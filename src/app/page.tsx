@@ -66,7 +66,7 @@ function Manifesto() {
     { value: "2", unit: "", label: "Éducateurs passionnés" },
   ];
   return (
-    <section className="mx-auto max-w-7xl px-5 py-28 md:px-8 md:py-40">
+    <section className="mx-auto max-w-site px-5 py-28 md:px-8 md:py-40">
       <div className="grid gap-16 lg:grid-cols-12">
         <div className="lg:col-span-7">
           <Reveal>
@@ -152,7 +152,7 @@ function Pillars() {
   ];
 
   return (
-    <section className="mx-auto max-w-7xl px-5 pb-28 md:px-8 md:pb-40">
+    <section className="mx-auto max-w-site px-5 pb-28 md:px-8 md:pb-40">
       <div className="mb-14 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <Reveal>
           <Eyebrow>Nos expertises</Eyebrow>
@@ -192,7 +192,7 @@ function Pillars() {
 function FormationSpotlight() {
   return (
     <section className="grain relative bg-forest-950 text-cream">
-      <div className="mx-auto grid max-w-7xl gap-16 px-5 py-28 md:px-8 md:py-40 lg:grid-cols-12">
+      <div className="mx-auto grid max-w-site gap-16 px-5 py-28 md:px-8 md:py-40 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-32">
             <Reveal>
@@ -236,7 +236,7 @@ function FormationSpotlight() {
 
 function PensionMethod() {
   return (
-    <section className="mx-auto max-w-7xl px-5 py-28 md:px-8 md:py-40">
+    <section className="mx-auto max-w-site px-5 py-28 md:px-8 md:py-40">
       <div className="grid gap-16 lg:grid-cols-12">
         <div className="lg:col-span-7">
           <Reveal>
@@ -289,7 +289,7 @@ function PensionMethod() {
 function Testimonials() {
   return (
     <section className="grain relative overflow-hidden bg-forest-900 py-28 text-cream md:py-36">
-      <div className="mx-auto mb-14 flex max-w-7xl flex-col gap-6 px-5 md:flex-row md:items-end md:justify-between md:px-8">
+      <div className="mx-auto mb-14 flex max-w-site flex-col gap-6 px-5 md:flex-row md:items-end md:justify-between md:px-8">
         <Reveal>
           <Eyebrow tone="light">Ils nous ont fait confiance</Eyebrow>
           <SectionTitle className="mt-5 max-w-2xl">
@@ -315,7 +315,7 @@ async function UpcomingEvents() {
   const next = upcoming.slice(0, 2);
 
   return (
-    <section className="mx-auto max-w-7xl px-5 py-28 md:px-8 md:py-40">
+    <section className="mx-auto max-w-site px-5 py-28 md:px-8 md:py-40">
       <div className="mb-14 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <Reveal>
           <Eyebrow>Agenda</Eyebrow>

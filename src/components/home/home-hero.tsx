@@ -39,7 +39,7 @@ export function HomeHero() {
       <div className="absolute inset-0 -z-10 bg-linear-to-r from-forest-950/80 via-forest-950/30 to-transparent lg:hidden" />
       <div className="absolute inset-y-0 left-0 -z-10 hidden w-[56%] bg-linear-to-r from-forest-950 from-60% to-transparent lg:block" />
 
-      <motion.div style={{ opacity }} className="mx-auto w-full max-w-7xl px-5 pt-32 pb-12 md:px-8 md:pb-16">
+      <motion.div style={{ opacity }} className="mx-auto w-full max-w-site px-5 pt-32 pb-12 md:px-8 md:pb-16">
         <HeroFade>
           <Eyebrow tone="light">Éducateurs comportementalistes canins · Haute-Saône</Eyebrow>
         </HeroFade>

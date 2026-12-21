@@ -28,7 +28,7 @@ export default async function EvenementsPage() {
         imagePosition="50% 40%"
       />
 
-      <section className="mx-auto max-w-7xl px-5 py-28 md:px-8 md:py-36">
+      <section className="mx-auto max-w-site px-5 py-28 md:px-8 md:py-36">
         <Reveal>
           <Eyebrow>À venir</Eyebrow>
           <SectionTitle className="mt-5 mb-14">Les prochaines dates.</SectionTitle>

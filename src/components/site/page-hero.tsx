@@ -37,7 +37,7 @@ export function PageHero({
       <div className="absolute inset-0 -z-10 bg-linear-to-t from-forest-950 via-forest-950/55 to-forest-950/30" />
       <div className="absolute inset-0 -z-10 bg-linear-to-r from-forest-950/70 to-transparent" />
 
-      <div className="mx-auto w-full max-w-7xl px-5 pt-36 pb-16 md:px-8 md:pb-24">
+      <div className="mx-auto w-full max-w-site px-5 pt-36 pb-16 md:px-8 md:pb-24">
         <HeroFade>
           <Eyebrow tone="light">{eyebrow}</Eyebrow>
         </HeroFade>

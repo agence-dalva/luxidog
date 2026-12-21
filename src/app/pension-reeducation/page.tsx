@@ -33,7 +33,7 @@ export default function PensionPage() {
       </PageHero>
 
       {/* Problématiques */}
-      <section className="mx-auto max-w-7xl px-5 py-28 md:px-8 md:py-36">
+      <section className="mx-auto max-w-site px-5 py-28 md:px-8 md:py-36">
         <div className="grid gap-16 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <Reveal>
@@ -62,7 +62,7 @@ export default function PensionPage() {
 
       {/* Méthode */}
       <section className="grain relative bg-forest-950 text-cream">
-        <div className="mx-auto max-w-7xl px-5 py-28 md:px-8 md:py-36">
+        <div className="mx-auto max-w-site px-5 py-28 md:px-8 md:py-36">
           <Reveal>
             <Eyebrow tone="light">Notre méthode</Eyebrow>
             <SectionTitle className="mt-5 max-w-3xl">
@@ -86,7 +86,7 @@ export default function PensionPage() {
       </section>
 
       {/* Le lieu */}
-      <section className="mx-auto max-w-7xl px-5 py-28 md:px-8 md:py-36">
+      <section className="mx-auto max-w-site px-5 py-28 md:px-8 md:py-36">
         <div className="grid items-center gap-16 lg:grid-cols-2">
           <div className="grid grid-cols-2 gap-4">
             <Reveal y={50}>
@@ -126,7 +126,7 @@ export default function PensionPage() {
 
       {/* Cas Toby */}
       <section id="toby" className="scroll-mt-24 bg-sand">
-        <div className="mx-auto max-w-7xl px-5 py-28 md:px-8 md:py-36">
+        <div className="mx-auto max-w-site px-5 py-28 md:px-8 md:py-36">
           <div className="grid gap-12 lg:grid-cols-12">
             <Reveal className="lg:col-span-5">
               <Eyebrow>Cas réel</Eyebrow>
@@ -166,7 +166,7 @@ export default function PensionPage() {
       </section>
 
       {/* Passation */}
-      <section className="mx-auto max-w-7xl px-5 py-28 md:px-8 md:py-36">
+      <section className="mx-auto max-w-site px-5 py-28 md:px-8 md:py-36">
         <div className="grid items-center gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-5">
             <Eyebrow>La passation</Eyebrow>
@@ -188,7 +188,7 @@ export default function PensionPage() {
       </section>
 
       {/* FAQ */}
-      <section className="mx-auto max-w-7xl px-5 pb-28 md:px-8 md:pb-36">
+      <section className="mx-auto max-w-site px-5 pb-28 md:px-8 md:pb-36">
         <div className="grid gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-4">
             <Eyebrow>Questions fréquentes</Eyebrow>

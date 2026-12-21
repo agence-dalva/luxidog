@@ -31,6 +31,9 @@
   */
   --radius-site: 0.875rem;
 
+  /* Largeur de mise en page du site : 1440 px (max-w-site), marges intérieures comprises */
+  --container-site: 90rem;
+
   --animate-marquee: marquee var(--marquee-duration, 40s) linear infinite;
   --animate-ken-burns: ken-burns 22s ease-out both;
 

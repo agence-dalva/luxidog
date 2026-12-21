@@ -26,7 +26,7 @@ export default function ContactPage() {
         imagePosition="40% 40%"
       />
 
-      <section className="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
+      <section className="mx-auto max-w-site px-5 py-24 md:px-8 md:py-32">
         <div className="grid gap-12 lg:grid-cols-12">
           {/* Infos pratiques */}
           <Reveal id="infos-pratiques" className="scroll-mt-28 lg:col-span-5">

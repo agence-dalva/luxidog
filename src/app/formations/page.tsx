@@ -54,7 +54,7 @@ export default function FormationsPage() {
       </PageHero>
 
       {/* Pour qui */}
-      <section className="mx-auto max-w-7xl px-5 py-28 md:px-8 md:py-36">
+      <section className="mx-auto max-w-site px-5 py-28 md:px-8 md:py-36">
         <div className="grid gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-5">
             <Eyebrow>Pour qui ?</Eyebrow>
@@ -79,7 +79,7 @@ export default function FormationsPage() {
 
       {/* Programme */}
       <section className="grain relative bg-forest-950 text-cream">
-        <div className="mx-auto max-w-7xl px-5 py-28 md:px-8 md:py-36">
+        <div className="mx-auto max-w-site px-5 py-28 md:px-8 md:py-36">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <Reveal>
               <Eyebrow tone="light">Le programme</Eyebrow>
@@ -106,7 +106,7 @@ export default function FormationsPage() {
       </section>
 
       {/* Terrain */}
-      <section className="mx-auto max-w-7xl px-5 py-28 md:px-8 md:py-36">
+      <section className="mx-auto max-w-site px-5 py-28 md:px-8 md:py-36">
         <div className="grid items-center gap-16 lg:grid-cols-2">
           <Reveal>
             <Eyebrow>Notre différence</Eyebrow>

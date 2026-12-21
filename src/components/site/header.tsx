@@ -49,11 +49,11 @@ export function Header() {
       <header
         ref={headerRef}
         data-scrolled="false"
-        className="group/header fixed inset-x-3 top-3 z-50 md:inset-x-5 md:top-4"
+        className="group/header fixed inset-x-0 top-3 z-50 mx-auto max-w-site px-3 md:top-4 md:px-5"
       >
         <div
           className={cn(
-            "mx-auto flex h-16 max-w-7xl items-center justify-between rounded-site border border-cream/10 pr-2.5 pl-5 backdrop-blur-md transition-[background-color,box-shadow] duration-500 md:pl-6",
+            "flex h-16 items-center justify-between rounded-site border border-cream/10 pr-2.5 pl-5 backdrop-blur-md transition-[background-color,box-shadow] duration-500 md:pl-6",
             solidRoute ? "bg-forest-950/90" : "bg-forest-950/45",
             "group-data-[scrolled=true]/header:bg-forest-950/90 group-data-[scrolled=true]/header:shadow-[0_20px_40px_-24px_rgb(0_0_0/0.5)]",
           )}
