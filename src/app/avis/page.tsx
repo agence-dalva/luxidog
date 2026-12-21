@@ -47,7 +47,7 @@ export default function AvisPage() {
         </a>
       </PageHero>
 
-      <section className="mx-auto max-w-site px-5 py-28 md:px-8 md:py-36">
+      <section className="mx-auto max-w-site px-5 py-28 md:px-8 xl:px-12 md:py-36">
         {/* Avis à la une */}
         <Reveal>
           <figure className="mx-auto max-w-5xl text-center">
@@ -94,7 +94,7 @@ export default function AvisPage() {
 
       {/* En vidéo */}
       <section className="grain relative bg-forest-950 text-cream">
-        <div className="mx-auto max-w-site px-5 py-28 md:px-8 md:py-36">
+        <div className="mx-auto max-w-site px-5 py-28 md:px-8 xl:px-12 md:py-36">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <Reveal>
               <SectionTitle className="max-w-2xl">

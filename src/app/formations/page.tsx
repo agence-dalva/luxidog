@@ -53,7 +53,7 @@ export default function FormationsPage() {
       </PageHero>
 
       {/* Pour qui */}
-      <section className="mx-auto max-w-site px-5 py-28 md:px-8 md:py-36">
+      <section className="mx-auto max-w-site px-5 py-28 md:px-8 xl:px-12 md:py-36">
         <div className="grid gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-5">
             <SectionTitle>Trois profils, une même passion.</SectionTitle>
@@ -77,7 +77,7 @@ export default function FormationsPage() {
 
       {/* Programme */}
       <section className="grain relative bg-forest-950 text-cream">
-        <div className="mx-auto max-w-site px-5 py-28 md:px-8 md:py-36">
+        <div className="mx-auto max-w-site px-5 py-28 md:px-8 xl:px-12 md:py-36">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <Reveal>
               <SectionTitle className="max-w-2xl">
@@ -103,7 +103,7 @@ export default function FormationsPage() {
       </section>
 
       {/* Terrain */}
-      <section className="mx-auto max-w-site px-5 py-28 md:px-8 md:py-36">
+      <section className="mx-auto max-w-site px-5 py-28 md:px-8 xl:px-12 md:py-36">
         <div className="grid items-center gap-16 lg:grid-cols-2">
           <Reveal>
             <SectionTitle>Le terrain, avant tout.</SectionTitle>

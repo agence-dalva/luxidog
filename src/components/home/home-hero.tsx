@@ -24,7 +24,7 @@ export function HomeHero() {
 
   return (
     <section ref={ref} className="relative overflow-hidden bg-background">
-      <div className="mx-auto grid max-w-site items-center gap-14 px-5 pt-28 pb-20 md:px-8 md:pt-36 md:pb-28 lg:grid-cols-12 lg:gap-16">
+      <div className="mx-auto grid max-w-site items-center gap-14 px-5 pt-28 pb-20 md:px-8 xl:px-12 md:pt-36 md:pb-28 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-7">
           <h1 className="font-serif text-[clamp(3rem,6.2vw,6rem)] leading-[0.95] tracking-[-0.02em] text-forest-900">
             <WordsReveal text="Votre chien a des choses à dire." delay={0.1} />

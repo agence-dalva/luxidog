@@ -30,7 +30,7 @@ export function Header() {
   return (
     <>
       <header
-        className="fixed inset-x-0 top-3 z-50 mx-auto max-w-site px-3 md:top-4 md:px-5"
+        className="fixed inset-x-0 top-3 z-50 mx-auto max-w-site px-3 md:top-4 md:px-8 xl:px-12"
       >
         <div
           className="flex h-16 items-center justify-between rounded-site border border-cream/10 bg-forest-950/95 pr-2.5 pl-5 shadow-photo backdrop-blur-md md:pl-6"

@@ -8,7 +8,7 @@ import { nav, site } from "@/lib/site";
 export function Footer() {
   return (
     <footer className="grain relative overflow-hidden bg-forest-950 text-cream">
-      <div className="mx-auto max-w-site px-5 pt-20 pb-10 md:px-8">
+      <div className="mx-auto max-w-site px-5 pt-20 pb-10 md:px-8 xl:px-12">
         <div className="grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <Logo />
