@@ -2,6 +2,7 @@
 
 import { z } from "zod";
 import { saveMessage, sendMessageEmail } from "@/lib/messages";
+import { clientIp, rateLimiter } from "@/lib/rate-limit";
 import { contactSubjects } from "./subjects";
 
 // Champs courts : une seule ligne (ils finissent dans les en-têtes de l'e-mail)
@@ -21,6 +22,9 @@ const schema = z.object({
   message: z.string().trim().min(10, "Votre message est un peu court.").max(5000),
   consent: z.literal("on", "Merci d'accepter que nous utilisions vos données pour vous répondre."),
 });
+
+// 5 messages par adresse IP toutes les 10 minutes : largement assez pour un humain
+const contactLimit = rateLimiter({ max: 5, windowMs: 10 * 60_000 });
 
 export type ContactState = {
   status: "idle" | "success" | "error";
@@ -51,6 +55,16 @@ export async function sendContact(_prev: ContactState, formData: FormData): Prom
       values: raw,
     };
   }
+
+  const ip = await clientIp();
+  if (contactLimit.blocked(ip)) {
+    return {
+      status: "error",
+      message: "Vous avez envoyé plusieurs messages à la suite : réessayez dans quelques minutes, ou appelez-nous.",
+      values: raw,
+    };
+  }
+  contactLimit.hit(ip);
 
   const { name, email, phone, subject, dogInfo, message } = parsed.data;
   const saved = await saveMessage({ name, email, phone, subject, dogInfo, message });

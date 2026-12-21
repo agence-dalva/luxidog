@@ -6,15 +6,25 @@ import { checkPassword, createSession, destroySession, isAdmin } from "@/lib/aut
 import { EVENTS_TAG, addEvent, deleteEvent } from "@/lib/events";
 import { eventCategories, type EventCategory } from "@/lib/events-shared";
 import { deleteMessage } from "@/lib/messages";
+import { clientIp, rateLimiter } from "@/lib/rate-limit";
 
 export type FormState = { ok?: boolean; error?: string };
 
+// 5 mauvais mots de passe par adresse IP, puis 15 minutes d'attente
+const loginLimit = rateLimiter({ max: 5, windowMs: 15 * 60_000 });
+
 export async function login(_prev: FormState, formData: FormData): Promise<FormState> {
+  const ip = await clientIp();
+  if (loginLimit.blocked(ip)) {
+    return { error: "Trop de tentatives. Réessayez dans quelques minutes." };
+  }
   const password = String(formData.get("password") ?? "");
   if (!checkPassword(password)) {
+    loginLimit.hit(ip);
     await new Promise((r) => setTimeout(r, 800)); // ralentit les essais à répétition
     return { error: "Mot de passe incorrect." };
   }
+  loginLimit.reset(ip);
   await createSession();
   refresh();
   return { ok: true };
