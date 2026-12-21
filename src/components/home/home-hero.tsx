@@ -4,6 +4,7 @@ import { motion, useScroll, useTransform } from "motion/react";
 import Image from "next/image";
 import { useRef } from "react";
 import { HeroFade } from "@/components/site/hero-fade";
+import { RotatingWords } from "@/components/site/rotating-words";
 import { LinkButton, Stars } from "@/components/site/primitives";
 import { WordsReveal } from "@/components/site/reveal";
 import { GoogleIcon } from "@/components/site/social-icons";
@@ -16,6 +17,16 @@ import { fr } from "@/lib/typo";
  * La photo n'occupe que 5 colonnes sur 12 du conteneur (1440 px) : elle reste nette,
  * même sur écran Retina, au lieu d'être étirée en plein écran.
  */
+/** Éducation, rééducation, formation, pension, balades, comportement : les métiers de Luxi Dog. */
+const taglineWords = [
+  "l'éducation de votre chien.",
+  "sa rééducation.",
+  "votre formation d'éducateur.",
+  "sa pension.",
+  "vos balades canines.",
+  "comprendre son comportement.",
+];
+
 export function HomeHero() {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
@@ -36,9 +47,15 @@ export function HomeHero() {
           </h1>
 
           <HeroFade delay={0.8}>
-            <p className="mt-8 max-w-lg text-lg text-muted-foreground md:text-xl">
+            {/* Les mots-clés du site, qui se relaient en fondu dans la phrase */}
+            <p className="mt-8 font-serif text-[clamp(1.4rem,2.1vw,1.9rem)] leading-snug text-forest-900">
+              En Haute-Saône, pour
+              <br />
+              <RotatingWords words={taglineWords} className="text-fauve-dark" />
+            </p>
+            <p className="mt-5 max-w-lg text-lg text-muted-foreground">
               {fr(
-                `Formations d'éducateur canin, pension de rééducation et accompagnement des maîtres en Haute-Saône : chez ${site.name}, chaque chien est compris avant d'être éduqué.`,
+                `${site.team} accompagnent chiens et maîtres depuis leur centre de Saint-Barthélemy : chez ${site.name}, chaque chien est compris avant d'être éduqué.`,
               )}
             </p>
             <div className="mt-10 flex flex-wrap gap-3">

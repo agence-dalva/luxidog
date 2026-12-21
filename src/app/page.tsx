@@ -21,7 +21,6 @@ export default function HomePage() {
   return (
     <>
       <HomeHero />
-      <KeywordsBand />
       <Manifesto />
       <Pillars />
       <FormationSpotlight />
@@ -41,22 +40,6 @@ export default function HomePage() {
       />
       <CtaBand />
     </>
-  );
-}
-
-function KeywordsBand() {
-  const words = ["Éducation", "Rééducation", "Formation", "Pension", "Balades canines", "Comportement"];
-  return (
-    <div className="overflow-hidden border-y border-cream/10 bg-forest-950 py-6 text-cream" aria-hidden>
-      <div className="flex w-max animate-marquee [--marquee-duration:45s]">
-        {[...words, ...words, ...words, ...words].map((w, i) => (
-          <span key={i} className="flex items-center font-serif text-3xl whitespace-nowrap text-cream/80 md:text-4xl">
-            {w}
-            <span className="mx-8 size-2 rounded-full bg-fauve" />
-          </span>
-        ))}
-      </div>
-    </div>
   );
 }
 
