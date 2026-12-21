@@ -1,5 +1,6 @@
 import "server-only";
-import nodemailer from "nodemailer";
+import { Resend } from "resend";
+import { type ContactSubject, subjectMeta } from "@/app/contact/subjects";
 import { jsonStore } from "@/lib/json-store";
 import { site } from "@/lib/site";
 
@@ -34,38 +35,63 @@ export async function deleteMessage(id: string) {
   await store.update((all) => all.filter((m) => m.id !== id));
 }
 
+const escape = (value: string) =>
+  value.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
+
+/** E-mail reçu par l'équipe : objet en évidence, coordonnées cliquables, message. */
+function renderEmail(m: ContactMessage) {
+  const link = (href: string, label: string) => `<a href="${escape(href)}" style="color:#9a5a24">${escape(label)}</a>`;
+  // [libellé, texte brut, version HTML]
+  const fields: [string, string, string][] = [
+    ["Nom", m.name, escape(m.name)],
+    ["E-mail", m.email, link(`mailto:${m.email}`, m.email)],
+    ...(m.phone ? [["Téléphone", m.phone, link(`tel:${m.phone}`, m.phone)] as [string, string, string]] : []),
+    ...(m.dogInfo ? [["Chien", m.dogInfo, escape(m.dogInfo)] as [string, string, string]] : []),
+  ];
+  const html = `<!doctype html><html lang="fr"><body style="margin:0;background:#f6f2ea;font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#142019">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="padding:32px 16px"><tr><td align="center">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:14px;overflow:hidden">
+<tr><td style="background:#0d1410;padding:24px 28px;color:#f6f2ea;font-family:Georgia,serif;font-size:22px">${escape(site.name)} <span style="color:#e0a46c;font-size:14px;font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif">· nouveau message</span></td></tr>
+<tr><td style="padding:28px 28px 8px">
+<span style="display:inline-block;background:#ece4d6;color:#9a5a24;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600">${escape(m.subject)}</span>
+<table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:20px;font-size:15px;line-height:1.5">
+${fields.map(([k, , v]) => `<tr><td style="padding:4px 16px 4px 0;color:#6f7d68;white-space:nowrap;vertical-align:top">${k}</td><td style="padding:4px 0">${v}</td></tr>`).join("")}
+</table></td></tr>
+<tr><td style="padding:12px 28px 28px"><div style="background:#f6f2ea;border-radius:10px;padding:18px 20px;font-size:15px;line-height:1.6;white-space:pre-line">${escape(m.message)}</div>
+<p style="margin:20px 0 0;font-size:13px;color:#6f7d68">Répondez directement à cet e-mail pour écrire à ${escape(m.name)}. Le message est aussi enregistré dans l'espace gérant du site.</p></td></tr>
+</table></td></tr></table></body></html>`;
+
+  const text = [`Objet : ${m.subject}`, ...fields.map(([k, v]) => `${k} : ${v}`), "", m.message].join("\n");
+
+  return { html, text };
+}
+
 /**
- * Envoie le message par e-mail si un serveur SMTP est configuré (.env.local).
- * Sans configuration, le message reste consultable dans le back-office.
+ * Envoie le message à l'équipe via Resend si RESEND_API_KEY est défini (.env.local).
+ * Sans clé, le message reste consultable dans le back-office.
  */
 export async function sendMessageEmail(m: ContactMessage) {
-  const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, CONTACT_TO } = process.env;
-  if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS) return false;
+  const { RESEND_API_KEY, CONTACT_FROM, CONTACT_TO } = process.env;
+  if (!RESEND_API_KEY) return false;
 
-  const port = Number(SMTP_PORT ?? 465);
-  const transporter = nodemailer.createTransport({
-    host: SMTP_HOST,
-    port,
-    secure: port === 465,
-    auth: { user: SMTP_USER, pass: SMTP_PASS },
-  });
+  const meta = subjectMeta[m.subject as ContactSubject] ?? subjectMeta["Autre demande"];
+  const { html, text } = renderEmail(m);
 
-  const lines = [
-    `Nom : ${m.name}`,
-    `E-mail : ${m.email}`,
-    m.phone ? `Téléphone : ${m.phone}` : null,
-    `Objet : ${m.subject}`,
-    m.dogInfo ? `Chien : ${m.dogInfo}` : null,
-    "",
-    m.message,
-  ].filter((l) => l !== null);
-
-  await transporter.sendMail({
-    from: `"Site ${site.name}" <${SMTP_USER}>`,
-    to: CONTACT_TO || site.email,
-    replyTo: { name: m.name, address: m.email },
-    subject: `[Site] ${m.subject} — ${m.name}`,
-    text: lines.join("\n"),
-  });
+  const { error } = await new Resend(RESEND_API_KEY).emails.send(
+    {
+      // Adresse d'un domaine vérifié dans Resend ; onboarding@resend.dev ne sert qu'aux essais
+      from: CONTACT_FROM || `Site ${site.name} <onboarding@resend.dev>`,
+      to: (CONTACT_TO || site.email).split(",").map((a) => a.trim()),
+      // Nom entre guillemets, débarrassé des caractères qui casseraient l'adresse
+      replyTo: `"${m.name.replace(/["<>\\]/g, "")}" <${m.email}>`,
+      subject: `${meta.prefix} · ${m.name}`,
+      html,
+      text,
+      tags: [{ name: "objet", value: meta.tag }],
+    },
+    // Évite un double envoi si la requête est rejouée
+    { idempotencyKey: `contact-${m.id}` },
+  );
+  if (error) throw new Error(`Resend : ${error.message}`);
   return true;
 }
