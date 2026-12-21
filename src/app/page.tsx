@@ -86,8 +86,6 @@ function Manifesto() {
         </div>
 
         <div className="relative lg:col-span-5">
-          {/* Panneau crème en retrait (sur le fond beige) : donne un plan de plus derrière la photo */}
-          <div aria-hidden className="absolute -inset-x-3 top-16 -bottom-8 rounded-site bg-background md:-inset-x-6 lg:top-20 lg:-right-10 lg:-bottom-12 lg:left-16" />
           <Reveal y={60} className="relative">
             <ParallaxImage
               src={photos.raygalVoiture}
