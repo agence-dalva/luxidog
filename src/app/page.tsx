@@ -66,9 +66,9 @@ function Manifesto() {
     { value: "2", unit: "", label: "Éducateurs passionnés" },
   ];
   return (
-    <section className="mx-auto max-w-site px-5 py-28 md:px-8 xl:px-12 md:py-40">
-      <div className="grid gap-16 lg:grid-cols-12">
-        <div className="lg:col-span-7">
+    <section className="mx-auto max-w-site px-5 py-28 md:px-8 md:py-40 xl:px-12">
+      <div className="grid items-center gap-16 lg:grid-cols-12">
+        <div className="relative z-10 lg:col-span-7">
           <Reveal>
             <p className="font-serif text-[clamp(2rem,3.6vw,3.25rem)] leading-[1.1] text-forest-900">
               Un chien n&apos;est jamais « méchant » ni « têtu » :{" "}
@@ -76,16 +76,17 @@ function Manifesto() {
               de traduire ce qu&apos;il exprime et de vous donner les clés pour lui répondre.
             </p>
           </Reveal>
-          <Reveal delay={0.2}>
+          <Reveal delay={0.1}>
             <p className="mt-8 max-w-xl text-lg text-muted-foreground">
               {site.team} accompagnent chiens et maîtres en Haute-Saône, depuis leur centre de
-              Saint-Barthélemy. Patience, cohérence et respect du chien : une
+              Saint-Barthélemy. Patience, cohérence et respect du chien : une
               méthode qui donne des résultats durables, même dans les cas les plus difficiles.
             </p>
           </Reveal>
-          <RevealGroup className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-site border border-border bg-border md:grid-cols-4">
+          {/* Chiffres : carte ombrée qui déborde sur la photo */}
+          <RevealGroup className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-site border border-border/60 bg-border/70 shadow-card-hover md:grid-cols-4 lg:-mr-32">
             {stats.map((s) => (
-              <RevealItem key={s.label} className="bg-background p-6">
+              <RevealItem key={s.label} className="bg-card p-6 md:p-7">
                 <p className="font-serif text-5xl leading-none text-forest-900">
                   {s.value}
                   <span className="text-2xl text-fauve-dark">{s.unit}</span>
@@ -97,20 +98,22 @@ function Manifesto() {
         </div>
 
         <div className="relative lg:col-span-5">
-          <Reveal y={60}>
+          {/* Panneau sable en retrait : donne un plan de plus derrière la photo */}
+          <div aria-hidden className="absolute -inset-x-3 top-16 -bottom-8 rounded-site bg-sand md:-inset-x-6 lg:top-20 lg:-right-10 lg:-bottom-12 lg:left-16" />
+          <Reveal y={60} className="relative">
             <ParallaxImage
               src={photos.raygalVoiture}
               alt="Olivier au volant, avec Raygal installé sur son épaule"
-              className="aspect-[4/5] rounded-site"
-              sizes="(min-width: 1024px) 40vw, 100vw"
+              className="aspect-4/5 rounded-site"
+              sizes="(min-width: 1024px) 36vw, 100vw"
             />
           </Reveal>
-          <Reveal delay={0.25} className="absolute -bottom-10 -left-6 hidden w-48 md:block lg:-left-16">
+          <Reveal delay={0.25} className="absolute -top-10 -right-3 hidden w-44 md:block lg:-right-8">
             <ParallaxImage
               src={photos.raygalPortrait}
               alt="Raygal, berger malinois, couché sur le gravier"
               className="aspect-square rounded-site border-[6px] border-background"
-              sizes="200px"
+              sizes="180px"
               strength={8}
             />
           </Reveal>
