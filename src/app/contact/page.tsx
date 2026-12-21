@@ -1,13 +1,11 @@
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import type { Metadata } from "next";
-import Image from "next/image";
 import { Suspense } from "react";
 import { ContactForm } from "@/components/contact/contact-form";
 import { DogSketch } from "@/components/site/dog-sketch";
 import { MapEmbed } from "@/components/contact/map-embed";
 import { Reveal } from "@/components/site/reveal";
 import { FacebookIcon, InstagramIcon } from "@/components/site/social-icons";
-import { photos } from "@/lib/media";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -18,7 +16,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
-      {/* On va droit au formulaire (avec assez d'espace au-dessus pour voir le chien). Mobile : formulaire, infos et photo, puis le plan */}
+      {/* On va droit au formulaire (avec assez d'espace au-dessus pour voir le chien). Mobile : formulaire, infos, puis le plan */}
       <section className="mx-auto max-w-site px-5 pt-52 pb-24 md:px-8 md:pb-32 lg:pt-32 xl:px-12">
         <div className="grid gap-12 lg:grid-cols-12">
           {/* Infos pratiques */}
@@ -69,16 +67,6 @@ export default function ContactPage() {
                   <Icon className="size-4" /> {label}
                 </a>
               ))}
-            </div>
-            <div className="relative mt-12 aspect-4/3 overflow-hidden rounded-site bg-forest-900 shadow-photo">
-              <Image
-                src={photos.raygalPortrait}
-                alt="Raygal, berger malinois, couché sur le gravier"
-                fill
-                placeholder="blur"
-                sizes="(min-width: 1024px) 38vw, 100vw"
-                className="object-cover object-[40%_40%]"
-              />
             </div>
           </Reveal>
 
