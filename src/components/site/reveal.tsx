@@ -17,8 +17,8 @@ export function Reveal({ delay = 0, y = 28, as = "div", children, ...props }: Re
     <Comp
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "0px 0px -12% 0px" }}
-      transition={{ duration: 0.9, ease, delay }}
+      viewport={{ once: true, margin: "0px 0px -4% 0px" }}
+      transition={{ duration: 0.7, ease, delay }}
       {...props}
     >
       {children}
@@ -36,7 +36,7 @@ export function RevealGroup({
     <motion.div
       initial="hidden"
       whileInView="show"
-      viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+      viewport={{ once: true, margin: "0px 0px -4% 0px" }}
       variants={{ show: { transition: { staggerChildren: stagger } } }}
       {...props}
     >
@@ -50,7 +50,7 @@ export function RevealItem({ children, ...props }: HTMLMotionProps<"div">) {
     <motion.div
       variants={{
         hidden: { opacity: 0, y: 24 },
-        show: { opacity: 1, y: 0, transition: { duration: 0.8, ease } },
+        show: { opacity: 1, y: 0, transition: { duration: 0.7, ease } },
       }}
       {...props}
     >
