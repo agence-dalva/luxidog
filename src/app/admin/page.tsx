@@ -15,8 +15,8 @@ export const metadata: Metadata = {
 
 export default function AdminPage() {
   return (
-    <section className="min-h-svh bg-sand/60 px-5 pt-32 pb-24 md:px-8">
-      <div className="mx-auto max-w-6xl">
+    <section className="min-h-svh bg-sand/60 pt-32 pb-24">
+      <div className="mx-auto max-w-site px-5 md:px-8 xl:px-12">
         <Suspense fallback={<p className="text-center text-muted-foreground">Chargement…</p>}>
           <AdminGate />
         </Suspense>
@@ -49,7 +49,7 @@ async function Dashboard() {
       <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
           <p className="text-xs font-medium tracking-[0.24em] text-fauve-dark uppercase">Espace gérant</p>
-          <h1 className="mt-3 font-serif text-5xl">Bonjour 👋</h1>
+          <h1 className="mt-3 font-serif text-5xl">Bonjour</h1>
           <p className="mt-2 text-muted-foreground">
             Ajoutez ou supprimez vos événements : ils apparaissent aussitôt sur la page{" "}
             <Link href="/evenements" className="font-medium text-fauve-dark underline-offset-4 hover:underline">
