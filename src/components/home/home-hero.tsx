@@ -9,7 +9,6 @@ import { WordsReveal } from "@/components/site/reveal";
 import { GoogleIcon } from "@/components/site/social-icons";
 import { photos } from "@/lib/media";
 import { site } from "@/lib/site";
-import { coverVw } from "@/lib/image-sizes";
 import { fr } from "@/lib/typo";
 
 /**
@@ -24,8 +23,9 @@ export function HomeHero() {
   const y = useTransform(scrollYProgress, [0, 1], ["0%", "10%"]);
 
   return (
-    <section ref={ref} className="relative overflow-hidden bg-background">
-      <div className="mx-auto grid max-w-site items-center gap-14 px-5 pt-28 pb-20 md:px-8 xl:px-12 md:pt-36 md:pb-28 lg:grid-cols-12 lg:gap-16">
+    // Plein écran : la section fait la hauteur de la fenêtre (svh : stable sur mobile)
+    <section ref={ref} className="relative flex min-h-svh flex-col overflow-hidden bg-background">
+      <div className="mx-auto flex w-full max-w-site flex-1 flex-col gap-10 px-5 pt-28 pb-14 md:px-8 md:pt-32 xl:px-12 lg:grid lg:grid-cols-12 lg:items-center lg:gap-16 lg:pb-12">
         <div className="lg:col-span-7">
           <h1 className="font-serif text-[clamp(3rem,6.2vw,6rem)] leading-[0.95] tracking-[-0.02em] text-forest-900">
             <WordsReveal text="Votre chien a des choses à dire." delay={0.1} />
@@ -50,9 +50,10 @@ export function HomeHero() {
           </HeroFade>
         </div>
 
-        <div className="relative lg:col-span-5">
-          <HeroFade delay={0.15}>
-            <div className="relative aspect-4/3 overflow-hidden rounded-site bg-forest-900 shadow-photo lg:aspect-4/5">
+        {/* La photo occupe toute la hauteur disponible : sous le texte sur mobile, à côté sur grand écran */}
+        <div className="relative min-h-72 flex-1 lg:col-span-5 lg:h-[calc(100svh-10.5rem)] lg:min-h-[30rem] lg:flex-none">
+          <HeroFade delay={0.15} className="absolute inset-0">
+            <div className="relative h-full overflow-hidden rounded-site bg-forest-900 shadow-photo">
               <motion.div style={{ y }} className="absolute -inset-y-[6%] inset-x-0">
                 <Image
                   src={photos.olivierDrogo}
@@ -60,8 +61,10 @@ export function HomeHero() {
                   fill
                   priority
                   quality={90}
-                  // Photo paysage dans un cadre vertical : recadrée, elle s'affiche ~1,9× plus large que le cadre
-                  sizes={`(min-width: 1024px) ${coverVw(photos.olivierDrogo, 4 / 5, 38)}vw, ${coverVw(photos.olivierDrogo, 4 / 3, 100)}vw`}
+                  // Cadre à hauteur de fenêtre : recadrée, la photo s'affiche bien plus large que
+                  // le cadre (souvent ~80 % de l'écran). On demande donc la pleine largeur ; Next
+                  // plafonne de toute façon à la taille de la source (2160 px).
+                  sizes="(min-width: 1024px) 100vw, 200vw"
                   className="object-cover object-[62%_40%]"
                 />
               </motion.div>
