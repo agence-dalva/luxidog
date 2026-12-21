@@ -6,7 +6,7 @@ import { DeleteButton, EventForm, LoginForm, LogoutButton, MarkReadButton } from
 import { isAdmin } from "@/lib/auth";
 import { getEvents } from "@/lib/events";
 import { eventCategories, formatEventDate, formatTime } from "@/lib/events-shared";
-import { readMessages } from "@/lib/messages";
+import { describeEvent, readMessages } from "@/lib/messages";
 
 export const metadata: Metadata = {
   title: "Espace gérant",
@@ -131,6 +131,16 @@ async function Dashboard() {
                     )}
                     {m.dogInfo && ` · ${m.dogInfo}`}
                   </p>
+                  {m.event && (
+                    // Demande de réservation : l'événement tel qu'il était au moment de l'envoi
+                    <p className="mt-3 flex items-start gap-2 rounded-site border border-fauve/25 bg-sand/60 px-4 py-2.5 text-sm">
+                      <CalendarDays className="mt-0.5 size-4 shrink-0 text-fauve-dark" aria-hidden />
+                      <span>
+                        <span className="font-medium">Réservation : {m.event.title}</span>
+                        <span className="text-muted-foreground"> — {describeEvent(m.event)}</span>
+                      </span>
+                    </p>
+                  )}
                   <p className="mt-3 whitespace-pre-line">{m.message}</p>
                 </div>
                 <div className="flex items-start gap-1">

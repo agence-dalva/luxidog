@@ -1,11 +1,13 @@
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { ContactForm } from "@/components/contact/contact-form";
+import { ContactForm, type BookableEvent } from "@/components/contact/contact-form";
 import { DogSketch } from "@/components/site/dog-sketch";
 import { MapEmbed } from "@/components/contact/map-embed";
 import { Reveal } from "@/components/site/reveal";
 import { FacebookIcon, InstagramIcon } from "@/components/site/social-icons";
+import { getEvents } from "@/lib/events";
+import { formatEventDate, formatTime } from "@/lib/events-shared";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -78,7 +80,7 @@ export default function ContactPage() {
               <h1 className="font-serif text-4xl">Écrivez-nous</h1>
               <p className="mt-2 mb-8 text-muted-foreground">Nous vous répondons personnellement, au plus vite.</p>
               <Suspense fallback={<div className="min-h-[520px]" />}>
-                <ContactForm />
+                <ContactFormWithEvents />
               </Suspense>
             </div>
           </Reveal>
@@ -90,6 +92,24 @@ export default function ContactPage() {
       </section>
     </>
   );
+}
+
+/** Les événements à venir, déjà mis en forme, pour pouvoir en réserver un depuis le formulaire. */
+async function ContactFormWithEvents() {
+  const { upcoming } = await getEvents();
+  const events: BookableEvent[] = upcoming.map((e) => ({
+    id: e.id,
+    title: e.title,
+    date: formatEventDate(e.date),
+    shortDate: new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "short", timeZone: "UTC" }).format(
+      new Date(`${e.date}T00:00:00Z`),
+    ),
+    time: formatTime(e.startTime) + (e.endTime ? ` – ${formatTime(e.endTime)}` : ""),
+    location: e.location,
+    price: e.price,
+    spots: e.spots,
+  }));
+  return <ContactForm events={events} />;
 }
 
 function Info({

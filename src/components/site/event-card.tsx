@@ -7,6 +7,7 @@ import {
   formatTime,
   type LuxiEvent,
 } from "@/lib/events-shared";
+import { LinkButton } from "@/components/site/primitives";
 import { cn } from "@/lib/utils";
 import { fr } from "@/lib/typo";
 
@@ -52,6 +53,15 @@ export function EventCard({ event, past = false }: { event: LuxiEvent; past?: bo
           {event.price && <Meta icon={Ticket}>{event.price}</Meta>}
           {event.spots && <Meta icon={Users}>{event.spots}</Meta>}
         </div>
+        {!past && (
+          // Ouvre le formulaire de contact avec cet événement déjà choisi
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+            <p className="font-serif text-xl italic text-forest-800">Envie de participer ?</p>
+            <LinkButton href={`/contact?evenement=${event.id}`} variant="dark">
+              Réserver ma place
+            </LinkButton>
+          </div>
+        )}
       </div>
     </article>
   );

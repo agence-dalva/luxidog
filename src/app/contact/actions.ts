@@ -1,7 +1,8 @@
 "use server";
 
 import { z } from "zod";
-import { saveMessage, sendAcknowledgement, sendMessageEmail } from "@/lib/messages";
+import { getEvents } from "@/lib/events";
+import { type EventRef, saveMessage, sendAcknowledgement, sendMessageEmail } from "@/lib/messages";
 import { clientIp, rateLimiter } from "@/lib/rate-limit";
 import { contactSubjects } from "./subjects";
 
@@ -19,6 +20,7 @@ const schema = z.object({
     .optional(),
   subject: z.enum(contactSubjects, "Choisissez un objet."),
   dogInfo: line(200).optional(),
+  eventId: z.uuid().optional(),
   message: z.string().trim().min(10, "Votre message est un peu court.").max(5000),
   consent: z.literal("on", "Merci d'accepter que nous utilisions vos données pour vous répondre."),
 });
@@ -45,6 +47,7 @@ export async function sendContact(_prev: ContactState, formData: FormData): Prom
     ...raw,
     phone: raw.phone || undefined,
     dogInfo: raw.dogInfo || undefined,
+    eventId: raw.eventId || undefined,
   });
 
   if (!parsed.success) {
@@ -66,8 +69,26 @@ export async function sendContact(_prev: ContactState, formData: FormData): Prom
   }
   contactLimit.hit(ip);
 
-  const { name, email, phone, subject, dogInfo, message } = parsed.data;
-  const saved = await saveMessage({ name, email, phone, subject, dogInfo, message });
+  const { name, email, phone, subject, dogInfo, eventId, message } = parsed.data;
+
+  // Réservation : l'événement doit exister et être encore à venir ; on en garde une copie
+  // (date, lieu, prix…) pour que le message reste lisible même si l'événement change.
+  let event: EventRef | undefined;
+  if (eventId && subject === "Événements & balades") {
+    const found = (await getEvents()).upcoming.find((e) => e.id === eventId);
+    if (!found) {
+      return {
+        status: "error",
+        message: "Certains champs sont à corriger.",
+        fieldErrors: { eventId: ["Cet événement n'est plus disponible. Choisissez-en un autre."] },
+        values: { ...raw, eventId: "" },
+      };
+    }
+    const { id, title, date, startTime, endTime, location, price } = found;
+    event = { id, title, date, startTime, endTime, location, price };
+  }
+
+  const saved = await saveMessage({ name, email, phone, subject, dogInfo, event, message });
 
   // Le message est déjà enregistré : un échec d'envoi ne bloque pas l'internaute
   const [notification, acknowledgement] = await Promise.allSettled([

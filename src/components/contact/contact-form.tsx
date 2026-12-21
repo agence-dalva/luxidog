@@ -1,11 +1,11 @@
 "use client";
 
-import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
+import { ArrowRight, CalendarDays, CheckCircle2, Loader2, MapPin, Ticket, Users } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useActionState, useEffect, useState } from "react";
 import { toast } from "sonner";
 import { sendContact, type ContactState } from "@/app/contact/actions";
-import { contactSubjects } from "@/app/contact/subjects";
+import { contactSubjects, type ContactSubject } from "@/app/contact/subjects";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -18,19 +18,58 @@ const presets: Record<string, (typeof contactSubjects)[number]> = {
   evenement: "Événements & balades",
 };
 
+const EVENTS_SUBJECT: ContactSubject = "Événements & balades";
+
+/** Événement à venir, déjà mis en forme côté serveur */
+export type BookableEvent = {
+  id: string;
+  title: string;
+  /** « Samedi 3 janvier 2027 » */
+  date: string;
+  /** « 3 janv. », pour la liste déroulante */
+  shortDate: string;
+  /** « 9h30 – 12h00 » */
+  time: string;
+  location: string;
+  price?: string;
+  spots?: string;
+};
+
 const fieldClass =
   "h-12 rounded-site border-border bg-background px-4 text-base shadow-none focus-visible:border-fauve focus-visible:ring-fauve/20";
 
-export function ContactForm() {
+const selectClass = cn(
+  fieldClass,
+  "w-full appearance-none border bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%235b655d%22 stroke-width=%222%22><path d=%22m6 9 6 6 6-6%22/></svg>')] bg-[position:right_1rem_center] bg-no-repeat pr-10 outline-none focus-visible:ring-3",
+);
+
+export function ContactForm({ events = [] }: { events?: BookableEvent[] }) {
   const [formKey, setFormKey] = useState(0);
-  return <ContactFormInner key={formKey} onReset={() => setFormKey((k) => k + 1)} />;
+  return <ContactFormInner key={formKey} events={events} onReset={() => setFormKey((k) => k + 1)} />;
 }
 
-function ContactFormInner({ onReset }: { onReset: () => void }) {
+function ContactFormInner({ events, onReset }: { events: BookableEvent[]; onReset: () => void }) {
   const params = useSearchParams();
-  const preset = presets[params.get("sujet") ?? ""];
+  // « Réserver ma place » sur un événement : ?evenement=<id> le présélectionne
+  const linkedEvent = events.find((e) => e.id === params.get("evenement"));
+  const preset = linkedEvent ? EVENTS_SUBJECT : presets[params.get("sujet") ?? ""];
   const [state, action, pending] = useActionState<ContactState, FormData>(sendContact, { status: "idle" });
   const v = state.values ?? {};
+  const [subject, setSubject] = useState<string>(preset ?? "");
+  const [eventId, setEventId] = useState(linkedEvent?.id ?? "");
+
+  // Après une erreur, on reprend les valeurs renvoyées par le serveur
+  const [lastValues, setLastValues] = useState(state.values);
+  if (state.values !== lastValues) {
+    setLastValues(state.values);
+    if (state.values) {
+      setSubject(state.values.subject ?? "");
+      setEventId(state.values.eventId ?? "");
+    }
+  }
+
+  const showEvents = subject === EVENTS_SUBJECT && events.length > 0;
+  const selectedEvent = showEvents ? events.find((e) => e.id === eventId) : undefined;
 
   useEffect(() => {
     if (state.status === "success") toast.success("Message envoyé !");
@@ -83,9 +122,10 @@ function ContactFormInner({ onReset }: { onReset: () => void }) {
           <select
             id="subject"
             name="subject"
-            defaultValue={v.subject ?? preset ?? ""}
+            value={subject}
+            onChange={(e) => setSubject(e.target.value)}
             required
-            className={cn(fieldClass, "w-full appearance-none border bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%235b655d%22 stroke-width=%222%22><path d=%22m6 9 6 6 6-6%22/></svg>')] bg-[position:right_1rem_center] bg-no-repeat pr-10 outline-none focus-visible:ring-3")}
+            className={selectClass}
           >
             <option value="" disabled>
               Choisir…
@@ -99,6 +139,29 @@ function ContactFormInner({ onReset }: { onReset: () => void }) {
         </Field>
       </div>
 
+      {showEvents && (
+        <div className="grid gap-3">
+          <Field label="Événement" htmlFor="eventId" optional error={err("eventId")}>
+            <select
+              id="eventId"
+              name="eventId"
+              value={eventId}
+              onChange={(e) => setEventId(e.target.value)}
+              className={selectClass}
+              aria-invalid={!!err("eventId")}
+            >
+              <option value="">Pas d&apos;événement précis</option>
+              {events.map((e) => (
+                <option key={e.id} value={e.id}>
+                  {e.shortDate} · {e.title}
+                </option>
+              ))}
+            </select>
+          </Field>
+          {selectedEvent && <EventRecap event={selectedEvent} />}
+        </div>
+      )}
+
       <Field label="Votre chien" htmlFor="dogInfo" optional hint="Race, âge, sexe…" error={err("dogInfo")}>
         <Input id="dogInfo" name="dogInfo" defaultValue={v.dogInfo} placeholder="Ex. : malinois mâle de 2 ans" className={fieldClass} aria-invalid={!!err("dogInfo")} />
       </Field>
@@ -110,7 +173,11 @@ function ContactFormInner({ onReset }: { onReset: () => void }) {
           defaultValue={v.message}
           rows={6}
           required
-          placeholder="Décrivez-nous votre situation ou votre projet…"
+          placeholder={
+            selectedEvent
+              ? "Combien serez-vous, avec combien de chiens ? Une question sur le déroulé ?"
+              : "Décrivez-nous votre situation ou votre projet…"
+          }
           className="min-h-40 rounded-site border-border bg-background px-4 py-3 text-base shadow-none focus-visible:border-fauve focus-visible:ring-fauve/20"
           aria-invalid={!!err("message")}
         />
@@ -138,6 +205,37 @@ function ContactFormInner({ onReset }: { onReset: () => void }) {
         )}
       </button>
     </form>
+  );
+}
+
+/** Rappel de l'événement choisi : on sait exactement à quoi on s'inscrit */
+function EventRecap({ event }: { event: BookableEvent }) {
+  return (
+    <div className="rounded-site border border-fauve/25 bg-sand/60 px-5 py-4">
+      <p className="font-serif text-xl leading-snug">{event.title}</p>
+      <ul className="mt-3 grid gap-x-6 gap-y-1.5 text-sm text-forest-800 sm:grid-cols-2">
+        <li className="flex items-center gap-2">
+          <CalendarDays className="size-4 shrink-0 text-fauve-dark" aria-hidden />
+          {event.date}, {event.time}
+        </li>
+        <li className="flex items-center gap-2">
+          <MapPin className="size-4 shrink-0 text-fauve-dark" aria-hidden />
+          {event.location}
+        </li>
+        {event.price && (
+          <li className="flex items-center gap-2">
+            <Ticket className="size-4 shrink-0 text-fauve-dark" aria-hidden />
+            {event.price}
+          </li>
+        )}
+        {event.spots && (
+          <li className="flex items-center gap-2">
+            <Users className="size-4 shrink-0 text-fauve-dark" aria-hidden />
+            {event.spots}
+          </li>
+        )}
+      </ul>
+    </div>
   );
 }
 
