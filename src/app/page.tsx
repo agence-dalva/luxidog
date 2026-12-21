@@ -4,6 +4,7 @@ import Link from "next/link";
 import { HomeHero } from "@/components/home/home-hero";
 import { HorizontalGallery } from "@/components/home/horizontal-gallery";
 import { ParallaxImage } from "@/components/home/parallax-image";
+import { StackCards } from "@/components/home/stack-cards";
 import { CtaBand } from "@/components/site/cta-band";
 import { EventCard } from "@/components/site/event-card";
 import { LinkButton, SectionTitle } from "@/components/site/primitives";
@@ -213,24 +214,10 @@ function FormationSpotlight() {
             </Reveal>
           </div>
         </div>
-        {/* Modules : cartes qui s'empilent les unes sur les autres au défilement (CSS sticky, sans JS) */}
-        <ol className="space-y-5 lg:col-span-7 lg:pb-24">
-          {formationModules.map((m, i) => (
-            <li key={m.title} className="lg:sticky" style={{ top: `calc(7.5rem + ${i * 1.1}rem)` }}>
-              <Reveal y={40}>
-                <div className="flex gap-6 rounded-site border border-cream/10 bg-linear-to-br from-forest-800 to-forest-900 p-7 shadow-deep md:gap-8 md:p-10">
-                  <span className="grid size-12 shrink-0 place-items-center rounded-full bg-fauve font-serif text-xl text-forest-950">
-                    {i + 1}
-                  </span>
-                  <div>
-                    <h3 className="font-serif text-3xl leading-tight md:text-4xl">{fr(m.title)}</h3>
-                    <p className="mt-3 max-w-lg text-cream/65">{fr(m.text)}</p>
-                  </div>
-                </div>
-              </Reveal>
-            </li>
-          ))}
-        </ol>
+        {/* Modules : cartes qui s'empilent et reculent au défilement */}
+        <div className="lg:col-span-7">
+          <StackCards items={formationModules} />
+        </div>
       </div>
     </section>
   );
