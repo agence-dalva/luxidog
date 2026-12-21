@@ -88,8 +88,9 @@ export function HomeHero() {
             </div>
           </HeroFade>
 
-          {/* Note Google, posée à cheval sur la photo */}
-          <HeroFade delay={1.05}>
+          {/* Note Google, posée à cheval sur la photo. Le conteneur est calé en bas de la photo :
+              pendant l'animation (transform), c'est lui qui sert de repère à la carte. */}
+          <HeroFade delay={1.05} className="absolute inset-x-0 bottom-0">
             <a
               href={site.socials.google}
               target="_blank"
