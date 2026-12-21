@@ -55,7 +55,7 @@ export default async function EvenementsPage() {
         <Reveal className="mt-16">
           <div className="flex flex-col items-start gap-6 rounded-site bg-sand p-8 shadow-card md:flex-row md:items-center md:justify-between md:p-10">
             <div>
-              <p className="font-serif text-3xl">Envie de participer ?</p>
+              <p className="font-serif text-3xl">Envie de participer ?</p>
               <p className="mt-2 text-muted-foreground">
                 Les places sont limitées : réservez par téléphone ou via le formulaire de contact.
               </p>

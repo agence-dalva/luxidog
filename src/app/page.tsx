@@ -71,7 +71,7 @@ function Manifesto() {
         <div className="lg:col-span-7">
           <Reveal>
             <p className="font-serif text-[clamp(2rem,3.6vw,3.25rem)] leading-[1.1] text-forest-900">
-              Un chien n&apos;est jamais « méchant » ni « têtu » :{" "}
+              Un chien n&apos;est jamais « méchant » ni « têtu » :{" "}
               <span className="text-fauve-dark italic">il communique.</span> Notre métier, c&apos;est
               de traduire ce qu&apos;il exprime et de vous donner les clés pour lui répondre.
             </p>

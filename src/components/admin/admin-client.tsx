@@ -140,9 +140,9 @@ export function DeleteButton({
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Supprimer {kind === "event" ? "cet événement" : "ce message"} ?</AlertDialogTitle>
+          <AlertDialogTitle>Supprimer {kind === "event" ? "cet événement" : "ce message"} ?</AlertDialogTitle>
           <AlertDialogDescription>
-            « {label} » sera définitivement supprimé{kind === "event" ? " du site" : ""}.
+            « {label} » sera définitivement supprimé{kind === "event" ? " du site" : ""}.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>

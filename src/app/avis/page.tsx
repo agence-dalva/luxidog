@@ -9,6 +9,7 @@ import { VideoCard } from "@/components/site/video-card";
 import { testimonials } from "@/lib/content";
 import { photos, videos } from "@/lib/media";
 import { site } from "@/lib/site";
+import { fr } from "@/lib/typo";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
@@ -53,7 +54,7 @@ export default function AvisPage() {
           <figure className="mx-auto max-w-5xl text-center">
             <Quote className="mx-auto size-10 text-fauve" />
             <blockquote className="mt-8 font-serif text-[clamp(2rem,4.4vw,3.75rem)] leading-[1.08]">
-              « {featured.quote} »
+              « {fr(featured.quote)} »
             </blockquote>
             <figcaption className="mt-8 flex flex-col items-center gap-2">
               <Stars count={featured.rating} />
@@ -74,7 +75,7 @@ export default function AvisPage() {
               )}
             >
               <Stars count={t.rating} />
-              <blockquote className="mt-5 font-serif text-2xl leading-snug">« {t.quote} »</blockquote>
+              <blockquote className="mt-5 font-serif text-2xl leading-snug">« {fr(t.quote)} »</blockquote>
               <div className={cn("mt-6 border-t pt-5", i % 3 === 1 ? "border-cream/10" : "border-border")}>
                 <p className="font-medium">{t.name}</p>
                 <p className={cn("text-sm", i % 3 === 1 ? "text-cream/60" : "text-muted-foreground")}>

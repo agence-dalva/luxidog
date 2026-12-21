@@ -39,7 +39,7 @@ export default function PensionPage() {
               <SectionTitle>Les situations que nous accompagnons.</SectionTitle>
               <p className="mt-6 text-lg text-muted-foreground">
                 La rééducation s&apos;adresse aux chiens dont le comportement met en difficulté
-                leur famille ou leur entourage. Aucun chien n&apos;est « perdu » : il a besoin
+                leur famille ou leur entourage. Aucun chien n&apos;est « perdu » : il a besoin
                 qu&apos;on le comprenne, puis qu&apos;on lui donne un cadre.
               </p>
             </Reveal>
