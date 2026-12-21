@@ -8,6 +8,7 @@ import { PensionTimeline } from "@/components/home/pension-timeline";
 import { StackCards } from "@/components/home/stack-cards";
 import { CtaBand } from "@/components/site/cta-band";
 import { EventCard } from "@/components/site/event-card";
+import { DogSketch } from "@/components/site/dog-sketch";
 import { LinkButton, SectionTitle } from "@/components/site/primitives";
 import { Reveal, RevealGroup, RevealItem } from "@/components/site/reveal";
 import { VideoCard } from "@/components/site/video-card";
@@ -138,7 +139,8 @@ function Pillars() {
   ];
 
   return (
-    <section className="mx-auto max-w-site px-5 pb-28 md:px-8 xl:px-12 md:pb-40">
+    <section className="relative mx-auto max-w-site px-5 pb-28 md:px-8 xl:px-12 md:pb-40">
+      <DogSketch pose="assis" className="-top-44 right-8 hidden w-32 text-forest-900/55 xl:right-12 xl:block" />
       <div className="mb-14 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <Reveal>
           <SectionTitle>Ce que nous faisons, et ce que nous faisons bien.</SectionTitle>
@@ -177,7 +179,8 @@ function Pillars() {
 function FormationSpotlight() {
   return (
     <section className="bg-sand">
-      <div className="mx-auto max-w-site px-5 py-28 md:px-8 md:py-40 xl:px-12">
+      <div className="relative mx-auto max-w-site px-5 py-28 md:px-8 md:py-40 xl:px-12">
+        <DogSketch pose="galop" className="top-24 right-8 hidden w-[26rem] text-forest-900/50 md:top-32 xl:right-12 xl:block" />
         <Reveal>
           <SectionTitle>
             Faites du chien <span className="text-fauve-dark italic">votre métier.</span>
@@ -224,7 +227,8 @@ function PensionMethod() {
           <div className="lg:col-span-7">
             {/* Frise : grands chiffres reliés par un fil qui se remplit au défilement */}
             <PensionTimeline steps={pensionSteps} />
-            <Reveal className="mt-10">
+            <Reveal className="relative mt-10">
+              <DogSketch pose="dort" className="-top-6 right-4 hidden w-64 text-forest-900/50 md:block" />
               <LinkButton href="/pension-reeducation" variant="dark">
                 Tout savoir sur la pension
               </LinkButton>
@@ -258,7 +262,8 @@ function PensionMethod() {
 function Testimonials() {
   return (
     <section className="grain relative overflow-hidden bg-forest-900 py-28 text-cream md:py-36">
-      <div className="mx-auto mb-14 max-w-site px-5 md:px-8 xl:px-12">
+      <div className="relative mx-auto mb-14 max-w-site px-5 md:px-8 xl:px-12">
+        <DogSketch pose="aboie" className="-top-6 right-8 hidden w-72 text-cream/40 xl:right-12 xl:block" />
         <Reveal>
           <SectionTitle>
             {site.rating.value}/5, et des chiens <span className="text-fauve-light italic">transformés.</span>
@@ -283,7 +288,8 @@ async function UpcomingEvents() {
   const next = upcoming.slice(0, 2);
 
   return (
-    <section className="mx-auto max-w-site px-5 py-28 md:px-8 xl:px-12 md:py-40">
+    <section className="relative mx-auto max-w-site px-5 py-28 md:px-8 xl:px-12 md:py-40">
+      <DogSketch pose="couche" className="top-24 right-8 hidden w-80 text-forest-900/50 md:top-32 xl:right-12 xl:block" />
       <div className="mb-14">
         <Reveal>
           <SectionTitle>Balades, stages & rendez-vous.</SectionTitle>

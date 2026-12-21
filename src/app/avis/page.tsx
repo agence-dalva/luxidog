@@ -2,6 +2,7 @@ import { Quote } from "lucide-react";
 import type { Metadata } from "next";
 import { CtaBand } from "@/components/site/cta-band";
 import { PageHero } from "@/components/site/page-hero";
+import { DogSketch } from "@/components/site/dog-sketch";
 import { LinkButton, SectionTitle, Stars } from "@/components/site/primitives";
 import { Reveal, RevealGroup, RevealItem } from "@/components/site/reveal";
 import { GoogleIcon } from "@/components/site/social-icons";
@@ -48,7 +49,8 @@ export default function AvisPage() {
         </a>
       </PageHero>
 
-      <section className="mx-auto max-w-site px-5 py-28 md:px-8 xl:px-12 md:py-36">
+      <section className="relative mx-auto max-w-site px-5 py-28 md:px-8 xl:px-12 md:py-36">
+        <DogSketch pose="heureux" className="top-24 left-8 hidden w-28 text-forest-900/50 xl:left-12 xl:block" />
         {/* Avis à la une */}
         <Reveal>
           <figure className="mx-auto max-w-5xl text-center">

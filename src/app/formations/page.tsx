@@ -4,6 +4,7 @@ import { ParallaxImage } from "@/components/home/parallax-image";
 import { CtaBand } from "@/components/site/cta-band";
 import { FaqSection } from "@/components/site/faq";
 import { PageHero } from "@/components/site/page-hero";
+import { DogSketch } from "@/components/site/dog-sketch";
 import { LinkButton, SectionTitle } from "@/components/site/primitives";
 import { Reveal, RevealGroup, RevealItem } from "@/components/site/reveal";
 import { VideoCard } from "@/components/site/video-card";
@@ -54,7 +55,8 @@ export default function FormationsPage() {
       </PageHero>
 
       {/* Pour qui */}
-      <section className="mx-auto max-w-site px-5 py-28 md:px-8 xl:px-12 md:py-36">
+      <section className="relative mx-auto max-w-site px-5 py-28 md:px-8 xl:px-12 md:py-36">
+        <DogSketch pose="assis" className="right-8 hidden top-14 w-32 md:top-20 text-forest-900/50 xl:right-12 xl:block" />
         <Reveal>
           <SectionTitle>Trois profils, une même passion.</SectionTitle>
         </Reveal>
@@ -100,7 +102,8 @@ export default function FormationsPage() {
       </section>
 
       {/* Terrain */}
-      <section className="mx-auto max-w-site px-5 py-28 md:px-8 xl:px-12 md:py-36">
+      <section className="relative mx-auto max-w-site px-5 py-28 md:px-8 xl:px-12 md:py-36">
+        <DogSketch pose="galop" className="right-8 hidden top-28 w-[24rem] md:top-36 text-forest-900/50 xl:right-12 xl:block" />
         <Reveal>
           <SectionTitle>Le terrain, avant tout.</SectionTitle>
         </Reveal>

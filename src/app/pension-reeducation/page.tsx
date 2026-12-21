@@ -3,6 +3,7 @@ import { ParallaxImage } from "@/components/home/parallax-image";
 import { CtaBand } from "@/components/site/cta-band";
 import { FaqSection } from "@/components/site/faq";
 import { PageHero } from "@/components/site/page-hero";
+import { DogSketch } from "@/components/site/dog-sketch";
 import { LinkButton, SectionTitle } from "@/components/site/primitives";
 import { Reveal, RevealGroup, RevealItem } from "@/components/site/reveal";
 import { SensitiveImage } from "@/components/site/sensitive-image";
@@ -32,7 +33,8 @@ export default function PensionPage() {
       </PageHero>
 
       {/* Problématiques */}
-      <section className="mx-auto max-w-site px-5 py-28 md:px-8 xl:px-12 md:py-36">
+      <section className="relative mx-auto max-w-site px-5 py-28 md:px-8 xl:px-12 md:py-36">
+        <DogSketch pose="couche" className="right-8 hidden top-16 w-72 md:top-20 text-forest-900/50 xl:right-12 xl:block" />
         <Reveal>
           <SectionTitle>Les situations que nous accompagnons.</SectionTitle>
         </Reveal>
@@ -167,7 +169,8 @@ export default function PensionPage() {
       </section>
 
       {/* Passation */}
-      <section className="mx-auto max-w-site px-5 py-28 md:px-8 xl:px-12 md:py-36">
+      <section className="relative mx-auto max-w-site px-5 py-28 md:px-8 xl:px-12 md:py-36">
+        <DogSketch pose="heureux" className="right-8 hidden top-14 w-28 md:top-20 text-forest-900/50 xl:right-12 xl:block" />
         <Reveal>
           <SectionTitle>Vous repartez avec les bons gestes.</SectionTitle>
         </Reveal>

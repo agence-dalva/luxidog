@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { CtaBand } from "@/components/site/cta-band";
 import { EventCard } from "@/components/site/event-card";
 import { PageHero } from "@/components/site/page-hero";
+import { DogSketch } from "@/components/site/dog-sketch";
 import { LinkButton, SectionTitle } from "@/components/site/primitives";
 import { Reveal, RevealGroup, RevealItem } from "@/components/site/reveal";
 import { FacebookIcon, InstagramIcon } from "@/components/site/social-icons";
@@ -27,7 +28,8 @@ export default async function EvenementsPage() {
         imagePosition="50% 45%"
       />
 
-      <section className="mx-auto max-w-site px-5 py-28 md:px-8 xl:px-12 md:py-36">
+      <section className="relative mx-auto max-w-site px-5 py-28 md:px-8 xl:px-12 md:py-36">
+        <DogSketch pose="galop" className="right-8 hidden top-28 w-[24rem] md:top-36 text-forest-900/50 xl:right-12 xl:block" />
         <Reveal>
           <SectionTitle className="mb-14">Les prochaines dates.</SectionTitle>
         </Reveal>
