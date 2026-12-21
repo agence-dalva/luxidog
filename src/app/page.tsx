@@ -175,28 +175,30 @@ function Pillars() {
 
 function FormationSpotlight() {
   return (
-    <section className="grain relative bg-forest-950 text-cream">
+    <section className="bg-sand">
       <div className="mx-auto max-w-site px-5 py-28 md:px-8 md:py-40 xl:px-12">
         <Reveal>
           <SectionTitle>
-            Faites du chien <span className="text-fauve-light italic">votre métier.</span>
+            Faites du chien <span className="text-fauve-dark italic">votre métier.</span>
           </SectionTitle>
         </Reveal>
         <div className="mt-16 grid items-start gap-16 lg:grid-cols-12">
-          <div className="lg:col-span-5">
+          {/* Vidéo d'abord, puis le texte, puis l'action. La colonne s'étire sur toute
+              la hauteur des cartes pour que son contenu reste collé pendant la pile. */}
+          <div className="lg:col-span-5 lg:self-stretch">
             <div className="lg:sticky lg:top-32">
               <Reveal>
-                <p className="max-w-md text-lg text-cream/70">
-                  Reconversion, professionnels du monde canin ou passionnés : notre formation
-                  d&apos;éducateur canin vous transmet un savoir-faire de terrain, éprouvé chaque jour
-                  auprès de chiens de tous profils.
+                <VideoCard video={videos.agilityDrogo} />
+              </Reveal>
+              <Reveal delay={0.1}>
+                <p className="mt-10 max-w-md text-lg text-forest-900/75">
+                  {fr(
+                    "Reconversion, professionnels du monde canin ou passionnés : notre formation d'éducateur canin vous transmet un savoir-faire de terrain, éprouvé chaque jour auprès de chiens de tous profils.",
+                  )}
                 </p>
-                <div className="mt-10">
+                <div className="mt-8">
                   <LinkButton href="/formations">Découvrir la formation</LinkButton>
                 </div>
-              </Reveal>
-              <Reveal delay={0.2} className="mt-14 hidden lg:block">
-                <VideoCard video={videos.agilityDrogo} className="[&_figcaption]:text-cream/50" />
               </Reveal>
             </div>
           </div>
