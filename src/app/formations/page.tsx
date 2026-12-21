@@ -2,7 +2,7 @@ import { Check } from "lucide-react";
 import type { Metadata } from "next";
 import { ParallaxImage } from "@/components/home/parallax-image";
 import { CtaBand } from "@/components/site/cta-band";
-import { Faq } from "@/components/site/faq";
+import { FaqSection } from "@/components/site/faq";
 import { PageHero } from "@/components/site/page-hero";
 import { LinkButton, SectionTitle } from "@/components/site/primitives";
 import { Reveal, RevealGroup, RevealItem } from "@/components/site/reveal";
@@ -140,12 +140,12 @@ export default function FormationsPage() {
       </section>
 
       {/* FAQ */}
-      <section className="mx-auto max-w-4xl px-5 pb-28 md:px-8 md:pb-36">
-        <Reveal>
-          <SectionTitle className="mb-12">Vous vous demandez…</SectionTitle>
-          <Faq items={formationFaq} />
-        </Reveal>
-      </section>
+      <FaqSection
+        title="Vous vous demandez…"
+        items={formationFaq}
+        image={photos.raygalChiot}
+        imageAlt="Raygal, jeune berger malinois"
+      />
 
       <CtaBand
         title="Prêt à vous lancer ?"

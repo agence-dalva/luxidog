@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { ParallaxImage } from "@/components/home/parallax-image";
 import { CtaBand } from "@/components/site/cta-band";
-import { Faq } from "@/components/site/faq";
+import { FaqSection } from "@/components/site/faq";
 import { PageHero } from "@/components/site/page-hero";
 import { LinkButton, SectionTitle } from "@/components/site/primitives";
 import { Reveal, RevealGroup, RevealItem } from "@/components/site/reveal";
@@ -183,19 +182,13 @@ export default function PensionPage() {
       </section>
 
       {/* FAQ */}
-      <section className="mx-auto max-w-site px-5 pb-28 md:px-8 xl:px-12 md:pb-36">
-        <div className="grid gap-12 lg:grid-cols-12">
-          <Reveal className="lg:col-span-4">
-            <SectionTitle>Avant de nous confier votre chien.</SectionTitle>
-            <div className="relative mt-10 hidden aspect-square overflow-hidden rounded-site shadow-photo lg:block">
-              <Image src={photos.huskyEau} alt="Prince, husky, nage vers l'objectif" fill sizes="30vw" placeholder="blur" className="object-cover" />
-            </div>
-          </Reveal>
-          <Reveal className="lg:col-span-8" delay={0.1}>
-            <Faq items={pensionFaq} />
-          </Reveal>
-        </div>
-      </section>
+      <FaqSection
+        title="Avant de nous confier votre chien."
+        items={pensionFaq}
+        image={photos.huskyEau}
+        imageAlt="Prince, husky, nage vers l'objectif"
+        imagePosition="45% 50%"
+      />
 
       <CtaBand
         title="Votre chien vous inquiète ?"
