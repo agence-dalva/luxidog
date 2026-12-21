@@ -52,7 +52,7 @@ export function HorizontalGallery({ items }: { items: Item[] }) {
                     src={item.src}
                     alt={item.alt}
                     fill
-                    sizes="52vw"
+                    sizes={item.wide ? "52vw" : "30vw"}
                     placeholder="blur"
                     className="object-cover"
                   />

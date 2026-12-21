@@ -29,8 +29,8 @@ export function HomeHero() {
             alt="Olivier, éducateur Luxi Dog, accroupi au bord d'un lac aux côtés de Drogo, son berger malinois"
             fill
             priority
-            placeholder="blur"
-            sizes="100vw"
+            quality={90}
+            sizes="(min-width: 1024px) 66vw, 100vw"
             className="object-cover object-[62%_40%]"
           />
         </div>

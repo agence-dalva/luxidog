@@ -24,8 +24,8 @@ export default async function EvenementsPage() {
         eyebrow="Agenda"
         title="Balades, stages & rendez-vous."
         intro="Des moments pour progresser ensemble, rencontrer d'autres passionnés et offrir à votre chien de belles sorties encadrées."
-        image={photos.balladeForet}
-        imagePosition="50% 65%"
+        image={photos.balladeForetPaysage}
+        imagePosition="50% 40%"
       />
 
       <section className="mx-auto max-w-7xl px-5 py-28 md:px-8 md:py-36">

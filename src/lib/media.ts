@@ -1,5 +1,6 @@
 /* Photos du client, importées statiquement : Next génère tailles, formats modernes et flou de chargement. */
 import balladeForet from "../../public/media/photos/balade-foret.jpg";
+import balladeForetPaysage from "../../public/media/photos/balade-foret-paysage.jpg";
 import chiensCamion from "../../public/media/photos/chiens-camion.jpg";
 import drogoEauCourse from "../../public/media/photos/drogo-eau-course.jpg";
 import drogoEauSaut from "../../public/media/photos/drogo-eau-saut.jpg";
@@ -19,6 +20,8 @@ import tobyMorsure2 from "../../public/media/photos/toby-morsure-2.jpg";
 
 export const photos = {
   balladeForet,
+  /** Recadrage paysage de balade-foret : pour les grands bandeaux (moins de pixels à décoder) */
+  balladeForetPaysage,
   chiensCamion,
   drogoEauCourse,
   drogoEauSaut,

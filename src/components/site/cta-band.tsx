@@ -16,12 +16,12 @@ export function CtaBand({
     <section className="px-3 py-3 md:px-5 md:py-5">
       <div className="relative isolate overflow-hidden rounded-site bg-forest-900 text-cream">
         <Image
-          src={photos.balladeForet}
+          src={photos.balladeForetPaysage}
           alt=""
           fill
           sizes="100vw"
           placeholder="blur"
-          className="-z-10 object-cover object-[50%_58%] opacity-70"
+          className="-z-10 object-cover object-[50%_45%] opacity-70"
         />
         <div className="absolute inset-0 -z-10 bg-linear-to-r from-forest-950 via-forest-950/75 to-forest-950/10" />
         <div className="mx-auto grid max-w-7xl gap-10 px-6 py-24 md:px-12 md:py-32 lg:grid-cols-12 lg:items-end">
