@@ -71,10 +71,10 @@ function StackCard({
           aria-hidden
           className="absolute inset-0 bg-[radial-gradient(110%_90%_at_0%_0%,rgb(224_164_108/0.16),transparent_55%),linear-gradient(to_bottom_right,var(--color-forest-800),var(--color-forest-900)_70%)]"
         />
-        <div className="relative grid grid-cols-[auto_1fr] items-start gap-6 p-8 md:gap-10 md:p-12">
+        <div className="relative grid grid-cols-[3.5rem_1fr] items-start gap-6 p-8 md:grid-cols-[5.5rem_1fr] md:gap-8 md:p-12">
           <span
             aria-hidden
-            className="bg-linear-to-b from-fauve-light to-fauve-dark bg-clip-text font-serif text-6xl leading-[0.85] text-transparent italic md:text-8xl"
+            className="bg-linear-to-b from-fauve-light to-fauve-dark bg-clip-text pr-[0.15em] font-serif text-6xl leading-[0.85] text-transparent italic md:text-8xl"
           >
             {index + 1}
           </span>
