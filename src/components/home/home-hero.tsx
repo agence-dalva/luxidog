@@ -5,7 +5,7 @@ import { motion, useScroll, useTransform } from "motion/react";
 import Image from "next/image";
 import { useRef } from "react";
 import { HeroFade } from "@/components/site/hero-fade";
-import { Eyebrow, LinkButton, Stars } from "@/components/site/primitives";
+import { LinkButton, Stars } from "@/components/site/primitives";
 import { WordsReveal } from "@/components/site/reveal";
 import { GoogleIcon } from "@/components/site/social-icons";
 import { photos } from "@/lib/media";
@@ -40,11 +40,7 @@ export function HomeHero() {
       <div className="absolute inset-y-0 left-0 -z-10 hidden w-[56%] bg-linear-to-r from-forest-950 from-60% to-transparent lg:block" />
 
       <motion.div style={{ opacity }} className="mx-auto w-full max-w-site px-5 pt-32 pb-12 md:px-8 md:pb-16">
-        <HeroFade>
-          <Eyebrow tone="light">Éducateurs comportementalistes canins · Haute-Saône</Eyebrow>
-        </HeroFade>
-
-        <h1 className="mt-7 max-w-5xl font-serif text-[clamp(3.2rem,9vw,8rem)] leading-[0.92] tracking-[-0.02em]">
+        <h1 className="max-w-5xl font-serif text-[clamp(3.2rem,9vw,8rem)] leading-[0.92] tracking-[-0.02em]">
           <WordsReveal text="Votre chien a des choses à dire." delay={0.2} />
           <br />
           <span className="text-fauve-light italic">

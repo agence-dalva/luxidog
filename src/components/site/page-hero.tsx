@@ -1,19 +1,16 @@
 import Image, { type StaticImageData } from "next/image";
-import { Eyebrow } from "@/components/site/primitives";
 import { WordsReveal } from "@/components/site/reveal";
 import { HeroFade } from "@/components/site/hero-fade";
 import { fr } from "@/lib/typo";
 
 /** En-tête des pages intérieures : grande photo, titre révélé mot par mot. */
 export function PageHero({
-  eyebrow,
   title,
   intro,
   image,
   imagePosition = "center",
   children,
 }: {
-  eyebrow: string;
   title: string;
   intro?: string;
   image: StaticImageData;
@@ -38,10 +35,7 @@ export function PageHero({
       <div className="absolute inset-0 -z-10 bg-linear-to-r from-forest-950/70 to-transparent" />
 
       <div className="mx-auto w-full max-w-site px-5 pt-36 pb-16 md:px-8 md:pb-24">
-        <HeroFade>
-          <Eyebrow tone="light">{eyebrow}</Eyebrow>
-        </HeroFade>
-        <h1 className="mt-6 max-w-4xl font-serif text-[clamp(3rem,8vw,6.5rem)] leading-[0.95] tracking-[-0.015em]">
+        <h1 className="max-w-4xl font-serif text-[clamp(3rem,8vw,6.5rem)] leading-[0.95] tracking-[-0.015em]">
           <WordsReveal text={fr(title)} delay={0.15} />
         </h1>
         {intro && (

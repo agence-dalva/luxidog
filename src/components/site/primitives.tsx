@@ -2,29 +2,6 @@ import { ArrowRight, Star } from "lucide-react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
-export function Eyebrow({
-  children,
-  className,
-  tone = "dark",
-}: {
-  children: React.ReactNode;
-  className?: string;
-  tone?: "dark" | "light";
-}) {
-  return (
-    <p
-      className={cn(
-        "inline-flex items-center gap-3 text-xs font-medium tracking-[0.24em] uppercase",
-        tone === "dark" ? "text-fauve-dark" : "text-fauve-light",
-        className,
-      )}
-    >
-      <span className={cn("h-px w-8", tone === "dark" ? "bg-fauve-dark/60" : "bg-fauve-light/60")} />
-      {children}
-    </p>
-  );
-}
-
 export function SectionTitle({
   children,
   className,

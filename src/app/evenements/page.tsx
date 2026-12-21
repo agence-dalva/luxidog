@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { CtaBand } from "@/components/site/cta-band";
 import { EventCard } from "@/components/site/event-card";
 import { PageHero } from "@/components/site/page-hero";
-import { Eyebrow, LinkButton, SectionTitle } from "@/components/site/primitives";
+import { LinkButton, SectionTitle } from "@/components/site/primitives";
 import { Reveal, RevealGroup, RevealItem } from "@/components/site/reveal";
 import { FacebookIcon, InstagramIcon } from "@/components/site/social-icons";
 import { getEvents } from "@/lib/events";
@@ -21,7 +21,6 @@ export default async function EvenementsPage() {
   return (
     <>
       <PageHero
-        eyebrow="Agenda"
         title="Balades, stages & rendez-vous."
         intro="Des moments pour progresser ensemble, rencontrer d'autres passionnés et offrir à votre chien de belles sorties encadrées."
         image={photos.balladeForetPaysage}
@@ -30,8 +29,7 @@ export default async function EvenementsPage() {
 
       <section className="mx-auto max-w-site px-5 py-28 md:px-8 md:py-36">
         <Reveal>
-          <Eyebrow>À venir</Eyebrow>
-          <SectionTitle className="mt-5 mb-14">Les prochaines dates.</SectionTitle>
+          <SectionTitle className="mb-14">Les prochaines dates.</SectionTitle>
         </Reveal>
 
         {upcoming.length > 0 ? (
@@ -91,8 +89,7 @@ export default async function EvenementsPage() {
         {past.length > 0 && (
           <div className="mt-28">
             <Reveal>
-              <Eyebrow>Ils ont eu lieu</Eyebrow>
-              <SectionTitle className="mt-5 mb-14 text-[clamp(2rem,3.5vw,3rem)]">Événements passés.</SectionTitle>
+              <SectionTitle className="mb-14 text-[clamp(2rem,3.5vw,3rem)]">Événements passés.</SectionTitle>
             </Reveal>
             <RevealGroup className="grid gap-5">
               {past.slice(0, 6).map((event) => (

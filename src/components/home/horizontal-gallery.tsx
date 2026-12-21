@@ -3,7 +3,6 @@
 import { motion, useScroll, useTransform } from "motion/react";
 import Image, { type StaticImageData } from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { Eyebrow } from "@/components/site/primitives";
 
 type Item = { src: StaticImageData; alt: string; caption: string; wide?: boolean };
 
@@ -37,8 +36,7 @@ export function HorizontalGallery({ items }: { items: Item[] }) {
       <section ref={ref} className="relative hidden h-[320vh] bg-forest-950 text-cream lg:block">
         <div className="sticky top-0 flex h-svh flex-col justify-center overflow-hidden">
           <div className="mx-auto mb-10 w-full max-w-site px-8">
-            <Eyebrow tone="light">Sur le terrain</Eyebrow>
-            <h2 className="mt-5 font-serif text-[clamp(2.4rem,5vw,4.25rem)] leading-none">
+            <h2 className="font-serif text-[clamp(2.4rem,5vw,4.25rem)] leading-none">
               Le quotidien de la meute.
             </h2>
           </div>
@@ -67,8 +65,7 @@ export function HorizontalGallery({ items }: { items: Item[] }) {
       {/* Mobile / tablette : carrousel tactile */}
       <section className="bg-forest-950 py-20 text-cream lg:hidden">
         <div className="px-5 md:px-8">
-          <Eyebrow tone="light">Sur le terrain</Eyebrow>
-          <h2 className="mt-5 font-serif text-5xl leading-none">Le quotidien de la meute.</h2>
+          <h2 className="font-serif text-5xl leading-none">Le quotidien de la meute.</h2>
         </div>
         <div
           className="mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 md:px-8"

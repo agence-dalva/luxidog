@@ -4,7 +4,7 @@ import { ParallaxImage } from "@/components/home/parallax-image";
 import { CtaBand } from "@/components/site/cta-band";
 import { Faq } from "@/components/site/faq";
 import { PageHero } from "@/components/site/page-hero";
-import { Eyebrow, LinkButton, SectionTitle } from "@/components/site/primitives";
+import { LinkButton, SectionTitle } from "@/components/site/primitives";
 import { Reveal, RevealGroup, RevealItem } from "@/components/site/reveal";
 import { SensitiveImage } from "@/components/site/sensitive-image";
 import { VideoCard } from "@/components/site/video-card";
@@ -21,7 +21,6 @@ export default function PensionPage() {
   return (
     <>
       <PageHero
-        eyebrow="Pension canine de rééducation"
         title="Repartir sur de bonnes bases."
         intro="Quand un comportement devient difficile à vivre, ou dangereux, un séjour encadré permet de casser les mauvaises habitudes et de reconstruire une relation de confiance."
         image={photos.pensionInterieur}
@@ -37,8 +36,7 @@ export default function PensionPage() {
         <div className="grid gap-16 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <Reveal>
-              <Eyebrow>Pour quels chiens ?</Eyebrow>
-              <SectionTitle className="mt-5">Les situations que nous accompagnons.</SectionTitle>
+              <SectionTitle>Les situations que nous accompagnons.</SectionTitle>
               <p className="mt-6 text-lg text-muted-foreground">
                 La rééducation s&apos;adresse aux chiens dont le comportement met en difficulté
                 leur famille ou leur entourage. Aucun chien n&apos;est « perdu » : il a besoin
@@ -64,8 +62,7 @@ export default function PensionPage() {
       <section className="grain relative bg-forest-950 text-cream">
         <div className="mx-auto max-w-site px-5 py-28 md:px-8 md:py-36">
           <Reveal>
-            <Eyebrow tone="light">Notre méthode</Eyebrow>
-            <SectionTitle className="mt-5 max-w-3xl">
+            <SectionTitle className="max-w-3xl">
               Cinq étapes, <span className="text-fauve-light italic">un seul objectif :</span> que ça
               tienne à la maison.
             </SectionTitle>
@@ -108,8 +105,7 @@ export default function PensionPage() {
             </Reveal>
           </div>
           <Reveal>
-            <Eyebrow>Le séjour</Eyebrow>
-            <SectionTitle className="mt-5">Un cadre calme, structuré, bienveillant.</SectionTitle>
+            <SectionTitle>Un cadre calme, structuré, bienveillant.</SectionTitle>
             <p className="mt-6 text-lg text-muted-foreground">
               Pendant son séjour, votre chien vit au rythme de la maison : repos, sorties,
               séances de travail sur le terrain, socialisation encadrée avec nos propres chiens.
@@ -129,8 +125,7 @@ export default function PensionPage() {
         <div className="mx-auto max-w-site px-5 py-28 md:px-8 md:py-36">
           <div className="grid gap-12 lg:grid-cols-12">
             <Reveal className="lg:col-span-5">
-              <Eyebrow>Cas réel</Eyebrow>
-              <SectionTitle className="mt-5">L&apos;histoire de Toby.</SectionTitle>
+              <SectionTitle>L&apos;histoire de Toby.</SectionTitle>
               <p className="mt-6 text-lg text-forest-800/80">
                 Toby a gravement mordu son maître à la main. Une situation qui pousse souvent les
                 familles à envisager le pire. Après son passage au centre, Toby a retrouvé des
@@ -169,8 +164,7 @@ export default function PensionPage() {
       <section className="mx-auto max-w-site px-5 py-28 md:px-8 md:py-36">
         <div className="grid items-center gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-5">
-            <Eyebrow>La passation</Eyebrow>
-            <SectionTitle className="mt-5">Vous repartez avec les bons gestes.</SectionTitle>
+            <SectionTitle>Vous repartez avec les bons gestes.</SectionTitle>
             <p className="mt-6 text-lg text-muted-foreground">
               En fin de séjour, nous travaillons avec vous et votre chien, en situation réelle.
               C&apos;est la clé pour que les progrès durent.
@@ -191,8 +185,7 @@ export default function PensionPage() {
       <section className="mx-auto max-w-site px-5 pb-28 md:px-8 md:pb-36">
         <div className="grid gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-4">
-            <Eyebrow>Questions fréquentes</Eyebrow>
-            <SectionTitle className="mt-5">Avant de nous confier votre chien.</SectionTitle>
+            <SectionTitle>Avant de nous confier votre chien.</SectionTitle>
             <div className="relative mt-10 hidden aspect-square overflow-hidden rounded-site lg:block">
               <Image src={photos.huskyEau} alt="Prince, husky, nage vers l'objectif" fill sizes="30vw" placeholder="blur" className="object-cover" />
             </div>

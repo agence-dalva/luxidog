@@ -2,7 +2,7 @@ import { Quote } from "lucide-react";
 import type { Metadata } from "next";
 import { CtaBand } from "@/components/site/cta-band";
 import { PageHero } from "@/components/site/page-hero";
-import { Eyebrow, LinkButton, SectionTitle, Stars } from "@/components/site/primitives";
+import { LinkButton, SectionTitle, Stars } from "@/components/site/primitives";
 import { Reveal, RevealGroup, RevealItem } from "@/components/site/reveal";
 import { GoogleIcon } from "@/components/site/social-icons";
 import { VideoCard } from "@/components/site/video-card";
@@ -22,7 +22,6 @@ export default function AvisPage() {
   return (
     <>
       <PageHero
-        eyebrow="Avis clients"
         title="Ce sont eux qui en parlent le mieux."
         image={photos.pereEtFils}
         imagePosition="50% 52%"
@@ -98,8 +97,7 @@ export default function AvisPage() {
         <div className="mx-auto max-w-site px-5 py-28 md:px-8 md:py-36">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <Reveal>
-              <Eyebrow tone="light">En images</Eyebrow>
-              <SectionTitle className="mt-5 max-w-2xl">
+              <SectionTitle className="max-w-2xl">
                 Les progrès, <span className="text-fauve-light italic">en vidéo.</span>
               </SectionTitle>
             </Reveal>

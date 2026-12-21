@@ -6,7 +6,7 @@ import { HorizontalGallery } from "@/components/home/horizontal-gallery";
 import { ParallaxImage } from "@/components/home/parallax-image";
 import { CtaBand } from "@/components/site/cta-band";
 import { EventCard } from "@/components/site/event-card";
-import { Eyebrow, LinkButton, SectionTitle } from "@/components/site/primitives";
+import { LinkButton, SectionTitle } from "@/components/site/primitives";
 import { Reveal, RevealGroup, RevealItem } from "@/components/site/reveal";
 import { VideoCard } from "@/components/site/video-card";
 import { InfiniteMovingCards } from "@/components/ui/infinite-moving-cards";
@@ -70,10 +70,7 @@ function Manifesto() {
       <div className="grid gap-16 lg:grid-cols-12">
         <div className="lg:col-span-7">
           <Reveal>
-            <Eyebrow>Notre approche</Eyebrow>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <p className="mt-8 font-serif text-[clamp(2rem,3.6vw,3.25rem)] leading-[1.1] text-forest-900">
+            <p className="font-serif text-[clamp(2rem,3.6vw,3.25rem)] leading-[1.1] text-forest-900">
               Un chien n&apos;est jamais « méchant » ni « têtu » :{" "}
               <span className="text-fauve-dark italic">il communique.</span> Notre métier, c&apos;est
               de traduire ce qu&apos;il exprime et de vous donner les clés pour lui répondre.
@@ -155,8 +152,7 @@ function Pillars() {
     <section className="mx-auto max-w-site px-5 pb-28 md:px-8 md:pb-40">
       <div className="mb-14 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <Reveal>
-          <Eyebrow>Nos expertises</Eyebrow>
-          <SectionTitle className="mt-5 max-w-2xl">Ce que nous faisons, et ce que nous faisons bien.</SectionTitle>
+          <SectionTitle className="max-w-2xl">Ce que nous faisons, et ce que nous faisons bien.</SectionTitle>
         </Reveal>
       </div>
       <RevealGroup className="grid gap-5 lg:grid-cols-12" stagger={0.12}>
@@ -196,8 +192,7 @@ function FormationSpotlight() {
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-32">
             <Reveal>
-              <Eyebrow tone="light">Formation professionnelle</Eyebrow>
-              <SectionTitle className="mt-5">
+              <SectionTitle>
                 Faites du chien <span className="text-fauve-light italic">votre métier.</span>
               </SectionTitle>
               <p className="mt-6 max-w-md text-lg text-cream/70">
@@ -240,8 +235,7 @@ function PensionMethod() {
       <div className="grid gap-16 lg:grid-cols-12">
         <div className="lg:col-span-7">
           <Reveal>
-            <Eyebrow>Pension canine de rééducation</Eyebrow>
-            <SectionTitle className="mt-5">Une méthode claire, du bilan au retour à la maison.</SectionTitle>
+            <SectionTitle>Une méthode claire, du bilan au retour à la maison.</SectionTitle>
           </Reveal>
           <ol className="mt-14 space-y-2">
             {pensionSteps.map((step, i) => (
@@ -291,8 +285,7 @@ function Testimonials() {
     <section className="grain relative overflow-hidden bg-forest-900 py-28 text-cream md:py-36">
       <div className="mx-auto mb-14 flex max-w-site flex-col gap-6 px-5 md:flex-row md:items-end md:justify-between md:px-8">
         <Reveal>
-          <Eyebrow tone="light">Ils nous ont fait confiance</Eyebrow>
-          <SectionTitle className="mt-5 max-w-2xl">
+          <SectionTitle className="max-w-2xl">
             {site.rating.value}/5, et des chiens <span className="text-fauve-light italic">transformés.</span>
           </SectionTitle>
         </Reveal>
@@ -318,8 +311,7 @@ async function UpcomingEvents() {
     <section className="mx-auto max-w-site px-5 py-28 md:px-8 md:py-40">
       <div className="mb-14 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <Reveal>
-          <Eyebrow>Agenda</Eyebrow>
-          <SectionTitle className="mt-5 max-w-2xl">Balades, stages & rendez-vous.</SectionTitle>
+          <SectionTitle className="max-w-2xl">Balades, stages & rendez-vous.</SectionTitle>
         </Reveal>
         <Reveal delay={0.1}>
           <LinkButton href="/evenements" variant="outline-dark">

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Eyebrow, LinkButton } from "@/components/site/primitives";
+import { LinkButton } from "@/components/site/primitives";
 import { Reveal } from "@/components/site/reveal";
 import { photos } from "@/lib/media";
 import { site } from "@/lib/site";
@@ -26,8 +26,7 @@ export function CtaBand({
         <div className="absolute inset-0 -z-10 bg-linear-to-r from-forest-950 via-forest-950/75 to-forest-950/10" />
         <div className="mx-auto grid max-w-site gap-10 px-6 py-24 md:px-12 md:py-32 lg:grid-cols-12 lg:items-end">
           <Reveal className="lg:col-span-8">
-            <Eyebrow tone="light">Contact</Eyebrow>
-            <h2 className="mt-6 font-serif text-[clamp(2.8rem,7vw,5.75rem)] leading-[0.95]">{fr(title)}</h2>
+            <h2 className="font-serif text-[clamp(2.8rem,7vw,5.75rem)] leading-[0.95]">{fr(title)}</h2>
             <p className="mt-6 max-w-xl text-lg text-cream/70">{fr(text)}</p>
           </Reveal>
           <Reveal delay={0.15} className="flex flex-col gap-3 lg:col-span-4 lg:items-end">

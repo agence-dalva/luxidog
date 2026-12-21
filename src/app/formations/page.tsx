@@ -4,7 +4,7 @@ import { ParallaxImage } from "@/components/home/parallax-image";
 import { CtaBand } from "@/components/site/cta-band";
 import { Faq } from "@/components/site/faq";
 import { PageHero } from "@/components/site/page-hero";
-import { Eyebrow, LinkButton, SectionTitle } from "@/components/site/primitives";
+import { LinkButton, SectionTitle } from "@/components/site/primitives";
 import { Reveal, RevealGroup, RevealItem } from "@/components/site/reveal";
 import { VideoCard } from "@/components/site/video-card";
 import { formationFaq, formationModules } from "@/lib/content";
@@ -42,7 +42,6 @@ export default function FormationsPage() {
   return (
     <>
       <PageHero
-        eyebrow="Formation professionnelle"
         title="Devenez éducateur canin."
         intro="Une formation exigeante et concrète, pensée pour celles et ceux qui veulent faire du chien leur métier, ou exercer avec plus d'assurance."
         image={photos.reeducationRencontre}
@@ -57,8 +56,7 @@ export default function FormationsPage() {
       <section className="mx-auto max-w-site px-5 py-28 md:px-8 md:py-36">
         <div className="grid gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-5">
-            <Eyebrow>Pour qui ?</Eyebrow>
-            <SectionTitle className="mt-5">Trois profils, une même passion.</SectionTitle>
+            <SectionTitle>Trois profils, une même passion.</SectionTitle>
           </Reveal>
           <RevealGroup className="grid gap-4 lg:col-span-7" stagger={0.1}>
             {audiences.map((a, i) => (
@@ -82,8 +80,7 @@ export default function FormationsPage() {
         <div className="mx-auto max-w-site px-5 py-28 md:px-8 md:py-36">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <Reveal>
-              <Eyebrow tone="light">Le programme</Eyebrow>
-              <SectionTitle className="mt-5 max-w-2xl">
+              <SectionTitle className="max-w-2xl">
                 Ce que vous allez <span className="text-fauve-light italic">apprendre.</span>
               </SectionTitle>
             </Reveal>
@@ -109,8 +106,7 @@ export default function FormationsPage() {
       <section className="mx-auto max-w-site px-5 py-28 md:px-8 md:py-36">
         <div className="grid items-center gap-16 lg:grid-cols-2">
           <Reveal>
-            <Eyebrow>Notre différence</Eyebrow>
-            <SectionTitle className="mt-5">Le terrain, avant tout.</SectionTitle>
+            <SectionTitle>Le terrain, avant tout.</SectionTitle>
             <p className="mt-6 text-lg text-muted-foreground">
               Chez Luxi Dog, on n&apos;apprend pas le métier dans un livre. Vous observez, vous
               manipulez, vous vous trompez et vous recommencez, aux côtés d&apos;éducateurs qui
@@ -147,8 +143,7 @@ export default function FormationsPage() {
       {/* FAQ */}
       <section className="mx-auto max-w-4xl px-5 pb-28 md:px-8 md:pb-36">
         <Reveal>
-          <Eyebrow>Questions fréquentes</Eyebrow>
-          <SectionTitle className="mt-5 mb-12">Vous vous demandez…</SectionTitle>
+          <SectionTitle className="mb-12">Vous vous demandez…</SectionTitle>
           <Faq items={formationFaq} />
         </Reveal>
       </section>

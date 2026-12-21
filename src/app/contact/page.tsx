@@ -4,7 +4,6 @@ import { Suspense } from "react";
 import { ContactForm } from "@/components/contact/contact-form";
 import { MapEmbed } from "@/components/contact/map-embed";
 import { PageHero } from "@/components/site/page-hero";
-import { Eyebrow } from "@/components/site/primitives";
 import { Reveal } from "@/components/site/reveal";
 import { FacebookIcon, InstagramIcon } from "@/components/site/social-icons";
 import { photos } from "@/lib/media";
@@ -19,7 +18,6 @@ export default function ContactPage() {
   return (
     <>
       <PageHero
-        eyebrow="Contact"
         title="Parlons de votre chien."
         intro="Une question, un projet de formation, un comportement qui vous inquiète ? Écrivez-nous ou appelez-nous : nous vous répondons personnellement."
         image={photos.raygalPortrait}
@@ -30,8 +28,7 @@ export default function ContactPage() {
         <div className="grid gap-12 lg:grid-cols-12">
           {/* Infos pratiques */}
           <Reveal id="infos-pratiques" className="scroll-mt-28 lg:col-span-5">
-            <Eyebrow>Infos pratiques</Eyebrow>
-            <ul className="mt-10 space-y-8">
+            <ul className="space-y-8">
               <Info icon={Phone} title="Téléphone">
                 <a href={site.phoneHref} className="font-serif text-3xl hover:text-fauve-dark">
                   {site.phone}
