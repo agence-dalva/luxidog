@@ -55,42 +55,38 @@ export default function FormationsPage() {
 
       {/* Pour qui */}
       <section className="mx-auto max-w-site px-5 py-28 md:px-8 xl:px-12 md:py-36">
-        <div className="grid gap-12 lg:grid-cols-12">
-          <Reveal className="lg:col-span-5">
-            <SectionTitle>Trois profils, une même passion.</SectionTitle>
-          </Reveal>
-          <RevealGroup className="grid gap-4 lg:col-span-7" stagger={0.1}>
-            {audiences.map((a, i) => (
-              <RevealItem
-                key={a.title}
-                className="group grid grid-cols-[3rem_1fr] gap-5 rounded-site border border-border/60 bg-card p-7 shadow-card transition-[box-shadow,translate] duration-500 hover:-translate-y-1 hover:shadow-card-hover"
-              >
-                <span className="font-serif text-3xl text-fauve-dark">0{i + 1}</span>
-                <div>
-                  <h3 className="font-serif text-3xl">{fr(a.title)}</h3>
-                  <p className="mt-2 text-muted-foreground">{fr(a.text)}</p>
-                </div>
-              </RevealItem>
-            ))}
-          </RevealGroup>
-        </div>
+        <Reveal>
+          <SectionTitle>Trois profils, une même passion.</SectionTitle>
+        </Reveal>
+        <RevealGroup className="mt-14 grid gap-5 md:grid-cols-3" stagger={0.1}>
+          {audiences.map((a, i) => (
+            <RevealItem
+              key={a.title}
+              className="group flex flex-col gap-8 rounded-site border border-border/60 bg-card p-7 shadow-card transition-[box-shadow,translate] duration-500 hover:-translate-y-1 hover:shadow-card-hover"
+            >
+              <span className="font-serif text-3xl text-fauve-dark">0{i + 1}</span>
+              <div>
+                <h3 className="font-serif text-3xl">{fr(a.title)}</h3>
+                <p className="mt-2 text-muted-foreground">{fr(a.text)}</p>
+              </div>
+            </RevealItem>
+          ))}
+        </RevealGroup>
       </section>
 
       {/* Programme */}
       <section className="grain relative bg-forest-950 text-cream">
         <div className="mx-auto max-w-site px-5 py-28 md:px-8 xl:px-12 md:py-36">
-          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <Reveal>
-              <SectionTitle className="max-w-2xl">
-                Ce que vous allez <span className="text-fauve-light italic">apprendre.</span>
-              </SectionTitle>
-            </Reveal>
-            <Reveal delay={0.1}>
-              <p className="max-w-sm text-cream/60">
-                Chaque notion théorique est immédiatement mise en pratique sur notre terrain.
-              </p>
-            </Reveal>
-          </div>
+          <Reveal>
+            <SectionTitle>
+              Ce que vous allez <span className="text-fauve-light italic">apprendre.</span>
+            </SectionTitle>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <p className="mt-6 max-w-md text-lg text-cream/60">
+              Chaque notion théorique est immédiatement mise en pratique sur notre terrain.
+            </p>
+          </Reveal>
           <RevealGroup className="mt-16 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {formationModules.map((m, i) => (
               <RevealItem key={m.title} className="group rounded-site border border-cream/8 bg-linear-to-b from-forest-800 to-forest-900 p-8 shadow-deep transition-[translate] duration-500 hover:-translate-y-1 md:p-10">
@@ -105,37 +101,39 @@ export default function FormationsPage() {
 
       {/* Terrain */}
       <section className="mx-auto max-w-site px-5 py-28 md:px-8 xl:px-12 md:py-36">
-        <div className="grid items-center gap-16 lg:grid-cols-2">
-          <Reveal>
-            <SectionTitle>Le terrain, avant tout.</SectionTitle>
-            <p className="mt-6 text-lg text-muted-foreground">
-              Chez Luxi Dog, on n&apos;apprend pas le métier dans un livre. Vous observez, vous
-              manipulez, vous vous trompez et vous recommencez, aux côtés d&apos;éducateurs qui
-              accompagnent chaque semaine des chiens aux profils très variés, y compris des cas
-              difficiles.
-            </p>
-            <ul className="mt-10 space-y-4">
-              {promises.map((p) => (
-                <li key={p} className="flex gap-4">
-                  <Check className="mt-0.5 size-5 shrink-0 text-fauve" strokeWidth={2.5} aria-hidden />
-                  <span>{p}</span>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-          <div className="grid grid-cols-2 gap-4">
-            <Reveal y={50}>
-              <VideoCard video={videos.seanceRaygal} showCaption={false} />
+        <Reveal>
+          <SectionTitle>Le terrain, avant tout.</SectionTitle>
+        </Reveal>
+        <div className="mt-14 grid items-center gap-16 lg:grid-cols-2">
+            <Reveal>
+              <p className="text-lg text-muted-foreground">
+                Chez Luxi Dog, on n&apos;apprend pas le métier dans un livre. Vous observez, vous
+                manipulez, vous vous trompez et vous recommencez, aux côtés d&apos;éducateurs qui
+                accompagnent chaque semaine des chiens aux profils très variés, y compris des cas
+                difficiles.
+              </p>
+              <ul className="mt-10 space-y-4">
+                {promises.map((p) => (
+                  <li key={p} className="flex gap-4">
+                    <Check className="mt-0.5 size-5 shrink-0 text-fauve" strokeWidth={2.5} aria-hidden />
+                    <span>{p}</span>
+                  </li>
+                ))}
+              </ul>
             </Reveal>
-            <Reveal y={80} delay={0.15} className="mt-16">
-              <ParallaxImage
-                src={photos.drogoForet}
-                alt="Drogo en position d'attente sur une souche, en forêt"
-                className="aspect-[9/16] rounded-site"
-                sizes="25vw"
-              />
-            </Reveal>
-          </div>
+            <div className="grid grid-cols-2 gap-4">
+              <Reveal y={50}>
+                <VideoCard video={videos.seanceRaygal} showCaption={false} />
+              </Reveal>
+              <Reveal y={80} delay={0.15} className="mt-16">
+                <ParallaxImage
+                  src={photos.drogoForet}
+                  alt="Drogo en position d'attente sur une souche, en forêt"
+                  className="aspect-[9/16] rounded-site"
+                  sizes="25vw"
+                />
+              </Reveal>
+            </div>
         </div>
       </section>
 

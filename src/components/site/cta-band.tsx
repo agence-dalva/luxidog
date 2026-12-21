@@ -24,17 +24,21 @@ export function CtaBand({
           className="-z-10 object-cover object-[50%_45%] opacity-70"
         />
         <div className="absolute inset-0 -z-10 bg-linear-to-r from-forest-950 via-forest-950/75 to-forest-950/10" />
-        <div className="mx-auto grid max-w-site gap-10 px-6 py-24 md:px-12 md:py-32 lg:grid-cols-12 lg:items-end">
-          <Reveal className="lg:col-span-8">
+        <div className="mx-auto max-w-site px-6 py-24 md:px-12 md:py-32">
+          <Reveal>
             <h2 className="font-serif text-[clamp(2.8rem,7vw,5.75rem)] leading-[0.95]">{fr(title)}</h2>
-            <p className="mt-6 max-w-xl text-lg text-cream/70">{fr(text)}</p>
           </Reveal>
-          <Reveal delay={0.15} className="flex flex-col gap-3 lg:col-span-4 lg:items-end">
-            <LinkButton href="/contact">Écrire un message</LinkButton>
-            <LinkButton href={site.phoneHref} variant="outline-light">
-              {site.phone}
-            </LinkButton>
-          </Reveal>
+          <div className="mt-8 grid gap-10 lg:grid-cols-12 lg:items-end">
+            <Reveal delay={0.1} className="lg:col-span-8">
+              <p className="max-w-xl text-lg text-cream/70">{fr(text)}</p>
+            </Reveal>
+            <Reveal delay={0.15} className="flex flex-col gap-3 sm:flex-row lg:col-span-4 lg:justify-end">
+              <LinkButton href="/contact">Écrire un message</LinkButton>
+              <LinkButton href={site.phoneHref} variant="outline-light">
+                {site.phone}
+              </LinkButton>
+            </Reveal>
+          </div>
         </div>
       </div>
     </section>

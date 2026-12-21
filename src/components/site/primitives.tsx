@@ -14,7 +14,8 @@ export function SectionTitle({
   return (
     <Tag
       className={cn(
-        "font-serif text-[clamp(2.4rem,5vw,4.25rem)] leading-[1.02] tracking-[-0.01em]",
+        // Pleine largeur : la première ligne remplit la rangée (pretty évite seulement les mots isolés)
+        "w-full font-serif text-[clamp(2.4rem,4.4vw,4rem)] leading-[1.04] tracking-[-0.01em] text-pretty",
         className,
       )}
     >

@@ -33,11 +33,13 @@ export default function PensionPage() {
 
       {/* Problématiques */}
       <section className="mx-auto max-w-site px-5 py-28 md:px-8 xl:px-12 md:py-36">
-        <div className="grid gap-16 lg:grid-cols-12">
+        <Reveal>
+          <SectionTitle>Les situations que nous accompagnons.</SectionTitle>
+        </Reveal>
+        <div className="mt-14 grid gap-16 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <Reveal>
-              <SectionTitle>Les situations que nous accompagnons.</SectionTitle>
-              <p className="mt-6 text-lg text-muted-foreground">
+              <p className="text-lg text-muted-foreground">
                 La rééducation s&apos;adresse aux chiens dont le comportement met en difficulté
                 leur famille ou leur entourage. Aucun chien n&apos;est « perdu » : il a besoin
                 qu&apos;on le comprenne, puis qu&apos;on lui donne un cadre.
@@ -62,7 +64,7 @@ export default function PensionPage() {
       <section className="grain relative bg-forest-950 text-cream">
         <div className="mx-auto max-w-site px-5 py-28 md:px-8 xl:px-12 md:py-36">
           <Reveal>
-            <SectionTitle className="max-w-3xl">
+            <SectionTitle>
               Cinq étapes, <span className="text-fauve-light italic">un seul objectif :</span> que ça
               tienne à la maison.
             </SectionTitle>
@@ -84,7 +86,10 @@ export default function PensionPage() {
 
       {/* Le lieu */}
       <section className="mx-auto max-w-site px-5 py-28 md:px-8 xl:px-12 md:py-36">
-        <div className="grid items-center gap-16 lg:grid-cols-2">
+        <Reveal>
+          <SectionTitle>Un cadre calme, structuré, bienveillant.</SectionTitle>
+        </Reveal>
+        <div className="mt-14 grid items-center gap-16 lg:grid-cols-2">
           <div className="grid grid-cols-2 gap-4">
             <Reveal y={50}>
               <ParallaxImage
@@ -105,8 +110,7 @@ export default function PensionPage() {
             </Reveal>
           </div>
           <Reveal>
-            <SectionTitle>Un cadre calme, structuré, bienveillant.</SectionTitle>
-            <p className="mt-6 text-lg text-muted-foreground">
+            <p className="text-lg text-muted-foreground">
               Pendant son séjour, votre chien vit au rythme de la maison : repos, sorties,
               séances de travail sur le terrain, socialisation encadrée avec nos propres chiens.
               Vous recevez régulièrement des nouvelles et des vidéos de ses progrès.
@@ -123,10 +127,12 @@ export default function PensionPage() {
       {/* Cas Toby */}
       <section id="toby" className="scroll-mt-24 bg-sand">
         <div className="mx-auto max-w-site px-5 py-28 md:px-8 xl:px-12 md:py-36">
-          <div className="grid gap-12 lg:grid-cols-12">
+          <Reveal>
+            <SectionTitle>L&apos;histoire de Toby.</SectionTitle>
+          </Reveal>
+          <div className="mt-14 grid gap-12 lg:grid-cols-12">
             <Reveal className="lg:col-span-5">
-              <SectionTitle>L&apos;histoire de Toby.</SectionTitle>
-              <p className="mt-6 text-lg text-forest-800/80">
+              <p className="text-lg text-forest-800/80">
                 Toby a gravement mordu son maître à la main. Une situation qui pousse souvent les
                 familles à envisager le pire. Après son passage au centre, Toby a retrouvé des
                 repères, du calme, et une relation apaisée avec sa famille.
@@ -162,10 +168,12 @@ export default function PensionPage() {
 
       {/* Passation */}
       <section className="mx-auto max-w-site px-5 py-28 md:px-8 xl:px-12 md:py-36">
-        <div className="grid items-center gap-12 lg:grid-cols-12">
+        <Reveal>
+          <SectionTitle>Vous repartez avec les bons gestes.</SectionTitle>
+        </Reveal>
+        <div className="mt-14 grid items-center gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-5">
-            <SectionTitle>Vous repartez avec les bons gestes.</SectionTitle>
-            <p className="mt-6 text-lg text-muted-foreground">
+            <p className="text-lg text-muted-foreground">
               En fin de séjour, nous travaillons avec vous et votre chien, en situation réelle.
               C&apos;est la clé pour que les progrès durent.
             </p>

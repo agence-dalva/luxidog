@@ -43,11 +43,11 @@ export function HorizontalGallery({ items }: { items: Item[] }) {
       {/* Grand écran : défilement horizontal piloté par le scroll */}
       <section ref={ref} className="relative hidden h-[340vh] bg-forest-950 text-cream lg:block">
         <div className="sticky top-0 flex h-svh flex-col justify-center overflow-hidden pt-16">
-          <div className="mx-auto mb-12 flex w-full max-w-site items-end justify-between gap-10 px-8 xl:px-12">
+          <div className="mx-auto mb-12 w-full max-w-site px-8 xl:px-12">
             <h2 className="font-serif text-[clamp(2.4rem,5vw,4.25rem)] leading-none">
               Le quotidien de la meute.
             </h2>
-            <p className="max-w-sm text-cream/60">{intro}</p>
+            <p className="mt-5 max-w-md text-cream/60">{intro}</p>
           </div>
           <motion.div
             ref={trackRef}

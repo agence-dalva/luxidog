@@ -157,7 +157,7 @@ function Pillars() {
     <section className="mx-auto max-w-site px-5 pb-28 md:px-8 xl:px-12 md:pb-40">
       <div className="mb-14 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <Reveal>
-          <SectionTitle className="max-w-2xl">Ce que nous faisons, et ce que nous faisons bien.</SectionTitle>
+          <SectionTitle>Ce que nous faisons, et ce que nous faisons bien.</SectionTitle>
         </Reveal>
       </div>
       <RevealGroup className="grid gap-5 lg:grid-cols-12" stagger={0.12}>
@@ -193,30 +193,34 @@ function Pillars() {
 function FormationSpotlight() {
   return (
     <section className="grain relative bg-forest-950 text-cream">
-      <div className="mx-auto grid max-w-site items-start gap-16 px-5 py-28 md:px-8 xl:px-12 md:py-40 lg:grid-cols-12">
-        <div className="lg:col-span-5">
-          <div className="lg:sticky lg:top-32">
-            <Reveal>
-              <SectionTitle>
-                Faites du chien <span className="text-fauve-light italic">votre métier.</span>
-              </SectionTitle>
-              <p className="mt-6 max-w-md text-lg text-cream/70">
-                Reconversion, professionnels du monde canin ou passionnés : notre formation
-                d&apos;éducateur canin vous transmet un savoir-faire de terrain, éprouvé chaque jour
-                auprès de chiens de tous profils.
-              </p>
-              <div className="mt-10">
-                <LinkButton href="/formations">Découvrir la formation</LinkButton>
-              </div>
-            </Reveal>
-            <Reveal delay={0.2} className="mt-14 hidden lg:block">
-              <VideoCard video={videos.agilityDrogo} className="[&_figcaption]:text-cream/50" />
-            </Reveal>
+      <div className="mx-auto max-w-site px-5 py-28 md:px-8 md:py-40 xl:px-12">
+        <Reveal>
+          <SectionTitle>
+            Faites du chien <span className="text-fauve-light italic">votre métier.</span>
+          </SectionTitle>
+        </Reveal>
+        <div className="mt-16 grid items-start gap-16 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <div className="lg:sticky lg:top-32">
+              <Reveal>
+                <p className="max-w-md text-lg text-cream/70">
+                  Reconversion, professionnels du monde canin ou passionnés : notre formation
+                  d&apos;éducateur canin vous transmet un savoir-faire de terrain, éprouvé chaque jour
+                  auprès de chiens de tous profils.
+                </p>
+                <div className="mt-10">
+                  <LinkButton href="/formations">Découvrir la formation</LinkButton>
+                </div>
+              </Reveal>
+              <Reveal delay={0.2} className="mt-14 hidden lg:block">
+                <VideoCard video={videos.agilityDrogo} className="[&_figcaption]:text-cream/50" />
+              </Reveal>
+            </div>
           </div>
-        </div>
-        {/* Modules : cartes qui s'empilent et reculent au défilement */}
-        <div className="lg:col-span-7">
-          <StackCards items={formationModules} />
+          {/* Modules : cartes qui s'empilent et reculent au défilement */}
+          <div className="lg:col-span-7">
+            <StackCards items={formationModules} />
+          </div>
         </div>
       </div>
     </section>
@@ -226,58 +230,60 @@ function FormationSpotlight() {
 function PensionMethod() {
   return (
     <section className="bg-linear-to-b from-background via-sand/70 to-background">
-      <div className="mx-auto grid max-w-site gap-16 px-5 py-28 md:px-8 md:py-40 xl:px-12 lg:grid-cols-12">
-        <div className="lg:col-span-7">
-          <Reveal>
-            <SectionTitle>Une méthode claire, du bilan au retour à la maison.</SectionTitle>
-          </Reveal>
-          {/* Frise : pastilles reliées par un fil, chaque étape dans une carte ombrée */}
-          <ol className="relative mt-14 space-y-5">
-            <span
-              aria-hidden
-              className="absolute top-6 bottom-6 left-6 w-px -translate-x-1/2 bg-linear-to-b from-fauve via-fauve/40 to-forest-900/10"
-            />
-            {pensionSteps.map((step, i) => (
-              <Reveal
-                as="li"
-                key={step.title}
-                delay={0.06 * i}
-                className="relative grid grid-cols-[3rem_1fr] items-start gap-5 md:gap-7"
-              >
-                <span className="relative grid size-12 place-items-center rounded-full bg-fauve font-serif text-xl text-forest-950 shadow-card">
-                  {i + 1}
-                </span>
-                <div className="rounded-site border border-border/60 bg-card p-6 shadow-card transition-[box-shadow,translate] duration-500 hover:-translate-y-1 hover:shadow-card-hover md:p-7">
-                  <h3 className="font-serif text-3xl leading-tight">{fr(step.title)}</h3>
-                  <p className="mt-2 text-muted-foreground">{fr(step.text)}</p>
-                </div>
-              </Reveal>
-            ))}
-          </ol>
-          <Reveal className="mt-10">
-            <LinkButton href="/pension-reeducation" variant="dark">
-              Tout savoir sur la pension
-            </LinkButton>
-          </Reveal>
-        </div>
-        <div className="lg:col-span-5">
-          <Reveal y={60} className="lg:sticky lg:top-28">
-            <div className="rounded-site border border-border/60 bg-card p-4 shadow-card-hover">
-              <VideoCard video={videos.tobyTemoignage} showCaption={false} />
-              <div className="px-3 pt-5 pb-2">
-                <p className="text-xs font-medium tracking-[0.2em] text-fauve-dark uppercase">Cas réel</p>
-                <p className="mt-2 font-serif text-3xl leading-tight">
-                  Toby mordait son maître. Il se promène aujourd&apos;hui en toute sérénité.
-                </p>
-                <Link
-                  href="/pension-reeducation#toby"
-                  className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-fauve-dark hover:underline"
+      <div className="mx-auto max-w-site px-5 py-28 md:px-8 md:py-40 xl:px-12">
+        <Reveal>
+          <SectionTitle>Une méthode claire, du bilan au retour à la maison.</SectionTitle>
+        </Reveal>
+        <div className="mt-14 grid gap-16 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            {/* Frise : pastilles reliées par un fil, chaque étape dans une carte ombrée */}
+            <ol className="relative space-y-5">
+              <span
+                aria-hidden
+                className="absolute top-6 bottom-6 left-6 w-px -translate-x-1/2 bg-linear-to-b from-fauve via-fauve/40 to-forest-900/10"
+              />
+              {pensionSteps.map((step, i) => (
+                <Reveal
+                  as="li"
+                  key={step.title}
+                  delay={0.06 * i}
+                  className="relative grid grid-cols-[3rem_1fr] items-start gap-5 md:gap-7"
                 >
-                  Lire son histoire <ArrowUpRight className="size-4" />
-                </Link>
+                  <span className="relative grid size-12 place-items-center rounded-full bg-fauve font-serif text-xl text-forest-950 shadow-card">
+                    {i + 1}
+                  </span>
+                  <div className="rounded-site border border-border/60 bg-card p-6 shadow-card transition-[box-shadow,translate] duration-500 hover:-translate-y-1 hover:shadow-card-hover md:p-7">
+                    <h3 className="font-serif text-3xl leading-tight">{fr(step.title)}</h3>
+                    <p className="mt-2 text-muted-foreground">{fr(step.text)}</p>
+                  </div>
+                </Reveal>
+              ))}
+            </ol>
+            <Reveal className="mt-10">
+              <LinkButton href="/pension-reeducation" variant="dark">
+                Tout savoir sur la pension
+              </LinkButton>
+            </Reveal>
+          </div>
+          <div className="lg:col-span-5">
+            <Reveal y={60} className="lg:sticky lg:top-28">
+              <div className="rounded-site border border-border/60 bg-card p-4 shadow-card-hover">
+                <VideoCard video={videos.tobyTemoignage} showCaption={false} />
+                <div className="px-3 pt-5 pb-2">
+                  <p className="text-xs font-medium tracking-[0.2em] text-fauve-dark uppercase">Cas réel</p>
+                  <p className="mt-2 font-serif text-3xl leading-tight">
+                    Toby mordait son maître. Il se promène aujourd&apos;hui en toute sérénité.
+                  </p>
+                  <Link
+                    href="/pension-reeducation#toby"
+                    className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-fauve-dark hover:underline"
+                  >
+                    Lire son histoire <ArrowUpRight className="size-4" />
+                  </Link>
+                </div>
               </div>
-            </div>
-          </Reveal>
+            </Reveal>
+          </div>
         </div>
       </div>
     </section>
@@ -287,13 +293,13 @@ function PensionMethod() {
 function Testimonials() {
   return (
     <section className="grain relative overflow-hidden bg-forest-900 py-28 text-cream md:py-36">
-      <div className="mx-auto mb-14 flex max-w-site flex-col gap-6 px-5 md:flex-row md:items-end md:justify-between md:px-8 xl:px-12">
+      <div className="mx-auto mb-14 max-w-site px-5 md:px-8 xl:px-12">
         <Reveal>
-          <SectionTitle className="max-w-2xl">
+          <SectionTitle>
             {site.rating.value}/5, et des chiens <span className="text-fauve-light italic">transformés.</span>
           </SectionTitle>
         </Reveal>
-        <Reveal delay={0.1}>
+        <Reveal delay={0.1} className="mt-8">
           <LinkButton href="/avis" variant="outline-light">
             Tous les avis
           </LinkButton>
@@ -313,11 +319,11 @@ async function UpcomingEvents() {
 
   return (
     <section className="mx-auto max-w-site px-5 py-28 md:px-8 xl:px-12 md:py-40">
-      <div className="mb-14 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <div className="mb-14">
         <Reveal>
-          <SectionTitle className="max-w-2xl">Balades, stages & rendez-vous.</SectionTitle>
+          <SectionTitle>Balades, stages & rendez-vous.</SectionTitle>
         </Reveal>
-        <Reveal delay={0.1}>
+        <Reveal delay={0.1} className="mt-8">
           <LinkButton href="/evenements" variant="outline-dark">
             Tout l&apos;agenda
           </LinkButton>

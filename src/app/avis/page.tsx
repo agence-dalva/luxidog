@@ -96,19 +96,17 @@ export default function AvisPage() {
       {/* En vidéo */}
       <section className="grain relative bg-forest-950 text-cream">
         <div className="mx-auto max-w-site px-5 py-28 md:px-8 xl:px-12 md:py-36">
-          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <Reveal>
-              <SectionTitle className="max-w-2xl">
-                Les progrès, <span className="text-fauve-light italic">en vidéo.</span>
-              </SectionTitle>
-            </Reveal>
-            <Reveal delay={0.1}>
-              <p className="max-w-sm text-cream/60">
-                Parce qu&apos;un chien qui change, ça se voit. Quelques moments filmés au centre et
-                lors de nos stages.
-              </p>
-            </Reveal>
-          </div>
+          <Reveal>
+            <SectionTitle>
+              Les progrès, <span className="text-fauve-light italic">en vidéo.</span>
+            </SectionTitle>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <p className="mt-6 max-w-md text-lg text-cream/60">
+              Parce qu&apos;un chien qui change, ça se voit. Quelques moments filmés au centre et
+              lors de nos stages.
+            </p>
+          </Reveal>
           <RevealGroup className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 [&_figcaption]:text-cream/50" stagger={0.1}>
             <RevealItem>
               <VideoCard video={videos.tobyTemoignage} />
