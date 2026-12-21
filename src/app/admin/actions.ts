@@ -31,24 +31,34 @@ async function requireAdmin() {
 
 const categoryKeys = Object.keys(eventCategories) as [EventCategory, ...EventCategory[]];
 
-const eventSchema = z.object({
-  title: z.string().trim().min(3, "Titre trop court.").max(120),
-  category: z.enum(categoryKeys),
-  date: z.iso.date("Date invalide."),
-  startTime: z.string().regex(/^\d{2}:\d{2}$/, "Heure invalide."),
-  endTime: z
-    .string()
-    .regex(/^\d{2}:\d{2}$/)
-    .optional(),
-  location: z.string().trim().min(2, "Indiquez un lieu.").max(160),
-  description: z.string().trim().min(10, "Ajoutez quelques mots de description.").max(2000),
-  price: z.string().trim().max(60).optional(),
-  spots: z.string().trim().max(60).optional(),
-});
+// Champs courts : une seule ligne, sans retour chariot
+const line = (max: number) => z.string().trim().max(max).regex(/^[^\r\n]*$/, "Une seule ligne, sans retour à la ligne.");
+const time = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, "Heure invalide.");
+
+const eventSchema = z
+  .object({
+    title: line(120).min(3, "Titre trop court."),
+    category: z.enum(categoryKeys, "Type d'événement invalide."),
+    date: z.iso.date("Date invalide."),
+    startTime: time,
+    endTime: time.optional(),
+    location: line(160).min(2, "Indiquez un lieu."),
+    description: z.string().trim().min(10, "Ajoutez quelques mots de description.").max(2000),
+    price: line(60).optional(),
+    spots: line(60).optional(),
+  })
+  .refine((e) => !e.endTime || e.endTime > e.startTime, {
+    message: "L'heure de fin doit être après l'heure de début.",
+    path: ["endTime"],
+  });
+
+const idSchema = z.uuid();
 
 export async function createEvent(_prev: FormState, formData: FormData): Promise<FormState> {
   await requireAdmin();
-  const raw = Object.fromEntries(formData);
+  const raw = Object.fromEntries(
+    [...formData.entries()].map(([k, v]) => [k, typeof v === "string" ? v : ""]),
+  );
   const parsed = eventSchema.safeParse({
     ...raw,
     endTime: raw.endTime || undefined,
@@ -65,12 +75,12 @@ export async function createEvent(_prev: FormState, formData: FormData): Promise
 
 export async function removeEvent(id: string) {
   await requireAdmin();
-  await deleteEvent(id);
+  await deleteEvent(idSchema.parse(id));
   updateTag(EVENTS_TAG);
 }
 
 export async function removeMessage(id: string) {
   await requireAdmin();
-  await deleteMessage(id);
+  await deleteMessage(idSchema.parse(id));
   refresh();
 }

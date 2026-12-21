@@ -76,8 +76,8 @@ function ContactFormInner({ onReset }: { onReset: () => void }) {
       </div>
 
       <div className="grid gap-5 sm:grid-cols-2">
-        <Field label="Téléphone" htmlFor="phone" optional>
-          <Input id="phone" name="phone" defaultValue={v.phone} type="tel" autoComplete="tel" className={fieldClass} />
+        <Field label="Téléphone" htmlFor="phone" optional error={err("phone")}>
+          <Input id="phone" name="phone" defaultValue={v.phone} type="tel" autoComplete="tel" className={fieldClass} aria-invalid={!!err("phone")} />
         </Field>
         <Field label="Objet" htmlFor="subject" error={err("subject")}>
           <select
@@ -99,8 +99,8 @@ function ContactFormInner({ onReset }: { onReset: () => void }) {
         </Field>
       </div>
 
-      <Field label="Votre chien" htmlFor="dogInfo" optional hint="Race, âge, sexe…">
-        <Input id="dogInfo" name="dogInfo" defaultValue={v.dogInfo} placeholder="Ex. : malinois mâle de 2 ans" className={fieldClass} />
+      <Field label="Votre chien" htmlFor="dogInfo" optional hint="Race, âge, sexe…" error={err("dogInfo")}>
+        <Input id="dogInfo" name="dogInfo" defaultValue={v.dogInfo} placeholder="Ex. : malinois mâle de 2 ans" className={fieldClass} aria-invalid={!!err("dogInfo")} />
       </Field>
 
       <Field label="Votre message" htmlFor="message" error={err("message")}>

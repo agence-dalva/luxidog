@@ -76,7 +76,7 @@ export async function sendMessageEmail(m: ContactMessage) {
   await transporter.sendMail({
     from: `"Site ${site.name}" <${SMTP_USER}>`,
     to: CONTACT_TO || site.email,
-    replyTo: `"${m.name}" <${m.email}>`,
+    replyTo: { name: m.name, address: m.email },
     subject: `[Site] ${m.subject} — ${m.name}`,
     text: lines.join("\n"),
   });

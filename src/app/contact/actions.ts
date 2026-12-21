@@ -4,12 +4,20 @@ import { z } from "zod";
 import { saveMessage, sendMessageEmail } from "@/lib/messages";
 import { contactSubjects } from "./subjects";
 
+// Champs courts : une seule ligne (ils finissent dans les en-têtes de l'e-mail)
+const line = (max: number) => z.string().trim().max(max).regex(/^[^\r\n]*$/, "Une seule ligne, sans retour à la ligne.");
+
 const schema = z.object({
-  name: z.string().trim().min(2, "Indiquez votre nom.").max(120),
+  name: line(120).min(2, "Indiquez votre nom."),
   email: z.email("Adresse e-mail invalide.").trim().max(200),
-  phone: z.string().trim().max(30).optional(),
+  phone: z
+    .string()
+    .trim()
+    .max(30)
+    .regex(/^\+?[\d\s().-]{6,}$/, "Numéro de téléphone invalide.")
+    .optional(),
   subject: z.enum(contactSubjects, "Choisissez un objet."),
-  dogInfo: z.string().trim().max(200).optional(),
+  dogInfo: line(200).optional(),
   message: z.string().trim().min(10, "Votre message est un peu court.").max(5000),
   consent: z.literal("on", "Merci d'accepter que nous utilisions vos données pour vous répondre."),
 });
