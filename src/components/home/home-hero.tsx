@@ -67,8 +67,8 @@ export function HomeHero() {
           </HeroFade>
         </div>
 
-        {/* La photo occupe toute la hauteur disponible : sous le texte sur mobile, à côté sur grand écran */}
-        <div className="relative min-h-72 flex-1 lg:col-span-5 lg:h-[calc(100svh-10.5rem)] lg:min-h-[30rem] lg:flex-none">
+        {/* Photo carrée à côté du texte sur grand écran, plafonnée pour laisser respirer la section */}
+        <div className="relative min-h-72 flex-1 lg:col-span-5 lg:aspect-square lg:max-h-[calc(100svh-14rem)] lg:min-h-80 lg:flex-none">
           <HeroFade delay={0.15} className="absolute inset-0">
             <div className="relative h-full overflow-hidden rounded-site bg-forest-900 shadow-photo">
               <motion.div style={{ y }} className="absolute -inset-y-[6%] inset-x-0">
