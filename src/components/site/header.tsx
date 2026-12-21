@@ -78,7 +78,7 @@ export function Header() {
             </a>
             <Link
               href="/contact"
-              className="group hidden items-center gap-2 rounded-site bg-fauve px-5 py-2.5 text-sm font-medium text-forest-950 transition-colors hover:bg-fauve-light sm:inline-flex"
+              className="group hidden items-center gap-2 rounded-site bg-fauve px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-fauve-dark sm:inline-flex"
             >
               Nous contacter
               <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

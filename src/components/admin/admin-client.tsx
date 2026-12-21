@@ -113,7 +113,7 @@ export function EventForm() {
         <Label htmlFor="description">Description</Label>
         <Textarea id="description" name="description" required rows={4} placeholder="Programme, public, ce qu'il faut prévoir…" className="rounded-site bg-background px-3.5 py-2.5 text-base shadow-none" />
       </div>
-      <Button type="submit" disabled={pending} className="mt-2 h-12 rounded-site bg-fauve text-base text-forest-950 hover:bg-fauve-light">
+      <Button type="submit" disabled={pending} className="mt-2 h-12 rounded-site bg-fauve text-base text-white hover:bg-fauve-dark">
         {pending ? <Loader2 className="animate-spin" /> : <Plus />}
         Publier l&apos;événement
       </Button>

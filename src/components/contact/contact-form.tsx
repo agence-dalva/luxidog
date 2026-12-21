@@ -128,12 +128,14 @@ function ContactFormInner({ onReset }: { onReset: () => void }) {
       <button
         type="submit"
         disabled={pending}
-        className="group mt-2 inline-flex h-14 items-center justify-center gap-3 rounded-site bg-forest-900 pr-2 pl-7 text-base font-medium text-cream transition-colors hover:bg-forest-800 disabled:opacity-70 sm:justify-self-start"
+        className="group mt-2 inline-flex h-14 items-center justify-center gap-2.5 rounded-site bg-forest-900 px-7 text-base font-medium text-cream transition-colors hover:bg-forest-800 disabled:opacity-70 sm:justify-self-start"
       >
         {pending ? "Envoi en cours…" : "Envoyer le message"}
-        <span className="grid size-10 place-items-center rounded-site-inner bg-fauve text-forest-950 transition-transform group-hover:translate-x-0.5">
-          {pending ? <Loader2 className="size-4 animate-spin" /> : <ArrowRight className="size-4" />}
-        </span>
+        {pending ? (
+          <Loader2 className="size-4 animate-spin" />
+        ) : (
+          <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+        )}
       </button>
     </form>
   );

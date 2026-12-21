@@ -32,7 +32,7 @@ type LinkButtonProps = {
 
 export function LinkButton({ href, children, variant = "fauve", className }: LinkButtonProps) {
   const styles = {
-    fauve: "bg-fauve text-forest-950 hover:bg-fauve-light",
+    fauve: "bg-fauve text-white hover:bg-fauve-dark",
     light: "bg-cream text-forest-950 hover:bg-white",
     dark: "bg-forest-900 text-cream hover:bg-forest-800",
     "outline-light": "border border-cream/30 text-cream hover:border-cream hover:bg-cream/5",
@@ -41,21 +41,15 @@ export function LinkButton({ href, children, variant = "fauve", className }: Lin
 
   const isExternal = href.startsWith("http") || href.startsWith("tel:") || href.startsWith("mailto:");
   const classes = cn(
-    "group inline-flex h-12 items-center justify-center gap-3 rounded-site pr-2 pl-6 text-[0.95rem] font-medium transition-colors duration-300",
+    "group inline-flex h-12 items-center justify-center gap-2.5 rounded-site px-6 text-[0.95rem] font-medium transition-colors duration-300",
     styles,
     className,
   );
+  // Flèche nue, de la couleur du texte : pas de pastille autour
   const content = (
     <>
       {children}
-      <span
-        className={cn(
-          "grid size-8 place-items-center rounded-site-inner transition-transform duration-300 group-hover:translate-x-0.5",
-          variant === "fauve" || variant === "light" ? "bg-forest-950 text-cream" : "bg-fauve text-forest-950",
-        )}
-      >
-        <ArrowRight className="size-4" />
-      </span>
+      <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
     </>
   );
 
