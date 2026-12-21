@@ -9,6 +9,7 @@ import { WordsReveal } from "@/components/site/reveal";
 import { GoogleIcon } from "@/components/site/social-icons";
 import { photos } from "@/lib/media";
 import { site } from "@/lib/site";
+import { coverVw } from "@/lib/image-sizes";
 import { fr } from "@/lib/typo";
 
 /**
@@ -59,7 +60,8 @@ export function HomeHero() {
                   fill
                   priority
                   quality={90}
-                  sizes="(min-width: 1024px) 38vw, 100vw"
+                  // Photo paysage dans un cadre vertical : recadrée, elle s'affiche ~1,9× plus large que le cadre
+                  sizes={`(min-width: 1024px) ${coverVw(photos.olivierDrogo, 4 / 5, 38)}vw, ${coverVw(photos.olivierDrogo, 4 / 3, 100)}vw`}
                   className="object-cover object-[62%_40%]"
                 />
               </motion.div>

@@ -2,6 +2,7 @@ import Image, { type StaticImageData } from "next/image";
 import { SectionTitle } from "@/components/site/primitives";
 import { Reveal } from "@/components/site/reveal";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { coverVw } from "@/lib/image-sizes";
 import { fr } from "@/lib/typo";
 
 type FaqItem = { q: string; a: string };
@@ -51,7 +52,7 @@ export function FaqSection({
               src={image}
               alt={imageAlt}
               fill
-              sizes="(min-width: 1024px) 38vw, 100vw"
+              sizes={`(min-width: 1024px) ${coverVw(image, 4 / 5, 38)}vw, ${coverVw(image, 4 / 3, 100)}vw`}
               className="object-cover"
               style={imagePosition ? { objectPosition: imagePosition } : undefined}
             />

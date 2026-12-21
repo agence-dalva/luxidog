@@ -1,6 +1,7 @@
 import Image, { type StaticImageData } from "next/image";
 import { WordsReveal } from "@/components/site/reveal";
 import { HeroFade } from "@/components/site/hero-fade";
+import { coverVw } from "@/lib/image-sizes";
 import { fr } from "@/lib/typo";
 
 /**
@@ -45,7 +46,8 @@ export function PageHero({
                 fill
                 priority
                 quality={90}
-                sizes="(min-width: 1024px) 38vw, 100vw"
+                // Cadre 4:3 pleine largeur sur mobile, 4:5 sur 5 colonnes (~38vw) sur grand écran
+                sizes={`(min-width: 1024px) ${coverVw(image, 4 / 5, 38)}vw, ${coverVw(image, 4 / 3, 100)}vw`}
                 className="object-cover"
                 style={{ objectPosition: imagePosition }}
               />
