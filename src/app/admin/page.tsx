@@ -28,7 +28,7 @@ export default function AdminPage() {
 async function AdminGate() {
   if (!(await isAdmin())) {
     return (
-      <div className="mx-auto max-w-md rounded-[2rem] border border-border bg-card p-8 shadow-[0_40px_80px_-50px_rgb(20_32_25/0.35)] md:p-10">
+      <div className="mx-auto max-w-md rounded-site border border-border bg-card p-8 shadow-[0_40px_80px_-50px_rgb(20_32_25/0.35)] md:p-10">
         <span className="grid size-12 place-items-center rounded-full bg-sand text-fauve-dark">
           <Lock className="size-5" />
         </span>
@@ -62,7 +62,7 @@ async function Dashboard() {
       </div>
 
       <div className="mt-12 grid gap-6 lg:grid-cols-5">
-        <div className="rounded-[2rem] border border-border bg-card p-6 md:p-8 lg:col-span-2">
+        <div className="rounded-site border border-border bg-card p-6 md:p-8 lg:col-span-2">
           <h2 className="font-serif text-3xl">Nouvel événement</h2>
           <p className="mt-1 mb-6 text-sm text-muted-foreground">
             L&apos;image est choisie automatiquement selon le type.
@@ -70,7 +70,7 @@ async function Dashboard() {
           <EventForm />
         </div>
 
-        <div className="rounded-[2rem] border border-border bg-card p-6 md:p-8 lg:col-span-3">
+        <div className="rounded-site border border-border bg-card p-6 md:p-8 lg:col-span-3">
           <h2 className="flex items-center gap-3 font-serif text-3xl">
             <CalendarDays className="size-6 text-fauve-dark" /> À venir
             <span className="rounded-full bg-sand px-2.5 py-0.5 font-sans text-sm">{upcoming.length}</span>
@@ -86,7 +86,7 @@ async function Dashboard() {
         </div>
       </div>
 
-      <div className="mt-6 rounded-[2rem] border border-border bg-card p-6 md:p-8">
+      <div className="mt-6 rounded-site border border-border bg-card p-6 md:p-8">
         <h2 className="flex items-center gap-3 font-serif text-3xl">
           <Inbox className="size-6 text-fauve-dark" /> Messages reçus
           <span className="rounded-full bg-sand px-2.5 py-0.5 font-sans text-sm">{messages.length}</span>

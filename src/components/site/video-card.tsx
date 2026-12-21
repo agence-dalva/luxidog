@@ -21,7 +21,7 @@ export function VideoCard({
   return (
     <figure className={cn("group", className)}>
       <div
-        className="relative overflow-hidden rounded-2xl bg-black"
+        className="relative overflow-hidden rounded-site bg-black"
         style={{ aspectRatio: `${video.width} / ${video.height}` }}
       >
         <video

@@ -44,7 +44,7 @@ export default async function EvenementsPage() {
           </RevealGroup>
         ) : (
           <Reveal>
-            <div className="rounded-[2rem] border border-dashed border-border p-12 text-center">
+            <div className="rounded-site border border-dashed border-border p-12 text-center">
               <p className="font-serif text-3xl">Aucune date annoncée pour le moment.</p>
               <p className="mx-auto mt-3 max-w-md text-muted-foreground">
                 Les prochains rendez-vous arrivent bientôt. Suivez-nous sur les réseaux pour être
@@ -55,7 +55,7 @@ export default async function EvenementsPage() {
         )}
 
         <Reveal className="mt-16">
-          <div className="flex flex-col items-start gap-6 rounded-[2rem] bg-sand p-8 md:flex-row md:items-center md:justify-between md:p-10">
+          <div className="flex flex-col items-start gap-6 rounded-site bg-sand p-8 md:flex-row md:items-center md:justify-between md:p-10">
             <div>
               <p className="font-serif text-3xl">Envie de participer ?</p>
               <p className="mt-2 text-muted-foreground">

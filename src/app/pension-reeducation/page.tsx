@@ -50,7 +50,7 @@ export default function PensionPage() {
             {pensionIssues.map((issue) => (
               <RevealItem
                 key={issue}
-                className="flex items-center gap-4 rounded-2xl border border-border bg-card px-6 py-5 font-serif text-2xl"
+                className="flex items-center gap-4 rounded-site border border-border bg-card px-6 py-5 font-serif text-2xl"
               >
                 <span className="size-2 shrink-0 rounded-full bg-fauve" />
                 {issue}
@@ -93,7 +93,7 @@ export default function PensionPage() {
               <ParallaxImage
                 src={photos.drogoEauCourse}
                 alt="Drogo court dans l'eau vers l'objectif"
-                className="aspect-[3/4] rounded-2xl"
+                className="aspect-[3/4] rounded-site"
                 sizes="25vw"
               />
             </Reveal>
@@ -101,7 +101,7 @@ export default function PensionPage() {
               <ParallaxImage
                 src={photos.pensionGroupe}
                 alt="Trois chiens et un chat de la maison, côte à côte"
-                className="aspect-[3/4] rounded-2xl"
+                className="aspect-[3/4] rounded-site"
                 sizes="25vw"
                 position="40% 50%"
               />
@@ -193,7 +193,7 @@ export default function PensionPage() {
           <Reveal className="lg:col-span-4">
             <Eyebrow>Questions fréquentes</Eyebrow>
             <SectionTitle className="mt-5">Avant de nous confier votre chien.</SectionTitle>
-            <div className="relative mt-10 hidden aspect-square overflow-hidden rounded-3xl lg:block">
+            <div className="relative mt-10 hidden aspect-square overflow-hidden rounded-site lg:block">
               <Image src={photos.huskyEau} alt="Prince, husky, nage vers l'objectif" fill sizes="30vw" placeholder="blur" className="object-cover" />
             </div>
           </Reveal>

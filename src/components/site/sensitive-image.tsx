@@ -17,7 +17,7 @@ export function SensitiveImage({
 }) {
   const [revealed, setRevealed] = useState(false);
   return (
-    <div className={cn("relative overflow-hidden rounded-2xl bg-forest-900", className)}>
+    <div className={cn("relative overflow-hidden rounded-site bg-forest-900", className)}>
       <Image
         src={src}
         alt={alt}

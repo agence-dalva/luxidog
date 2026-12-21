@@ -31,7 +31,7 @@ export default function AvisPage() {
           href={site.socials.google}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-10 inline-flex items-center gap-4 rounded-2xl border border-cream/15 bg-forest-950/40 px-5 py-4 backdrop-blur-md transition-colors hover:border-cream/30"
+          className="mt-10 inline-flex items-center gap-4 rounded-site border border-cream/15 bg-forest-950/40 px-5 py-4 backdrop-blur-md transition-colors hover:border-cream/30"
         >
           <span className="grid size-11 place-items-center rounded-full bg-cream">
             <GoogleIcon className="size-5" />
@@ -70,7 +70,7 @@ export default function AvisPage() {
             <RevealItem
               key={t.name}
               className={cn(
-                "mb-5 break-inside-avoid rounded-3xl border p-8",
+                "mb-5 break-inside-avoid rounded-site border p-8",
                 i % 3 === 1 ? "border-forest-900 bg-forest-900 text-cream" : "border-border bg-card",
               )}
             >

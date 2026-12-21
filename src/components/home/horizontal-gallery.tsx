@@ -46,7 +46,7 @@ export function HorizontalGallery({ items }: { items: Item[] }) {
             {items.map((item) => (
               <figure key={item.caption} className="shrink-0">
                 <div
-                  className={`relative h-[56vh] overflow-hidden rounded-3xl ${item.wide ? "w-[52vw]" : "w-[30vw]"}`}
+                  className={`relative h-[56vh] overflow-hidden rounded-site ${item.wide ? "w-[52vw]" : "w-[30vw]"}`}
                 >
                   <Image
                     src={item.src}
@@ -76,7 +76,7 @@ export function HorizontalGallery({ items }: { items: Item[] }) {
         >
           {items.map((item) => (
             <figure key={item.caption} className="w-[78vw] shrink-0 snap-start md:w-[45vw]">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-3xl">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-site">
                 <Image src={item.src} alt={item.alt} fill sizes="80vw" placeholder="blur" className="object-cover" />
               </div>
               <figcaption className="mt-3 text-sm text-cream/60">{item.caption}</figcaption>

@@ -24,6 +24,13 @@
   --color-fauve-light: #e0a46c;
   --color-fauve-dark: #9a5a24;
 
+  /*
+    Arrondi unique du site : barre de navigation, cartes, photos, vidéos, champs…
+    Utilisation : rounded-site (ou rounded-t-site, rounded-b-site…).
+    Les pastilles (boutons, badges, icônes rondes) restent en rounded-full.
+  */
+  --radius-site: 0.875rem;
+
   --animate-marquee: marquee var(--marquee-duration, 40s) linear infinite;
   --animate-ken-burns: ken-burns 22s ease-out both;
 
@@ -92,7 +99,8 @@
   --border: #ddd3c2;
   --input: #d6cbb8;
   --ring: #c57b3c;
-  --radius: 0.75rem;
+  /* Les composants shadcn/ui s'alignent sur l'arrondi du site */
+  --radius: var(--radius-site);
 }
 
 @layer base {

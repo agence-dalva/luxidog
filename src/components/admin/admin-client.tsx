@@ -21,7 +21,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { eventCategories } from "@/lib/events-shared";
 
-const field = "h-11 rounded-xl bg-background px-3.5 text-base shadow-none";
+const field = "h-11 rounded-site bg-background px-3.5 text-base shadow-none";
 
 export function LoginForm() {
   const [state, action, pending] = useActionState<FormState, FormData>(login, {});
@@ -32,7 +32,7 @@ export function LoginForm() {
         <Input id="password" name="password" type="password" autoComplete="current-password" required autoFocus className={field} />
       </div>
       {state.error && <p className="text-sm text-destructive">{state.error}</p>}
-      <Button type="submit" disabled={pending} className="h-11 rounded-xl bg-forest-900 text-base text-cream hover:bg-forest-800">
+      <Button type="submit" disabled={pending} className="h-11 rounded-site bg-forest-900 text-base text-cream hover:bg-forest-800">
         {pending && <Loader2 className="animate-spin" />}
         Se connecter
       </Button>
@@ -111,9 +111,9 @@ export function EventForm() {
       </div>
       <div className="grid gap-2">
         <Label htmlFor="description">Description</Label>
-        <Textarea id="description" name="description" required rows={4} placeholder="Programme, public, ce qu'il faut prévoir…" className="rounded-xl bg-background px-3.5 py-2.5 text-base shadow-none" />
+        <Textarea id="description" name="description" required rows={4} placeholder="Programme, public, ce qu'il faut prévoir…" className="rounded-site bg-background px-3.5 py-2.5 text-base shadow-none" />
       </div>
-      <Button type="submit" disabled={pending} className="mt-2 h-12 rounded-xl bg-fauve text-base text-forest-950 hover:bg-fauve-light">
+      <Button type="submit" disabled={pending} className="mt-2 h-12 rounded-site bg-fauve text-base text-forest-950 hover:bg-fauve-light">
         {pending ? <Loader2 className="animate-spin" /> : <Plus />}
         Publier l&apos;événement
       </Button>

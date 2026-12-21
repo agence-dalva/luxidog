@@ -45,7 +45,7 @@ export const InfiniteMovingCards = ({
           <li
             key={idx}
             aria-hidden={idx >= items.length}
-            className="relative flex w-[320px] shrink-0 flex-col rounded-3xl border border-cream/10 bg-linear-to-b from-forest-800 to-forest-900 p-8 text-cream md:w-[420px]"
+            className="relative flex w-[320px] shrink-0 flex-col rounded-site border border-cream/10 bg-linear-to-b from-forest-800 to-forest-900 p-8 text-cream md:w-[420px]"
           >
             <Quote className="size-7 text-fauve" />
             <blockquote className="mt-5 flex-1 font-serif text-xl leading-snug md:text-2xl">

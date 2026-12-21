@@ -82,7 +82,7 @@ export default function ContactPage() {
 
           {/* Formulaire */}
           <Reveal delay={0.1} className="lg:col-span-7">
-            <div className="relative rounded-[2rem] border border-border bg-card p-6 shadow-[0_40px_80px_-50px_rgb(20_32_25/0.35)] md:p-10">
+            <div className="relative rounded-site border border-border bg-card p-6 shadow-[0_40px_80px_-50px_rgb(20_32_25/0.35)] md:p-10">
               <h2 className="font-serif text-4xl">Écrivez-nous</h2>
               <p className="mt-2 mb-8 text-muted-foreground">Nous vous répondons personnellement, au plus vite.</p>
               <Suspense fallback={<div className="min-h-[520px]" />}>

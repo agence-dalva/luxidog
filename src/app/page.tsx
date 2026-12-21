@@ -86,7 +86,7 @@ function Manifesto() {
               méthode qui donne des résultats durables, même dans les cas les plus difficiles.
             </p>
           </Reveal>
-          <RevealGroup className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-border bg-border md:grid-cols-4">
+          <RevealGroup className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-site border border-border bg-border md:grid-cols-4">
             {stats.map((s) => (
               <RevealItem key={s.label} className="bg-background p-6">
                 <p className="font-serif text-5xl leading-none text-forest-900">
@@ -104,7 +104,7 @@ function Manifesto() {
             <ParallaxImage
               src={photos.raygalVoiture}
               alt="Olivier au volant, avec Raygal installé sur son épaule"
-              className="aspect-[4/5] rounded-[2rem]"
+              className="aspect-[4/5] rounded-site"
               sizes="(min-width: 1024px) 40vw, 100vw"
             />
           </Reveal>
@@ -112,7 +112,7 @@ function Manifesto() {
             <ParallaxImage
               src={photos.raygalPortrait}
               alt="Raygal, berger malinois, couché sur le gravier"
-              className="aspect-square rounded-3xl border-[6px] border-background"
+              className="aspect-square rounded-site border-[6px] border-background"
               sizes="200px"
               strength={8}
             />
@@ -164,7 +164,7 @@ function Pillars() {
           <RevealItem key={p.n} className={p.className}>
             <Link
               href={p.href}
-              className="group relative isolate flex h-full min-h-[inherit] flex-col justify-end overflow-hidden rounded-[2rem] bg-forest-900 p-8 text-cream md:p-10"
+              className="group relative isolate flex h-full min-h-[inherit] flex-col justify-end overflow-hidden rounded-site bg-forest-900 p-8 text-cream md:p-10"
             >
               <Image
                 src={p.image}
@@ -245,7 +245,7 @@ function PensionMethod() {
           </Reveal>
           <ol className="mt-14 space-y-2">
             {pensionSteps.map((step, i) => (
-              <Reveal as="li" key={step.title} delay={0.06 * i} className="group relative grid grid-cols-[3rem_1fr] gap-5 rounded-3xl p-5 transition-colors hover:bg-sand md:p-6">
+              <Reveal as="li" key={step.title} delay={0.06 * i} className="group relative grid grid-cols-[3rem_1fr] gap-5 rounded-site p-5 transition-colors hover:bg-sand md:p-6">
                   <span className="grid size-12 place-items-center rounded-full border border-forest-900/15 font-serif text-xl transition-colors group-hover:border-fauve group-hover:bg-fauve group-hover:text-forest-950">
                     {i + 1}
                   </span>
@@ -264,7 +264,7 @@ function PensionMethod() {
         </div>
         <div className="lg:col-span-5">
           <Reveal y={60} className="lg:sticky lg:top-28">
-            <div className="rounded-[2rem] bg-sand p-4">
+            <div className="rounded-site bg-sand p-4">
               <VideoCard video={videos.tobyTemoignage} showCaption={false} />
               <div className="px-3 pt-5 pb-2">
                 <p className="text-xs font-medium tracking-[0.2em] text-fauve-dark uppercase">Cas réel</p>
@@ -337,7 +337,7 @@ async function UpcomingEvents() {
         </RevealGroup>
       ) : (
         <Reveal>
-          <p className="rounded-3xl border border-dashed border-border p-10 text-center text-muted-foreground">
+          <p className="rounded-site border border-dashed border-border p-10 text-center text-muted-foreground">
             Les prochaines dates arrivent bientôt. Suivez-nous sur Facebook et Instagram pour ne rien manquer.
           </p>
         </Reveal>

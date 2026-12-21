@@ -71,7 +71,7 @@ export function HomeHero() {
               href={site.socials.google}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-4 rounded-2xl border border-cream/15 bg-forest-950/40 px-5 py-4 backdrop-blur-md transition-colors hover:border-cream/30"
+              className="flex items-center gap-4 rounded-site border border-cream/15 bg-forest-950/40 px-5 py-4 backdrop-blur-md transition-colors hover:border-cream/30"
             >
               <span className="grid size-11 place-items-center rounded-full bg-cream">
                 <GoogleIcon className="size-5" />

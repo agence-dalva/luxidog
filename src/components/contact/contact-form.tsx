@@ -19,7 +19,7 @@ const presets: Record<string, (typeof contactSubjects)[number]> = {
 };
 
 const fieldClass =
-  "h-12 rounded-xl border-border bg-background px-4 text-base shadow-none focus-visible:border-fauve focus-visible:ring-fauve/20";
+  "h-12 rounded-site border-border bg-background px-4 text-base shadow-none focus-visible:border-fauve focus-visible:ring-fauve/20";
 
 export function ContactForm() {
   const [formKey, setFormKey] = useState(0);
@@ -111,7 +111,7 @@ function ContactFormInner({ onReset }: { onReset: () => void }) {
           rows={6}
           required
           placeholder="Décrivez-nous votre situation ou votre projet…"
-          className="min-h-40 rounded-xl border-border bg-background px-4 py-3 text-base shadow-none focus-visible:border-fauve focus-visible:ring-fauve/20"
+          className="min-h-40 rounded-site border-border bg-background px-4 py-3 text-base shadow-none focus-visible:border-fauve focus-visible:ring-fauve/20"
           aria-invalid={!!err("message")}
         />
       </Field>

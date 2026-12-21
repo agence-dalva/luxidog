@@ -16,7 +16,7 @@ export function EventCard({ event, past = false }: { event: LuxiEvent; past?: bo
   return (
     <article
       className={cn(
-        "group grid overflow-hidden rounded-3xl border border-border bg-card transition-shadow duration-500 hover:shadow-[0_30px_60px_-30px_rgb(20_32_25/0.35)] md:grid-cols-[280px_1fr]",
+        "group grid overflow-hidden rounded-site border border-border bg-card transition-shadow duration-500 hover:shadow-[0_30px_60px_-30px_rgb(20_32_25/0.35)] md:grid-cols-[280px_1fr]",
         past && "opacity-70",
       )}
     >
@@ -32,7 +32,7 @@ export function EventCard({ event, past = false }: { event: LuxiEvent; past?: bo
             past && "grayscale",
           )}
         />
-        <div className="absolute top-4 left-4 flex flex-col items-center rounded-2xl bg-cream/95 px-4 py-2 text-forest-950 backdrop-blur">
+        <div className="absolute top-4 left-4 flex flex-col items-center rounded-site bg-cream/95 px-4 py-2 text-forest-950 backdrop-blur">
           <span className="font-serif text-3xl leading-none">{day}</span>
           <span className="text-xs font-medium tracking-wider uppercase">{month}</span>
         </div>
