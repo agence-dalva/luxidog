@@ -217,9 +217,11 @@ function FormationSpotlight() {
 }
 
 function PensionMethod() {
+  // Le fond part du sable de la section précédente : transition sans couture
   return (
-    <section className="bg-linear-to-b from-background via-sand/70 to-background">
-      <div className="mx-auto max-w-site px-5 py-28 md:px-8 md:py-40 xl:px-12">
+    <section className="bg-linear-to-b from-sand via-sand/60 to-background">
+      <div className="relative mx-auto max-w-site px-5 py-28 md:px-8 md:py-40 xl:px-12">
+        <DogSketch pose="dort" className="top-8 right-8 hidden w-64 text-forest-900/50 xl:right-12 xl:block" />
         <Reveal>
           <SectionTitle>Une méthode claire, du bilan au retour à la maison.</SectionTitle>
         </Reveal>
@@ -227,8 +229,7 @@ function PensionMethod() {
           <div className="lg:col-span-7">
             {/* Frise : grands chiffres reliés par un fil qui se remplit au défilement */}
             <PensionTimeline steps={pensionSteps} />
-            <Reveal className="relative mt-10">
-              <DogSketch pose="dort" className="-top-6 right-4 hidden w-64 text-forest-900/50 md:block" />
+            <Reveal className="mt-10">
               <LinkButton href="/pension-reeducation" variant="dark">
                 Tout savoir sur la pension
               </LinkButton>
