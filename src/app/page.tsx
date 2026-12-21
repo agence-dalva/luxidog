@@ -53,8 +53,9 @@ function Manifesto() {
     { value: "2", unit: "", label: "Éducateurs passionnés" },
   ];
   return (
-    <section className="mx-auto max-w-site px-5 py-28 md:px-8 md:py-40 xl:px-12">
-      <div className="grid items-center gap-16 lg:grid-cols-12">
+    // Fond beige pleine largeur : marque une rupture avec l'en-tête et la section suivante
+    <section className="bg-sand">
+      <div className="mx-auto grid max-w-site items-center gap-16 px-5 py-28 md:px-8 md:py-40 lg:grid-cols-12 xl:px-12">
         <div className="relative z-10 lg:col-span-7">
           <Reveal>
             <p className="font-serif text-[clamp(2rem,3.6vw,3.25rem)] leading-[1.1] text-forest-900">
@@ -85,8 +86,8 @@ function Manifesto() {
         </div>
 
         <div className="relative lg:col-span-5">
-          {/* Panneau sable en retrait : donne un plan de plus derrière la photo */}
-          <div aria-hidden className="absolute -inset-x-3 top-16 -bottom-8 rounded-site bg-sand md:-inset-x-6 lg:top-20 lg:-right-10 lg:-bottom-12 lg:left-16" />
+          {/* Panneau crème en retrait (sur le fond beige) : donne un plan de plus derrière la photo */}
+          <div aria-hidden className="absolute -inset-x-3 top-16 -bottom-8 rounded-site bg-background md:-inset-x-6 lg:top-20 lg:-right-10 lg:-bottom-12 lg:left-16" />
           <Reveal y={60} className="relative">
             <ParallaxImage
               src={photos.raygalVoiture}
@@ -139,8 +140,7 @@ function Pillars() {
   ];
 
   return (
-    <section className="relative mx-auto max-w-site px-5 pb-28 md:px-8 xl:px-12 md:pb-40">
-      <DogSketch pose="assis" className="-top-44 right-8 hidden w-32 text-forest-900/55 xl:right-12 xl:block" />
+    <section className="mx-auto max-w-site px-5 py-28 md:px-8 md:py-40 xl:px-12">
       <div className="mb-14 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <Reveal>
           <SectionTitle>Ce que nous faisons, et ce que nous faisons bien.</SectionTitle>
