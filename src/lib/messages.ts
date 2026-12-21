@@ -6,6 +6,8 @@ import { site } from "@/lib/site";
 
 export type ContactMessage = {
   id: string;
+  /** Date de lecture dans le back-office ; absent tant que le message est « nouveau » */
+  readAt?: string;
   name: string;
   email: string;
   phone?: string;
@@ -29,6 +31,13 @@ export async function saveMessage(message: Omit<ContactMessage, "id" | "createdA
   };
   await store.update((all) => [saved, ...all]);
   return saved;
+}
+
+/** Marque des messages comme lus (pastille « nouveau » retirée dans le back-office). */
+export async function markMessagesRead(ids: string[]) {
+  const readAt = new Date().toISOString();
+  const wanted = new Set(ids);
+  await store.update((all) => all.map((m) => (wanted.has(m.id) && !m.readAt ? { ...m, readAt } : m)));
 }
 
 export async function deleteMessage(id: string) {

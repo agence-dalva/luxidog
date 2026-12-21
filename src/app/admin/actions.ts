@@ -5,7 +5,7 @@ import { z } from "zod";
 import { checkPassword, createSession, destroySession, isAdmin } from "@/lib/auth";
 import { EVENTS_TAG, addEvent, deleteEvent } from "@/lib/events";
 import { eventCategories, type EventCategory } from "@/lib/events-shared";
-import { deleteMessage } from "@/lib/messages";
+import { deleteMessage, markMessagesRead } from "@/lib/messages";
 import { clientIp, rateLimiter } from "@/lib/rate-limit";
 
 export type FormState = { ok?: boolean; error?: string };
@@ -92,5 +92,11 @@ export async function removeEvent(id: string) {
 export async function removeMessage(id: string) {
   await requireAdmin();
   await deleteMessage(idSchema.parse(id));
+  refresh();
+}
+
+export async function markRead(ids: string[]) {
+  await requireAdmin();
+  await markMessagesRead(z.array(idSchema).min(1).max(500).parse(ids));
   refresh();
 }

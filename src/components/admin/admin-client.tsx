@@ -1,9 +1,9 @@
 "use client";
 
-import { Loader2, LogOut, Plus, Trash2 } from "lucide-react";
+import { Check, CheckCheck, Loader2, LogOut, Plus, Trash2 } from "lucide-react";
 import { useActionState, useEffect, useRef, useTransition } from "react";
 import { toast } from "sonner";
-import { createEvent, login, logout, removeEvent, removeMessage, type FormState } from "@/app/admin/actions";
+import { createEvent, login, logout, markRead, removeEvent, removeMessage, type FormState } from "@/app/admin/actions";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -161,5 +161,36 @@ export function DeleteButton({
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
+  );
+}
+
+/** Retire la pastille « nouveau » d'un message, ou de tous (`all`). */
+export function MarkReadButton({ ids, all = false }: { ids: string[]; all?: boolean }) {
+  const [pending, start] = useTransition();
+  const onClick = () =>
+    start(async () => {
+      await markRead(ids);
+      if (all) toast.success("Tous les messages sont marqués comme lus.");
+    });
+
+  if (all) {
+    return (
+      <Button variant="outline" size="sm" disabled={pending} onClick={onClick} className="rounded-site font-sans">
+        {pending ? <Loader2 className="animate-spin" /> : <CheckCheck />} Tout marquer comme lu
+      </Button>
+    );
+  }
+  return (
+    <Button
+      variant="ghost"
+      size="icon"
+      disabled={pending}
+      onClick={onClick}
+      aria-label="Marquer comme lu"
+      title="Marquer comme lu"
+      className="text-muted-foreground hover:bg-sand hover:text-forest-900"
+    >
+      {pending ? <Loader2 className="animate-spin" /> : <Check />}
+    </Button>
   );
 }

@@ -2,7 +2,7 @@ import { CalendarDays, Inbox, Lock } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { DeleteButton, EventForm, LoginForm, LogoutButton } from "@/components/admin/admin-client";
+import { DeleteButton, EventForm, LoginForm, LogoutButton, MarkReadButton } from "@/components/admin/admin-client";
 import { isAdmin } from "@/lib/auth";
 import { getEvents } from "@/lib/events";
 import { eventCategories, formatEventDate, formatTime } from "@/lib/events-shared";
@@ -43,6 +43,7 @@ async function AdminGate() {
 
 async function Dashboard() {
   const [{ upcoming, past }, messages] = await Promise.all([getEvents(), readMessages()]);
+  const unread = messages.filter((m) => !m.readAt);
 
   return (
     <>
@@ -87,18 +88,33 @@ async function Dashboard() {
       </div>
 
       <div className="mt-6 rounded-site border border-border/60 bg-card p-6 shadow-card md:p-8">
-        <h2 className="flex items-center gap-3 font-serif text-3xl">
-          <Inbox className="size-6 text-fauve-dark" /> Messages reçus
-          <span className="rounded-full bg-sand px-2.5 py-0.5 font-sans text-sm">{messages.length}</span>
-        </h2>
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <h2 className="flex flex-wrap items-center gap-3 font-serif text-3xl">
+            <Inbox className="size-6 text-fauve-dark" /> Messages reçus
+            <span className="rounded-full bg-sand px-2.5 py-0.5 font-sans text-sm">{messages.length}</span>
+            {unread.length > 0 && (
+              <span className="rounded-full bg-fauve px-2.5 py-0.5 font-sans text-sm font-medium text-white">
+                {unread.length} {unread.length > 1 ? "nouveaux" : "nouveau"}
+              </span>
+            )}
+          </h2>
+          {unread.length > 1 && <MarkReadButton ids={unread.map((m) => m.id)} all />}
+        </div>
         {messages.length === 0 ? (
           <p className="mt-6 text-muted-foreground">Aucun message pour l&apos;instant.</p>
         ) : (
           <ul className="mt-6 divide-y divide-border">
             {messages.map((m) => (
-              <li key={m.id} className="flex gap-4 py-5">
+              <li key={m.id} className="relative flex gap-4 py-5">
+                {/* Liseré orange à gauche tant que le message n'est pas lu */}
+                {!m.readAt && <span aria-hidden className="absolute top-5 bottom-5 -left-6 w-1 rounded-full bg-fauve md:-left-8" />}
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                    {!m.readAt && (
+                      <span className="rounded-full bg-fauve px-2 py-0.5 text-[0.7rem] font-semibold tracking-wide text-white uppercase">
+                        Nouveau
+                      </span>
+                    )}
                     <p className="font-medium">{m.name}</p>
                     <span className="rounded-full bg-sand px-2.5 py-0.5 text-xs">{m.subject}</span>
                     <span className="text-xs text-muted-foreground">
@@ -117,7 +133,10 @@ async function Dashboard() {
                   </p>
                   <p className="mt-3 whitespace-pre-line">{m.message}</p>
                 </div>
-                <DeleteButton id={m.id} kind="message" label={`Message de ${m.name}`} />
+                <div className="flex items-start gap-1">
+                  {!m.readAt && <MarkReadButton ids={[m.id]} />}
+                  <DeleteButton id={m.id} kind="message" label={`Message de ${m.name}`} />
+                </div>
               </li>
             ))}
           </ul>
