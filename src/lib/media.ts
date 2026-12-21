@@ -52,7 +52,7 @@ export type Video = {
 
 const v = (name: string) => ({
   src: `/media/videos/${name}.mp4`,
-  poster: `/media/videos/${name}.jpg`,
+  poster: `/media/videos/${name}.avif`,
 });
 
 export const videos = {
