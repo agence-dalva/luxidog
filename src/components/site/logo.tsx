@@ -3,35 +3,20 @@ import { cn } from "@/lib/utils";
 /** Marque texte provisoire, en attendant le fichier du logo Luxi Dog. */
 export function Logo({ className, tone = "light" }: { className?: string; tone?: "light" | "dark" }) {
   return (
-    <span className={cn("group inline-flex items-center gap-3", className)}>
+    <span className={cn("group inline-flex items-center gap-2.5", className)}>
+      <PawMark
+        className={cn(
+          "size-7 transition-colors duration-300",
+          tone === "light" ? "text-cream group-hover:text-fauve-light" : "text-forest-900 group-hover:text-fauve",
+        )}
+      />
       <span
         className={cn(
-          "grid size-10 place-items-center rounded-full border transition-colors",
-          tone === "light"
-            ? "border-cream/30 text-cream group-hover:border-fauve-light"
-            : "border-forest-900/20 text-forest-900 group-hover:border-fauve",
+          "font-serif text-[1.7rem] leading-none tracking-tight",
+          tone === "light" ? "text-cream" : "text-forest-900",
         )}
-        aria-hidden
       >
-        <PawMark className="size-5" />
-      </span>
-      <span className="flex flex-col leading-none">
-        <span
-          className={cn(
-            "font-serif text-[1.65rem] tracking-tight",
-            tone === "light" ? "text-cream" : "text-forest-900",
-          )}
-        >
-          Luxi Dog
-        </span>
-        <span
-          className={cn(
-            "mt-1 text-[0.62rem] font-medium tracking-[0.28em] uppercase",
-            tone === "light" ? "text-fauve-light" : "text-fauve-dark",
-          )}
-        >
-          La voix canine
-        </span>
+        Luxi Dog
       </span>
     </span>
   );
@@ -39,7 +24,7 @@ export function Logo({ className, tone = "light" }: { className?: string; tone?:
 
 export function PawMark({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden>
       <ellipse cx="12" cy="16.2" rx="5.2" ry="4.4" />
       <ellipse cx="5.2" cy="10.4" rx="2.1" ry="2.7" transform="rotate(-18 5.2 10.4)" />
       <ellipse cx="9.4" cy="6.2" rx="2.2" ry="2.9" transform="rotate(-6 9.4 6.2)" />
