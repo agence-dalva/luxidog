@@ -48,7 +48,7 @@ export function Header() {
                   href={item.href}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "group/link relative px-3.5 py-2 text-[0.92rem] text-cream/75 transition-colors duration-300 hover:text-cream",
+                    "group/link relative px-3.5 py-2 text-[0.94rem] font-medium tracking-[0.01em] text-cream/75 transition-colors duration-300 hover:text-cream",
                     active && "text-cream",
                   )}
                 >
@@ -71,7 +71,7 @@ export function Header() {
           <div className="flex items-center gap-2">
             <a
               href={site.phoneHref}
-              className="hidden items-center gap-2 rounded-site px-3 py-2 text-sm text-cream/80 transition-colors hover:text-cream xl:inline-flex"
+              className="hidden items-center gap-2 rounded-site px-3 py-2 text-sm font-medium tracking-[0.01em] text-cream/80 transition-colors hover:text-cream xl:inline-flex"
             >
               <Phone className="size-4 text-fauve-light" />
               {site.phone}
