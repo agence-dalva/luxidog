@@ -1,7 +1,7 @@
 "use server";
 
 import { z } from "zod";
-import { saveMessage, sendMessageEmail } from "@/lib/messages";
+import { saveMessage, sendAcknowledgement, sendMessageEmail } from "@/lib/messages";
 import { clientIp, rateLimiter } from "@/lib/rate-limit";
 import { contactSubjects } from "./subjects";
 
@@ -69,12 +69,13 @@ export async function sendContact(_prev: ContactState, formData: FormData): Prom
   const { name, email, phone, subject, dogInfo, message } = parsed.data;
   const saved = await saveMessage({ name, email, phone, subject, dogInfo, message });
 
-  try {
-    await sendMessageEmail(saved);
-  } catch (error) {
-    // Le message est déjà enregistré : on ne bloque pas l'internaute
-    console.error("[contact] envoi e-mail impossible", error);
-  }
+  // Le message est déjà enregistré : un échec d'envoi ne bloque pas l'internaute
+  const [notification, acknowledgement] = await Promise.allSettled([
+    sendMessageEmail(saved),
+    sendAcknowledgement(saved),
+  ]);
+  if (notification.status === "rejected") console.error("[contact] notification impossible", notification.reason);
+  if (acknowledgement.status === "rejected") console.error("[contact] accusé de réception impossible", acknowledgement.reason);
 
   return {
     status: "success",

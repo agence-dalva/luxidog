@@ -95,3 +95,55 @@ export async function sendMessageEmail(m: ContactMessage) {
   if (error) throw new Error(`Resend : ${error.message}`);
   return true;
 }
+
+/**
+ * Accusé de réception envoyé à la personne qui a écrit.
+ * Volontairement neutre : il ne reprend ni son nom ni son message (seulement l'objet,
+ * choisi dans une liste fermée), pour que le formulaire ne puisse pas servir à
+ * envoyer un texte arbitraire à une adresse tierce depuis l'adresse Luxi Dog.
+ * Nécessite un expéditeur sur un domaine vérifié (CONTACT_FROM).
+ */
+export async function sendAcknowledgement(m: ContactMessage) {
+  const { RESEND_API_KEY, CONTACT_FROM, CONTACT_TO } = process.env;
+  if (!RESEND_API_KEY || !CONTACT_FROM) return false;
+
+  const replyTo = (CONTACT_TO || site.email).split(",")[0].trim();
+  const subjectLabel = escape(m.subject);
+  const html = `<!doctype html><html lang="fr"><body style="margin:0;background:#f6f2ea;font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#142019">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="padding:32px 16px"><tr><td align="center">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:14px;overflow:hidden">
+<tr><td style="background:#0d1410;padding:24px 28px;color:#f6f2ea;font-family:Georgia,serif;font-size:22px">${escape(site.name)}</td></tr>
+<tr><td style="padding:32px 28px 8px;font-size:16px;line-height:1.6">
+<p style="margin:0 0 16px;font-family:Georgia,serif;font-size:24px;line-height:1.25">Merci, nous avons bien reçu votre message.</p>
+<p style="margin:0 0 16px">Bonjour,</p>
+<p style="margin:0 0 16px">Votre demande « <strong>${subjectLabel}</strong> » nous est bien parvenue. ${escape(site.team)} vous répondent personnellement, en général sous 48&nbsp;heures.</p>
+<p style="margin:0 0 16px">Pour une question urgente, vous pouvez nous appeler au <a href="${escape(site.phoneHref)}" style="color:#9a5a24;font-weight:600">${escape(site.phone)}</a>.</p>
+<p style="margin:0">À très vite,<br>L'équipe ${escape(site.name)}</p>
+</td></tr>
+<tr><td style="padding:24px 28px 28px;font-size:13px;color:#6f7d68">${escape(site.address.street)}, ${escape(site.address.postalCode)} ${escape(site.address.city)}<br>Vous recevez cet e-mail car votre adresse a été saisie dans le formulaire de contact de notre site.</td></tr>
+</table></td></tr></table></body></html>`;
+  const text = [
+    "Merci, nous avons bien reçu votre message.",
+    "",
+    "Bonjour,",
+    `Votre demande « ${m.subject} » nous est bien parvenue. ${site.team} vous répondent personnellement, en général sous 48 heures.`,
+    `Pour une question urgente : ${site.phone}.`,
+    "",
+    `À très vite,\nL'équipe ${site.name}`,
+  ].join("\n");
+
+  const { error } = await new Resend(RESEND_API_KEY).emails.send(
+    {
+      from: CONTACT_FROM,
+      to: m.email,
+      replyTo,
+      subject: `Nous avons bien reçu votre message · ${site.name}`,
+      html,
+      text,
+      tags: [{ name: "type", value: "accuse-reception" }],
+    },
+    { idempotencyKey: `ack-${m.id}` },
+  );
+  if (error) throw new Error(`Resend (accusé de réception) : ${error.message}`);
+  return true;
+}
