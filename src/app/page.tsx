@@ -237,22 +237,32 @@ function FormationSpotlight() {
 
 function PensionMethod() {
   return (
-    <section className="mx-auto max-w-site px-5 py-28 md:px-8 xl:px-12 md:py-40">
-      <div className="grid gap-16 lg:grid-cols-12">
+    <section className="bg-linear-to-b from-background via-sand/70 to-background">
+      <div className="mx-auto grid max-w-site gap-16 px-5 py-28 md:px-8 md:py-40 xl:px-12 lg:grid-cols-12">
         <div className="lg:col-span-7">
           <Reveal>
             <SectionTitle>Une méthode claire, du bilan au retour à la maison.</SectionTitle>
           </Reveal>
-          <ol className="mt-14 space-y-2">
+          {/* Frise : pastilles reliées par un fil, chaque étape dans une carte ombrée */}
+          <ol className="relative mt-14 space-y-5">
+            <span
+              aria-hidden
+              className="absolute top-6 bottom-6 left-6 w-px -translate-x-1/2 bg-linear-to-b from-fauve via-fauve/40 to-forest-900/10"
+            />
             {pensionSteps.map((step, i) => (
-              <Reveal as="li" key={step.title} delay={0.06 * i} className="group relative grid grid-cols-[3rem_1fr] gap-5 rounded-site p-5 transition-colors hover:bg-sand md:p-6">
-                  <span className="grid size-12 place-items-center rounded-full border border-forest-900/15 font-serif text-xl transition-colors group-hover:border-fauve group-hover:bg-fauve group-hover:text-forest-950">
-                    {i + 1}
-                  </span>
-                  <div className="pt-1.5">
-                    <h3 className="font-serif text-3xl leading-tight">{step.title}</h3>
-                    <p className="mt-2 text-muted-foreground">{step.text}</p>
-                  </div>
+              <Reveal
+                as="li"
+                key={step.title}
+                delay={0.06 * i}
+                className="relative grid grid-cols-[3rem_1fr] items-start gap-5 md:gap-7"
+              >
+                <span className="relative grid size-12 place-items-center rounded-full bg-fauve font-serif text-xl text-forest-950 shadow-card">
+                  {i + 1}
+                </span>
+                <div className="rounded-site border border-border/60 bg-card p-6 shadow-card transition-[box-shadow,translate] duration-500 hover:-translate-y-1 hover:shadow-card-hover md:p-7">
+                  <h3 className="font-serif text-3xl leading-tight">{step.title}</h3>
+                  <p className="mt-2 text-muted-foreground">{step.text}</p>
+                </div>
               </Reveal>
             ))}
           </ol>
@@ -264,7 +274,7 @@ function PensionMethod() {
         </div>
         <div className="lg:col-span-5">
           <Reveal y={60} className="lg:sticky lg:top-28">
-            <div className="rounded-site bg-sand p-4 shadow-card">
+            <div className="rounded-site border border-border/60 bg-card p-4 shadow-card-hover">
               <VideoCard video={videos.tobyTemoignage} showCaption={false} />
               <div className="px-3 pt-5 pb-2">
                 <p className="text-xs font-medium tracking-[0.2em] text-fauve-dark uppercase">Cas réel</p>
