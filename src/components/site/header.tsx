@@ -69,19 +69,23 @@ export function Header() {
                 <Link
                   key={item.href}
                   href={item.href}
+                  aria-current={active ? "page" : undefined}
                   className={cn(
-                    "relative rounded-full px-4 py-2 text-[0.92rem] text-cream/80 transition-colors hover:text-cream",
+                    "group/link relative px-3.5 py-2 text-[0.92rem] text-cream/75 transition-colors duration-300 hover:text-cream",
                     active && "text-cream",
                   )}
                 >
-                  {active && (
-                    <motion.span
-                      layoutId="nav-pill"
-                      className="absolute inset-0 rounded-full bg-cream/10"
-                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                    />
-                  )}
-                  <span className="relative">{item.label}</span>
+                  {item.label}
+                  {/* Soulignement : se trace de gauche à droite au survol, se retire vers la droite */}
+                  <span
+                    aria-hidden
+                    className={cn(
+                      "pointer-events-none absolute inset-x-3.5 bottom-1 h-[1.5px] rounded-full bg-fauve-light transition-transform duration-400 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                      active
+                        ? "scale-x-100"
+                        : "origin-right scale-x-0 group-hover/link:origin-left group-hover/link:scale-x-100",
+                    )}
+                  />
                 </Link>
               );
             })}
