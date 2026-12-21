@@ -17,7 +17,7 @@ export default function ContactPage() {
   return (
     <>
       {/* On va droit au formulaire (avec assez d'espace au-dessus pour voir le chien). Mobile : formulaire, infos, puis le plan */}
-      <section className="mx-auto max-w-site px-5 pt-52 pb-24 md:px-8 md:pb-32 lg:pt-32 xl:px-12">
+      <section className="mx-auto max-w-site px-5 pt-52 pb-24 md:px-8 md:pb-32 lg:pt-80 xl:px-12">
         <div className="grid gap-12 lg:grid-cols-12">
           {/* Infos pratiques */}
           <Reveal id="infos-pratiques" className="scroll-mt-28 lg:col-span-5">
@@ -71,7 +71,7 @@ export default function ContactPage() {
           </Reveal>
 
           {/* Formulaire */}
-          <Reveal delay={0.1} className="order-first lg:order-none lg:col-span-7 lg:mt-48">
+          <Reveal delay={0.1} className="order-first lg:order-none lg:col-span-7">
             <div className="relative rounded-site border border-border/60 bg-card p-6 shadow-card md:p-10">
               {/* Chien heureux assis sur le bord de la carte */}
               <DogSketch pose="heureux" className="right-6 bottom-[calc(100%-0.6rem)] w-20 text-forest-900/80 md:right-12 md:w-32" />
