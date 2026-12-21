@@ -1,5 +1,6 @@
 import "server-only";
 import { createHmac, timingSafeEqual } from "node:crypto";
+import { io } from "next/cache";
 import { cookies } from "next/headers";
 
 /*
@@ -58,5 +59,7 @@ export async function isAdmin() {
   const signature = value.slice(lastDot + 1);
   if (!safeEqual(signature, sign(payload))) return false;
   const expires = Number(payload.split(".")[1]);
+  // L'heure courante ne doit être lue qu'à la requête, jamais pendant un pré-rendu
+  await io();
   return Number.isFinite(expires) && expires > Date.now();
 }
