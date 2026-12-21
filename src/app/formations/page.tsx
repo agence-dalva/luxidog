@@ -45,7 +45,7 @@ export default function FormationsPage() {
         title="Devenez éducateur canin."
         intro="Une formation exigeante et concrète, pensée pour celles et ceux qui veulent faire du chien leur métier, ou exercer avec plus d'assurance."
         image={photos.reeducationRencontre}
-        imagePosition="50% 18%"
+        imagePosition="50% 30%"
       >
         <div className="mt-10 flex flex-wrap gap-3">
           <LinkButton href="/contact?sujet=formation#infos-pratiques">Nous contacter</LinkButton>

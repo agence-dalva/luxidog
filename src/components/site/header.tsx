@@ -2,32 +2,17 @@
 
 import { useLenis } from "lenis/react";
 import { ArrowUpRight, Menu, Phone, X } from "lucide-react";
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Logo } from "@/components/site/logo";
 import { nav, site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
-/** Pages sans grand visuel sombre en tête : l'en-tête est opaque d'emblée. */
-const SOLID_ROUTES = ["/admin", "/mentions-legales"];
-
 export function Header() {
   const pathname = usePathname();
-  const headerRef = useRef<HTMLElement>(null);
   const [open, setOpen] = useState(false);
-
-  /*
-    L'état « défilé » est posé directement sur l'élément (data-scrolled) :
-    aucun rendu React pendant le scroll, seule la couleur de fond change.
-  */
-  const { scrollY } = useScroll();
-  useMotionValueEvent(scrollY, "change", (y) => {
-    const el = headerRef.current;
-    const value = y > 40 ? "true" : "false";
-    if (el && el.dataset.scrolled !== value) el.dataset.scrolled = value;
-  });
 
   // Ferme le menu mobile quand on change de page
   const [menuPath, setMenuPath] = useState(pathname);
@@ -42,21 +27,13 @@ export function Header() {
     else lenis?.start();
   }, [open, lenis]);
 
-  const solidRoute = SOLID_ROUTES.some((r) => pathname.startsWith(r));
-
   return (
     <>
       <header
-        ref={headerRef}
-        data-scrolled="false"
-        className="group/header fixed inset-x-0 top-3 z-50 mx-auto max-w-site px-3 md:top-4 md:px-5"
+        className="fixed inset-x-0 top-3 z-50 mx-auto max-w-site px-3 md:top-4 md:px-5"
       >
         <div
-          className={cn(
-            "flex h-16 items-center justify-between rounded-site border border-cream/10 pr-2.5 pl-5 backdrop-blur-md transition-[background-color,box-shadow] duration-500 md:pl-6",
-            solidRoute ? "bg-forest-950/90" : "bg-forest-950/45",
-            "group-data-[scrolled=true]/header:bg-forest-950/90 group-data-[scrolled=true]/header:shadow-[0_20px_40px_-24px_rgb(0_0_0/0.5)]",
-          )}
+          className="flex h-16 items-center justify-between rounded-site border border-cream/10 bg-forest-950/95 pr-2.5 pl-5 shadow-photo backdrop-blur-md md:pl-6"
         >
           <Link href="/" aria-label="Luxi Dog, accueil">
             <Logo />

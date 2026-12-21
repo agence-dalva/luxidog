@@ -23,8 +23,8 @@ export default async function EvenementsPage() {
       <PageHero
         title="Balades, stages & rendez-vous."
         intro="Des moments pour progresser ensemble, rencontrer d'autres passionnés et offrir à votre chien de belles sorties encadrées."
-        image={photos.balladeForetPaysage}
-        imagePosition="50% 40%"
+        image={photos.balladeForet}
+        imagePosition="50% 45%"
       />
 
       <section className="mx-auto max-w-site px-5 py-28 md:px-8 md:py-36">

@@ -30,9 +30,9 @@ export default function AvisPage() {
           href={site.socials.google}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-10 inline-flex items-center gap-4 rounded-site border border-cream/15 bg-forest-950/40 px-5 py-4 backdrop-blur-md transition-colors hover:border-cream/30"
+          className="mt-10 inline-flex items-center gap-4 rounded-site border border-border/60 bg-card px-5 py-4 shadow-card transition-[box-shadow,translate] duration-500 hover:-translate-y-1 hover:shadow-card-hover"
         >
-          <span className="grid size-11 place-items-center rounded-full bg-cream">
+          <span className="grid size-11 place-items-center rounded-full bg-sand">
             <GoogleIcon className="size-5" />
           </span>
           <span>
@@ -40,7 +40,7 @@ export default function AvisPage() {
               <span className="font-serif text-3xl leading-none">{site.rating.value}/5</span>
               <Stars />
             </span>
-            <span className="mt-1 block text-sm text-cream/60">
+            <span className="mt-1 block text-sm text-muted-foreground">
               Note moyenne sur {site.rating.count} avis Google
             </span>
           </span>
