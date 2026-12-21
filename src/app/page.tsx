@@ -4,6 +4,7 @@ import Link from "next/link";
 import { HomeHero } from "@/components/home/home-hero";
 import { HorizontalGallery } from "@/components/home/horizontal-gallery";
 import { ParallaxImage } from "@/components/home/parallax-image";
+import { PensionTimeline } from "@/components/home/pension-timeline";
 import { StackCards } from "@/components/home/stack-cards";
 import { CtaBand } from "@/components/site/cta-band";
 import { EventCard } from "@/components/site/event-card";
@@ -221,29 +222,8 @@ function PensionMethod() {
         </Reveal>
         <div className="mt-14 grid gap-16 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            {/* Frise : pastilles reliées par un fil, chaque étape dans une carte ombrée */}
-            <ol className="relative space-y-5">
-              <span
-                aria-hidden
-                className="absolute top-6 bottom-6 left-6 w-px -translate-x-1/2 bg-linear-to-b from-fauve via-fauve/40 to-forest-900/10"
-              />
-              {pensionSteps.map((step, i) => (
-                <Reveal
-                  as="li"
-                  key={step.title}
-                  delay={0.06 * i}
-                  className="relative grid grid-cols-[3rem_1fr] items-start gap-5 md:gap-7"
-                >
-                  <span className="relative grid size-12 place-items-center rounded-full bg-fauve font-serif text-xl text-forest-950 shadow-card">
-                    {i + 1}
-                  </span>
-                  <div className="rounded-site border border-border/60 bg-card p-6 shadow-card transition-[box-shadow,translate] duration-500 hover:-translate-y-1 hover:shadow-card-hover md:p-7">
-                    <h3 className="font-serif text-3xl leading-tight">{fr(step.title)}</h3>
-                    <p className="mt-2 text-muted-foreground">{fr(step.text)}</p>
-                  </div>
-                </Reveal>
-              ))}
-            </ol>
+            {/* Frise : grands chiffres reliés par un fil qui se remplit au défilement */}
+            <PensionTimeline steps={pensionSteps} />
             <Reveal className="mt-10">
               <LinkButton href="/pension-reeducation" variant="dark">
                 Tout savoir sur la pension
