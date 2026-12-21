@@ -2,6 +2,7 @@ import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ContactForm } from "@/components/contact/contact-form";
+import { DogSketch } from "@/components/site/dog-sketch";
 import { MapEmbed } from "@/components/contact/map-embed";
 import { PageHero } from "@/components/site/page-hero";
 import { Reveal } from "@/components/site/reveal";
@@ -17,14 +18,18 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
+      {/* Sur mobile, on va droit au formulaire : l'en-tête n'apparaît qu'en grand écran */}
+      <h1 className="sr-only lg:hidden">Parlons de votre chien.</h1>
       <PageHero
+        className="hidden lg:block"
         title="Parlons de votre chien."
         intro="Une question, un projet de formation, un comportement qui vous inquiète ? Écrivez-nous ou appelez-nous : nous vous répondons personnellement."
         image={photos.raygalPortrait}
         imagePosition="40% 40%"
       />
 
-      <section className="mx-auto max-w-site px-5 py-24 md:px-8 xl:px-12 md:py-32">
+      {/* Mobile : formulaire d'abord (assez d'espace au-dessus pour voir le chien), puis les infos, puis le plan */}
+      <section className="mx-auto max-w-site px-5 pt-52 pb-24 md:px-8 md:pb-32 lg:pt-32 xl:px-12">
         <div className="grid gap-12 lg:grid-cols-12">
           {/* Infos pratiques */}
           <Reveal id="infos-pratiques" className="scroll-mt-28 lg:col-span-5">
@@ -78,8 +83,10 @@ export default function ContactPage() {
           </Reveal>
 
           {/* Formulaire */}
-          <Reveal delay={0.1} className="lg:col-span-7">
+          <Reveal delay={0.1} className="order-first lg:order-none lg:col-span-7">
             <div className="relative rounded-site border border-border/60 bg-card p-6 shadow-card md:p-10">
+              {/* Chien heureux assis sur le bord de la carte */}
+              <DogSketch pose="heureux" className="right-6 bottom-[calc(100%-0.6rem)] w-20 text-forest-900/80 md:right-12 md:w-32 lg:w-40" />
               <h2 className="font-serif text-4xl">Écrivez-nous</h2>
               <p className="mt-2 mb-8 text-muted-foreground">Nous vous répondons personnellement, au plus vite.</p>
               <Suspense fallback={<div className="min-h-[520px]" />}>
