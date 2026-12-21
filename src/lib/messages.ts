@@ -1,7 +1,6 @@
 import "server-only";
-import { promises as fs } from "node:fs";
-import path from "node:path";
 import nodemailer from "nodemailer";
+import { jsonStore } from "@/lib/json-store";
 import { site } from "@/lib/site";
 
 export type ContactMessage = {
@@ -15,20 +14,10 @@ export type ContactMessage = {
   createdAt: string;
 };
 
-const FILE = path.join(process.cwd(), "data", "messages.json");
+const store = jsonStore<ContactMessage>("messages.json");
 
-export async function readMessages(): Promise<ContactMessage[]> {
-  try {
-    return JSON.parse(await fs.readFile(FILE, "utf8")) as ContactMessage[];
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException).code === "ENOENT") return [];
-    throw error;
-  }
-}
-
-async function writeMessages(messages: ContactMessage[]) {
-  await fs.mkdir(path.dirname(FILE), { recursive: true });
-  await fs.writeFile(FILE, JSON.stringify(messages, null, 2), "utf8");
+export function readMessages() {
+  return store.read();
 }
 
 export async function saveMessage(message: Omit<ContactMessage, "id" | "createdAt">) {
@@ -37,14 +26,12 @@ export async function saveMessage(message: Omit<ContactMessage, "id" | "createdA
     id: crypto.randomUUID(),
     createdAt: new Date().toISOString(),
   };
-  const all = await readMessages();
-  await writeMessages([saved, ...all]);
+  await store.update((all) => [saved, ...all]);
   return saved;
 }
 
 export async function deleteMessage(id: string) {
-  const all = await readMessages();
-  await writeMessages(all.filter((m) => m.id !== id));
+  await store.update((all) => all.filter((m) => m.id !== id));
 }
 
 /**
