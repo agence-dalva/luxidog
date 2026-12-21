@@ -141,8 +141,8 @@ export default function FormationsPage() {
       <FaqSection
         title="Vous vous demandez…"
         items={formationFaq}
-        image={photos.raygalChiot}
-        imageAlt="Raygal, jeune berger malinois"
+        image={photos.meutePissenlits}
+        imageAlt="Trois chiens assis dans un champ de pissenlits"
       />
 
       <CtaBand
