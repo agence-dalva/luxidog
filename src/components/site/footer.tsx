@@ -14,7 +14,7 @@ export function Footer() {
             <Logo />
             <p className="mt-6 max-w-sm text-cream/60">
               Éducateurs comportementalistes canins en Haute-Saône. Formations, pension de
-              rééducation, cours et balades : nous apprenons aux maîtres à écouter leur chien.
+              rééducation, cours et balades : nous apprenons aux maîtres à écouter leur chien.
             </p>
             <div className="mt-8 flex gap-3">
               <SocialLink href={site.socials.facebook} label="Facebook">

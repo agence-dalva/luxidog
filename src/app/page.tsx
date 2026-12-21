@@ -14,6 +14,7 @@ import { formationModules, pensionSteps, testimonials } from "@/lib/content";
 import { getEvents } from "@/lib/events";
 import { photos, videos } from "@/lib/media";
 import { site } from "@/lib/site";
+import { fr } from "@/lib/typo";
 
 export default function HomePage() {
   return (
@@ -178,8 +179,8 @@ function Pillars() {
               <span className="absolute top-6 right-6 grid size-12 place-items-center rounded-full bg-cream/10 backdrop-blur-md transition-all duration-500 group-hover:rotate-45 group-hover:bg-fauve group-hover:text-forest-950">
                 <ArrowUpRight className="size-5" />
               </span>
-              <h3 className="font-serif text-4xl leading-none md:text-5xl">{p.title}</h3>
-              <p className="mt-4 max-w-md text-cream/75">{p.text}</p>
+              <h3 className="font-serif text-4xl leading-none md:text-5xl">{fr(p.title)}</h3>
+              <p className="mt-4 max-w-md text-cream/75">{fr(p.text)}</p>
             </Link>
           </RevealItem>
         ))}
@@ -199,7 +200,7 @@ function FormationSpotlight() {
                 Faites du chien <span className="text-fauve-light italic">votre métier.</span>
               </SectionTitle>
               <p className="mt-6 max-w-md text-lg text-cream/70">
-                Reconversion, professionnels du monde canin ou passionnés : notre formation
+                Reconversion, professionnels du monde canin ou passionnés : notre formation
                 d&apos;éducateur canin vous transmet un savoir-faire de terrain, éprouvé chaque jour
                 auprès de chiens de tous profils.
               </p>
@@ -222,8 +223,8 @@ function FormationSpotlight() {
                     {i + 1}
                   </span>
                   <div>
-                    <h3 className="font-serif text-3xl leading-tight md:text-4xl">{m.title}</h3>
-                    <p className="mt-3 max-w-lg text-cream/65">{m.text}</p>
+                    <h3 className="font-serif text-3xl leading-tight md:text-4xl">{fr(m.title)}</h3>
+                    <p className="mt-3 max-w-lg text-cream/65">{fr(m.text)}</p>
                   </div>
                 </div>
               </Reveal>
@@ -260,8 +261,8 @@ function PensionMethod() {
                   {i + 1}
                 </span>
                 <div className="rounded-site border border-border/60 bg-card p-6 shadow-card transition-[box-shadow,translate] duration-500 hover:-translate-y-1 hover:shadow-card-hover md:p-7">
-                  <h3 className="font-serif text-3xl leading-tight">{step.title}</h3>
-                  <p className="mt-2 text-muted-foreground">{step.text}</p>
+                  <h3 className="font-serif text-3xl leading-tight">{fr(step.title)}</h3>
+                  <p className="mt-2 text-muted-foreground">{fr(step.text)}</p>
                 </div>
               </Reveal>
             ))}
@@ -312,7 +313,7 @@ function Testimonials() {
         </Reveal>
       </div>
       <InfiniteMovingCards
-        items={testimonials.map((t) => ({ quote: t.quote, name: t.name, title: t.context, rating: t.rating }))}
+        items={testimonials.map((t) => ({ quote: fr(t.quote), name: t.name, title: t.context, rating: t.rating }))}
         speed="slow"
       />
     </section>

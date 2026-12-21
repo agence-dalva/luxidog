@@ -8,6 +8,7 @@ import {
   type LuxiEvent,
 } from "@/lib/events-shared";
 import { cn } from "@/lib/utils";
+import { fr } from "@/lib/typo";
 
 export function EventCard({ event, past = false }: { event: LuxiEvent; past?: boolean }) {
   const cat = eventCategories[event.category];
@@ -39,9 +40,9 @@ export function EventCard({ event, past = false }: { event: LuxiEvent; past?: bo
       </div>
       <div className="flex flex-col p-6 md:p-8">
         <p className="text-xs font-medium tracking-[0.2em] text-fauve-dark uppercase">{cat.label}</p>
-        <h3 className="mt-3 font-serif text-3xl leading-tight">{event.title}</h3>
+        <h3 className="mt-3 font-serif text-3xl leading-tight">{fr(event.title)}</h3>
         <p className="mt-1 text-sm text-muted-foreground">{formatEventDate(event.date)}</p>
-        <p className="mt-4 whitespace-pre-line text-forest-800/80">{event.description}</p>
+        <p className="mt-4 whitespace-pre-line text-forest-800/80">{fr(event.description)}</p>
         <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 border-t border-border pt-5 text-sm">
           <Meta icon={Clock}>
             {formatTime(event.startTime)}

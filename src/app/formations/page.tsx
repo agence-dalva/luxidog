@@ -9,6 +9,7 @@ import { Reveal, RevealGroup, RevealItem } from "@/components/site/reveal";
 import { VideoCard } from "@/components/site/video-card";
 import { formationFaq, formationModules } from "@/lib/content";
 import { photos, videos } from "@/lib/media";
+import { fr } from "@/lib/typo";
 
 export const metadata: Metadata = {
   title: "Formation éducateur canin",
@@ -66,8 +67,8 @@ export default function FormationsPage() {
               >
                 <span className="font-serif text-3xl text-fauve-dark">0{i + 1}</span>
                 <div>
-                  <h3 className="font-serif text-3xl">{a.title}</h3>
-                  <p className="mt-2 text-muted-foreground">{a.text}</p>
+                  <h3 className="font-serif text-3xl">{fr(a.title)}</h3>
+                  <p className="mt-2 text-muted-foreground">{fr(a.text)}</p>
                 </div>
               </RevealItem>
             ))}
@@ -94,8 +95,8 @@ export default function FormationsPage() {
             {formationModules.map((m, i) => (
               <RevealItem key={m.title} className="group rounded-site border border-cream/8 bg-linear-to-b from-forest-800 to-forest-900 p-8 shadow-deep transition-[translate] duration-500 hover:-translate-y-1 md:p-10">
                 <span className="font-serif text-xl text-fauve-light">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="mt-10 font-serif text-3xl leading-tight">{m.title}</h3>
-                <p className="mt-4 text-cream/60">{m.text}</p>
+                <h3 className="mt-10 font-serif text-3xl leading-tight">{fr(m.title)}</h3>
+                <p className="mt-4 text-cream/60">{fr(m.text)}</p>
               </RevealItem>
             ))}
           </RevealGroup>

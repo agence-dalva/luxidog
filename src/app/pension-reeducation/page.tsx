@@ -10,6 +10,7 @@ import { SensitiveImage } from "@/components/site/sensitive-image";
 import { VideoCard } from "@/components/site/video-card";
 import { pensionFaq, pensionIssues, pensionSteps } from "@/lib/content";
 import { photos, videos } from "@/lib/media";
+import { fr } from "@/lib/typo";
 
 export const metadata: Metadata = {
   title: "Pension canine de rééducation",
@@ -63,7 +64,7 @@ export default function PensionPage() {
         <div className="mx-auto max-w-site px-5 py-28 md:px-8 xl:px-12 md:py-36">
           <Reveal>
             <SectionTitle className="max-w-3xl">
-              Cinq étapes, <span className="text-fauve-light italic">un seul objectif :</span> que ça
+              Cinq étapes, <span className="text-fauve-light italic">un seul objectif :</span> que ça
               tienne à la maison.
             </SectionTitle>
           </Reveal>
@@ -74,8 +75,8 @@ export default function PensionPage() {
                 <span className="relative grid size-12 place-items-center rounded-full bg-fauve font-serif text-xl text-forest-950">
                   {i + 1}
                 </span>
-                <h3 className="mt-6 font-serif text-3xl leading-tight">{step.title}</h3>
-                <p className="mt-3 text-sm text-cream/60">{step.text}</p>
+                <h3 className="mt-6 font-serif text-3xl leading-tight">{fr(step.title)}</h3>
+                <p className="mt-3 text-sm text-cream/60">{fr(step.text)}</p>
               </RevealItem>
             ))}
           </RevealGroup>
@@ -107,7 +108,7 @@ export default function PensionPage() {
           <Reveal>
             <SectionTitle>Un cadre calme, structuré, bienveillant.</SectionTitle>
             <p className="mt-6 text-lg text-muted-foreground">
-              Pendant son séjour, votre chien vit au rythme de la maison : repos, sorties,
+              Pendant son séjour, votre chien vit au rythme de la maison : repos, sorties,
               séances de travail sur le terrain, socialisation encadrée avec nos propres chiens.
               Vous recevez régulièrement des nouvelles et des vidéos de ses progrès.
             </p>

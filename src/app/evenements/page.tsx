@@ -57,7 +57,7 @@ export default async function EvenementsPage() {
             <div>
               <p className="font-serif text-3xl">Envie de participer ?</p>
               <p className="mt-2 text-muted-foreground">
-                Les places sont limitées : réservez par téléphone ou via le formulaire de contact.
+                Les places sont limitées : réservez par téléphone ou via le formulaire de contact.
               </p>
             </div>
             <div className="flex flex-wrap gap-3">

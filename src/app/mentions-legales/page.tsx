@@ -19,11 +19,11 @@ export default function MentionsLegalesPage() {
             <br />
             {site.address.street}, {site.address.postalCode} {site.address.city}
             <br />
-            SIRET : [à compléter]
+            SIRET : [à compléter]
             <br />
             Téléphone : {site.phone} · E-mail : {site.email}
             <br />
-            Directeur de la publication : [à compléter]
+            Directeur de la publication : [à compléter]
           </p>
         </div>
         <div>
@@ -52,7 +52,7 @@ export default function MentionsLegalesPage() {
         </div>
         <div>
           <h2>Crédits photos</h2>
-          <p>Photos et vidéos : {site.name}, tous droits réservés.</p>
+          <p>Photos et vidéos : {site.name}, tous droits réservés.</p>
         </div>
       </div>
     </section>
