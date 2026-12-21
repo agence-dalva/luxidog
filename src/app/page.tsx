@@ -191,7 +191,7 @@ function Pillars() {
 function FormationSpotlight() {
   return (
     <section className="grain relative bg-forest-950 text-cream">
-      <div className="mx-auto grid max-w-site gap-16 px-5 py-28 md:px-8 xl:px-12 md:py-40 lg:grid-cols-12">
+      <div className="mx-auto grid max-w-site items-start gap-16 px-5 py-28 md:px-8 xl:px-12 md:py-40 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-32">
             <Reveal>
@@ -212,21 +212,24 @@ function FormationSpotlight() {
             </Reveal>
           </div>
         </div>
-        <div className="lg:col-span-7">
-          <ol className="divide-y divide-cream/10 border-y border-cream/10">
-            {formationModules.map((m, i) => (
-              <Reveal as="li" key={m.title} delay={0.05 * i} className="group grid grid-cols-[3.5rem_1fr] gap-4 py-9 md:grid-cols-[5rem_1fr]">
-                  <span className="font-serif text-2xl text-fauve-light/80 transition-colors group-hover:text-fauve-light">
-                    {String(i + 1).padStart(2, "0")}
+        {/* Modules : cartes qui s'empilent les unes sur les autres au défilement (CSS sticky, sans JS) */}
+        <ol className="space-y-5 lg:col-span-7 lg:pb-24">
+          {formationModules.map((m, i) => (
+            <li key={m.title} className="lg:sticky" style={{ top: `calc(7.5rem + ${i * 1.1}rem)` }}>
+              <Reveal y={40}>
+                <div className="flex gap-6 rounded-site border border-cream/10 bg-linear-to-br from-forest-800 to-forest-900 p-7 shadow-deep md:gap-8 md:p-10">
+                  <span className="grid size-12 shrink-0 place-items-center rounded-full bg-fauve font-serif text-xl text-forest-950">
+                    {i + 1}
                   </span>
                   <div>
                     <h3 className="font-serif text-3xl leading-tight md:text-4xl">{m.title}</h3>
-                    <p className="mt-3 max-w-lg text-cream/60">{m.text}</p>
+                    <p className="mt-3 max-w-lg text-cream/65">{m.text}</p>
                   </div>
+                </div>
               </Reveal>
-            ))}
-          </ol>
-        </div>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );
