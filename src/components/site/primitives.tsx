@@ -41,7 +41,7 @@ export function LinkButton({ href, children, variant = "fauve", className }: Lin
 
   const isExternal = href.startsWith("http") || href.startsWith("tel:") || href.startsWith("mailto:");
   const classes = cn(
-    "group inline-flex h-12 items-center justify-center gap-3 rounded-full pr-2 pl-6 text-[0.95rem] font-medium transition-colors duration-300",
+    "group inline-flex h-12 items-center justify-center gap-3 rounded-site pr-2 pl-6 text-[0.95rem] font-medium transition-colors duration-300",
     styles,
     className,
   );
@@ -50,7 +50,7 @@ export function LinkButton({ href, children, variant = "fauve", className }: Lin
       {children}
       <span
         className={cn(
-          "grid size-8 place-items-center rounded-full transition-transform duration-300 group-hover:translate-x-0.5",
+          "grid size-8 place-items-center rounded-site-inner transition-transform duration-300 group-hover:translate-x-0.5",
           variant === "fauve" || variant === "light" ? "bg-forest-950 text-cream" : "bg-fauve text-forest-950",
         )}
       >

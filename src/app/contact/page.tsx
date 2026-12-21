@@ -69,7 +69,7 @@ export default function ContactPage() {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-11 items-center gap-2 rounded-full border border-forest-900/20 px-5 text-sm transition-colors hover:border-forest-900"
+                  className="inline-flex h-11 items-center gap-2 rounded-site border border-forest-900/20 px-5 text-sm transition-colors hover:border-forest-900"
                 >
                   <Icon className="size-4" /> {label}
                 </a>

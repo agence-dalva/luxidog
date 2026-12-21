@@ -128,7 +128,7 @@ function SocialLink({
       target="_blank"
       rel="noopener noreferrer"
       aria-label={label}
-      className="grid size-11 place-items-center rounded-full border border-cream/15 text-cream/80 transition-colors hover:border-fauve-light hover:text-fauve-light"
+      className="grid size-11 place-items-center rounded-site border border-cream/15 text-cream/80 transition-colors hover:border-fauve-light hover:text-fauve-light"
     >
       {children}
     </a>

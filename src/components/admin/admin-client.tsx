@@ -43,7 +43,7 @@ export function LoginForm() {
 export function LogoutButton() {
   const [pending, start] = useTransition();
   return (
-    <Button variant="outline" size="lg" disabled={pending} onClick={() => start(() => logout())} className="rounded-full px-4">
+    <Button variant="outline" size="lg" disabled={pending} onClick={() => start(() => logout())} className="rounded-site px-4">
       <LogOut /> Déconnexion
     </Button>
   );

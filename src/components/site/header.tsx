@@ -90,14 +90,14 @@ export function Header() {
           <div className="flex items-center gap-2">
             <a
               href={site.phoneHref}
-              className="hidden items-center gap-2 rounded-full px-3 py-2 text-sm text-cream/80 transition-colors hover:text-cream xl:inline-flex"
+              className="hidden items-center gap-2 rounded-site px-3 py-2 text-sm text-cream/80 transition-colors hover:text-cream xl:inline-flex"
             >
               <Phone className="size-4 text-fauve-light" />
               {site.phone}
             </a>
             <Link
               href="/contact"
-              className="group hidden items-center gap-2 rounded-full bg-fauve px-5 py-2.5 text-sm font-medium text-forest-950 transition-colors hover:bg-fauve-light sm:inline-flex"
+              className="group hidden items-center gap-2 rounded-site bg-fauve px-5 py-2.5 text-sm font-medium text-forest-950 transition-colors hover:bg-fauve-light sm:inline-flex"
             >
               Nous contacter
               <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -105,7 +105,7 @@ export function Header() {
             <button
               type="button"
               onClick={() => setOpen((o) => !o)}
-              className="grid size-11 place-items-center rounded-full border border-cream/20 text-cream lg:hidden"
+              className="grid size-11 place-items-center rounded-site border border-cream/20 text-cream lg:hidden"
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}

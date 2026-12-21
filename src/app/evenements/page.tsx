@@ -69,7 +69,7 @@ export default async function EvenementsPage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Facebook"
-                className="grid size-12 place-items-center rounded-full border border-forest-900/20 transition-colors hover:border-forest-900"
+                className="grid size-12 place-items-center rounded-site border border-forest-900/20 transition-colors hover:border-forest-900"
               >
                 <FacebookIcon className="size-5" />
               </a>
@@ -78,7 +78,7 @@ export default async function EvenementsPage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
-                className="grid size-12 place-items-center rounded-full border border-forest-900/20 transition-colors hover:border-forest-900"
+                className="grid size-12 place-items-center rounded-site border border-forest-900/20 transition-colors hover:border-forest-900"
               >
                 <InstagramIcon className="size-5" />
               </a>

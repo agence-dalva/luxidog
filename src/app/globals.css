@@ -27,9 +27,11 @@
   /*
     Arrondi unique du site : barre de navigation, cartes, photos, vidéos, champs…
     Utilisation : rounded-site (ou rounded-t-site, rounded-b-site…).
-    Les pastilles (boutons, badges, icônes rondes) restent en rounded-full.
+    Les boutons aussi. Seuls les éléments décoratifs (puces, numéros, logo) restent ronds.
   */
   --radius-site: 0.875rem;
+  /* Pour un élément logé dans un bouton (pastille flèche) : arrondi concentrique */
+  --radius-site-inner: calc(var(--radius-site) - 0.5rem);
 
   /* Largeur de mise en page du site : 1440 px (max-w-site), marges intérieures comprises */
   --container-site: 90rem;
