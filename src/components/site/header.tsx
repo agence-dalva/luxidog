@@ -5,7 +5,7 @@ import { ArrowUpRight, Menu, Phone, X } from "lucide-react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Logo } from "@/components/site/logo";
 import { nav, site } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -15,15 +15,18 @@ const SOLID_ROUTES = ["/admin", "/mentions-legales"];
 
 export function Header() {
   const pathname = usePathname();
-  const { scrollY } = useScroll();
-  const [scrolled, setScrolled] = useState(false);
-  const [hidden, setHidden] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
   const [open, setOpen] = useState(false);
 
+  /*
+    L'état « défilé » est posé directement sur l'élément (data-scrolled) :
+    aucun rendu React pendant le scroll, seule la couleur de fond change.
+  */
+  const { scrollY } = useScroll();
   useMotionValueEvent(scrollY, "change", (y) => {
-    const prev = scrollY.getPrevious() ?? 0;
-    setScrolled(y > 40);
-    setHidden(y > 400 && y > prev && !open);
+    const el = headerRef.current;
+    const value = y > 40 ? "true" : "false";
+    if (el && el.dataset.scrolled !== value) el.dataset.scrolled = value;
   });
 
   // Ferme le menu mobile quand on change de page
@@ -39,21 +42,22 @@ export function Header() {
     else lenis?.start();
   }, [open, lenis]);
 
-  const solid = scrolled || SOLID_ROUTES.some((r) => pathname.startsWith(r));
+  const solidRoute = SOLID_ROUTES.some((r) => pathname.startsWith(r));
 
   return (
     <>
-      <motion.header
-        animate={{ y: hidden ? "-100%" : "0%" }}
-        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-        className={cn(
-          "fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,backdrop-filter] duration-500",
-          solid
-            ? "bg-forest-950/85 shadow-[0_1px_0_rgb(255_255_255/0.06)] backdrop-blur-xl"
-            : "bg-transparent",
-        )}
+      <header
+        ref={headerRef}
+        data-scrolled="false"
+        className="group/header fixed inset-x-3 top-3 z-50 md:inset-x-5 md:top-4"
       >
-        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 md:px-8">
+        <div
+          className={cn(
+            "mx-auto flex h-16 max-w-7xl items-center justify-between rounded-site border border-cream/10 pr-2.5 pl-5 backdrop-blur-md transition-[background-color,box-shadow] duration-500 md:pl-6",
+            solidRoute ? "bg-forest-950/90" : "bg-forest-950/45",
+            "group-data-[scrolled=true]/header:bg-forest-950/90 group-data-[scrolled=true]/header:shadow-[0_20px_40px_-24px_rgb(0_0_0/0.5)]",
+          )}
+        >
           <Link href="/" aria-label="Luxi Dog, accueil">
             <Logo />
           </Link>
@@ -110,7 +114,7 @@ export function Header() {
             </button>
           </div>
         </div>
-      </motion.header>
+      </header>
 
       <AnimatePresence>
         {open && (
