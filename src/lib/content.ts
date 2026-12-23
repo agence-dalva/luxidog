@@ -15,20 +15,6 @@ import { fr } from "@/lib/typo";
 const testimonialsRaw: Testimonial[] = [
   {
     quote:
-      "Olivier et Hélène ont su résoudre mon problème avec Jeff, son agressivité vis-à-vis de ses congénères.",
-    name: "Geneviève L.",
-    context: "Agressivité envers les congénères",
-    rating: 5,
-  },
-  {
-    quote:
-      "Un grand merci à Olivier et Hélène qui, en quelques séances particulières, ont fait de notre Lisa une chienne plus du tout craintive…",
-    name: "Hervé P.",
-    context: "Chienne craintive",
-    rating: 5,
-  },
-  {
-    quote:
       "Olivier a su me montrer comment corriger son comportement : au bout de deux jours, je voyais déjà des changements !",
     name: "Mihael C.",
     context: "Rééducation",
@@ -52,12 +38,6 @@ const testimonialsRaw: Testimonial[] = [
       "Excellente expérience, à poursuivre dans le temps, pour un compagnon canin bien dans sa tête et dans son corps.",
     name: "Eurydice E.",
     context: "Suivi au long cours",
-    rating: 5,
-  },
-  {
-    quote: "Je recommande vivement Olivier et Hélène !",
-    name: "Claire M.",
-    context: "Éducation",
     rating: 5,
   },
 ];

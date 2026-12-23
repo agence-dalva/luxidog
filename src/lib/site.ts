@@ -8,7 +8,6 @@ export const site = {
   url: "https://luxidog.fr",
   description:
     "Luxi Dog, éducateur comportementaliste canin en Haute-Saône : formations d'éducateur canin, pension canine de rééducation, cours particuliers et collectifs, balades canines.",
-  team: "Olivier & Hélène",
   phone: "07 70 32 78 25",
   phoneHref: "tel:+33770327825",
   email: "contact@luxidog.fr",

@@ -13,7 +13,7 @@ export function Footer() {
           <div className="lg:col-span-5">
             <Logo />
             <p className="mt-6 max-w-sm text-cream/60">
-              Éducateurs comportementalistes canins en Haute-Saône. Formations, pension de
+              Éducateur comportementaliste canin en Haute-Saône. Formations, pension de
               rééducation, cours et balades : nous apprenons aux maîtres à écouter leur chien.
             </p>
             <div className="mt-8 flex gap-3">

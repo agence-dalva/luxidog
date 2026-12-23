@@ -50,7 +50,7 @@ function Manifesto() {
     { value: site.rating.value, unit: "/5", label: "Note moyenne Google" },
     { value: String(site.rating.count), unit: "", label: "Avis clients" },
     { value: "7", unit: "j/7", label: "À l'écoute toute la semaine" },
-    { value: "2", unit: "", label: "Éducateurs passionnés" },
+    { value: "1", unit: "", label: "Éducateur passionné" },
   ];
   return (
     // Fond beige pleine largeur : marque une rupture avec l'en-tête et la section suivante
@@ -66,7 +66,7 @@ function Manifesto() {
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mt-8 max-w-xl text-lg text-muted-foreground">
-              {site.team} accompagnent chiens et maîtres en Haute-Saône, depuis leur centre de
+              {site.name} accompagne chiens et maîtres en Haute-Saône, depuis son centre de
               Saint-Barthélemy. Patience, cohérence et respect du chien : une
               méthode qui donne des résultats durables, même dans les cas les plus difficiles.
             </p>

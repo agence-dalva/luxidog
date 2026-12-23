@@ -55,7 +55,7 @@ export function HomeHero() {
             </p>
             <p className="mt-5 max-w-lg text-lg text-muted-foreground">
               {fr(
-                `${site.team} accompagnent chiens et maîtres depuis leur centre de Saint-Barthélemy : chez ${site.name}, chaque chien est compris avant d'être éduqué.`,
+                `${site.name} accompagne chiens et maîtres depuis son centre de Saint-Barthélemy : ici, chaque chien est compris avant d'être éduqué.`,
               )}
             </p>
             <div className="mt-10 flex flex-wrap gap-3">

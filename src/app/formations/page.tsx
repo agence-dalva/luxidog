@@ -39,7 +39,7 @@ const promises = [
   "Une pédagogie fondée sur la pratique, avec de vrais chiens et de vraies problématiques",
   "Un suivi personnalisé tout au long de la formation",
   "Des cas concrets issus de notre pension de rééducation",
-  "Un accompagnement par des éducateurs en activité",
+  "Un accompagnement par un éducateur en activité",
 ];
 
 export default function FormationsPage() {
@@ -113,8 +113,8 @@ export default function FormationsPage() {
             <Reveal>
               <p className="text-lg text-muted-foreground">
                 Chez Luxi Dog, on n&apos;apprend pas le métier dans un livre. Vous observez, vous
-                manipulez, vous vous trompez et vous recommencez, aux côtés d&apos;éducateurs qui
-                accompagnent chaque semaine des chiens aux profils très variés, y compris des cas
+                manipulez, vous vous trompez et vous recommencez, aux côtés d&apos;un éducateur qui
+                accompagne chaque semaine des chiens aux profils très variés, y compris des cas
                 difficiles.
               </p>
               <ul className="mt-10 space-y-4">
