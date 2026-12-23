@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   robots: { index: false },
 };
 
-/* Les éléments entre crochets sont à compléter avec les informations légales du client. */
+/* Informations légales : répertoire Sirene (INSEE) et annonces légales de LUXI DOG. */
 export default function MentionsLegalesPage() {
   return (
     <section className="mx-auto max-w-3xl px-5 pt-36 pb-28 md:px-8">
@@ -15,15 +15,17 @@ export default function MentionsLegalesPage() {
         <div>
           <h2>Éditeur du site</h2>
           <p>
-            {site.name} — [forme juridique, nom du responsable]
+            LUXI DOG, société par actions simplifiée (SAS) au capital de 100&nbsp;€
             <br />
-            {site.address.street}, {site.address.postalCode} {site.address.city}
+            Siège social&nbsp;: {site.address.street}, {site.address.postalCode} {site.address.city}
             <br />
-            SIRET : [à compléter]
+            RCS Vesoul 908&nbsp;525&nbsp;934 · SIRET 908&nbsp;525&nbsp;934&nbsp;00026
             <br />
-            Téléphone : {site.phone} · E-mail : {site.email}
+            TVA intracommunautaire&nbsp;: FR34&nbsp;908&nbsp;525&nbsp;934
             <br />
-            Directeur de la publication : [à compléter]
+            Téléphone&nbsp;: {site.phone} · E-mail&nbsp;: {site.email}
+            <br />
+            Directeur de la publication&nbsp;: Olivier Fhlor, président
           </p>
         </div>
         <div>
