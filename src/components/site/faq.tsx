@@ -4,6 +4,7 @@ import { Reveal } from "@/components/site/reveal";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { coverVw } from "@/lib/image-sizes";
 import { fr } from "@/lib/typo";
+import { cn } from "@/lib/utils";
 
 type FaqItem = { q: string; a: string };
 
@@ -33,15 +34,18 @@ export function FaqSection({
   image,
   imageAlt,
   imagePosition,
+  className,
 }: {
   title: string;
   items: FaqItem[];
   image: StaticImageData;
   imageAlt: string;
   imagePosition?: string;
+  /** Ex. une marge haute quand la section précédente a un fond différent */
+  className?: string;
 }) {
   return (
-    <section className="mx-auto max-w-site px-5 pb-28 md:px-8 md:pb-36 xl:px-12">
+    <section className={cn("mx-auto max-w-site px-5 pb-28 md:px-8 md:pb-36 xl:px-12", className)}>
       <Reveal>
         <SectionTitle>{fr(title)}</SectionTitle>
       </Reveal>

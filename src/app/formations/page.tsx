@@ -5,11 +5,13 @@ import { CtaBand } from "@/components/site/cta-band";
 import { FaqSection } from "@/components/site/faq";
 import { PageHero } from "@/components/site/page-hero";
 import { DogSketch } from "@/components/site/dog-sketch";
+import { FacebookPost } from "@/components/site/facebook-post";
 import { LinkButton, SectionTitle } from "@/components/site/primitives";
 import { Reveal, RevealGroup, RevealItem } from "@/components/site/reveal";
 import { VideoCard } from "@/components/site/video-card";
 import { formationFaq, formationModules } from "@/lib/content";
 import { photos, videos } from "@/lib/media";
+import { site } from "@/lib/site";
 import { fr } from "@/lib/typo";
 
 export const metadata: Metadata = {
@@ -140,8 +142,32 @@ export default function FormationsPage() {
         </div>
       </section>
 
+      {/* Publication Facebook : les coulisses de la formation */}
+      <section className="bg-sand">
+        <div className="mx-auto grid max-w-site items-center gap-12 px-5 py-28 md:px-8 md:py-36 lg:grid-cols-12 lg:gap-16 xl:px-12">
+          <Reveal className="min-w-0 lg:col-span-6">
+            <SectionTitle>La formation, au fil des jours.</SectionTitle>
+            <p className="mt-6 max-w-lg text-lg text-muted-foreground">
+              {fr("Séances sur le terrain, cas concrets, conseils : nous partageons régulièrement les coulisses de la formation sur notre page Facebook.")}
+            </p>
+            <div className="mt-10">
+              <LinkButton href={site.socials.facebook} variant="outline-dark">
+                Suivre Luxi Dog sur Facebook
+              </LinkButton>
+            </div>
+          </Reveal>
+          <Reveal delay={0.1} className="flex min-w-0 justify-center lg:col-span-6 lg:justify-end">
+            <FacebookPost
+              href="https://www.facebook.com/Luxidog/posts/pfbid02tiukfXf8qurvMurDDrTokuBKSvt15xwndxgtk77AcJbQFJytHUs6cn8b7qZqJCGPl"
+              title="Publication Facebook de Luxi Dog : apprendre le métier, pas juste décrocher un certificat"
+            />
+          </Reveal>
+        </div>
+      </section>
+
       {/* FAQ */}
       <FaqSection
+        className="pt-28 md:pt-36"
         title="Vous vous demandez…"
         items={formationFaq}
         image={photos.meutePissenlits}
