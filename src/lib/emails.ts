@@ -212,7 +212,7 @@ export function renderAcknowledgement(m: ContactMessage) {
       `<p style="margin:0 0 14px;font-size:15px;line-height:1.6;color:${c.muted}">Une question urgente\u00a0? Appelez-nous directement.</p>${button(site.phoneHref, site.phone, "outline")}`,
     ),
     section(
-      `<p style="margin:0;font-size:16px;line-height:1.65">À très vite,<br><span style="font-family:${serif};font-size:19px">${escape(site.name)}</span><br><span style="font-size:14px;color:${c.muted}">${escape(site.slogan)}</span></p>`,
+      `<p style="margin:0;font-size:16px;line-height:1.65">À très vite,<br><span style="font-family:${serif};font-size:19px">${escape(site.team)}</span><br><span style="font-size:14px;color:${c.muted}">${escape(site.slogan)}</span></p>`,
       `24px 32px 28px;border-top:1px solid ${c.line}`,
     ),
   ].join("\n");
@@ -233,7 +233,7 @@ export function renderAcknowledgement(m: ContactMessage) {
     answer,
     `Une question urgente\u00a0? ${site.phone}`,
     "",
-    `À très vite,\n${site.name} · ${site.slogan}`,
+    `À très vite,\n${site.team} · ${site.slogan}`,
     "",
     address,
     site.url,

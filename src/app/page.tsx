@@ -66,7 +66,7 @@ function Manifesto() {
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mt-8 max-w-xl text-lg text-muted-foreground">
-              {site.name} accompagne chiens et maîtres en Haute-Saône, depuis son centre de
+              {site.team} accompagne chiens et maîtres en Haute-Saône, depuis son centre de
               Saint-Barthélemy. Patience, cohérence et respect du chien : une
               méthode qui donne des résultats durables, même dans les cas les plus difficiles.
             </p>
