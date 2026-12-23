@@ -32,7 +32,20 @@ export default function MentionsLegalesPage() {
         </div>
         <div>
           <h2>Hébergement</h2>
-          <p>[Nom, adresse et téléphone de l&apos;hébergeur]</p>
+          <p>
+            <span className="text-foreground">Site internet</span> : Vercel Inc.
+            <br />
+            440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis
+            <br />
+            <a href="https://vercel.com/contact" className="underline underline-offset-4 hover:text-foreground">vercel.com/contact</a>
+          </p>
+          <p className="mt-5">
+            <span className="text-foreground">Nom de domaine et messagerie</span> : Hostinger International Ltd
+            <br />
+            61 Lordou Vironos str., 6023 Larnaca, Chypre
+            <br />
+            <a href="https://www.hostinger.com/fr/contact" className="underline underline-offset-4 hover:text-foreground">hostinger.com/fr/contact</a>
+          </p>
         </div>
         <div>
           <h2>Données personnelles</h2>
@@ -47,7 +60,9 @@ export default function MentionsLegalesPage() {
           <h2>Cookies</h2>
           <p>
             Ce site n&apos;utilise pas de cookies publicitaires ni de mesure d&apos;audience. La carte
-            Google Maps de la page Contact ne se charge qu&apos;à votre demande.
+            Google Maps de la page Contact ne se charge qu&apos;à votre demande. La publication
+            Facebook présentée sur la page Formations est chargée depuis Facebook, qui peut déposer
+            ses propres cookies.
           </p>
         </div>
         <div>
